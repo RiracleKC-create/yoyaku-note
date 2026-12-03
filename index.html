@@ -1684,7 +1684,7 @@ function scrollToSum(){const el=$("pasteSum"),h=document.querySelector("header.t
   window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-hh+28),behavior:"smooth"})}
 let dateJump=false; // 確認画面の「日付を選択」から来たとき、日付を選んだら確認画面に戻る
 let editReturn=null; // 時間タブなどから編集したとき、終わったら戻る画面 {tab,y}
-function goBack(){const r=editReturn;editReturn=null;if(!r)return;show(r.tab);requestAnimationFrame(()=>window.scrollTo(0,r.y))}
+function goBack(){const r=editReturn;editReturn=null;if(!r)return;show(r.tab);requestAnimationFrame(()=>{const a=r.anchor&&$(r.anchor);if(a)window.scrollTo(0,a.getBoundingClientRect().top+window.scrollY-12);else window.scrollTo(0,r.y)})}
 let pendingSave=false; // 保存を押したが、同じ会員番号のお客様を選ぶ必要があったとき（選んだらそのまま保存する）
 // お客様を選んだあと：保存を押していればそのまま保存、そうでなければ保存ボタンの所へ
 function afterPick(isNew){
@@ -2728,7 +2728,7 @@ function rkCard(mk){if(!RK_CHECK)return "";const A=rkApp(mk);if(!A.mv.length&&!A
     ${st}${R?rkResHtml(mk,R):""}</div>`}
 function rkOptGuess(d){let best=null;for(let a=0;a<=6;a++)for(let b=0;b<=6;b++)for(let c=0;c<=3;c++)if(330*a+220*b+550*c===d){const n=a+b+c;if(!best||n<best.n)best={a,b,c,n}}
   if(!best)return "";return [best.a?"マットレス×"+best.a:"",best.b?"顔まくら×"+best.b:"",best.c?"Coolマットレス×"+best.c:""].filter(Boolean).join("・")}
-function rkResHtml(mk,R){const mo=Number(mk.slice(5));
+function rkResHtml(mk,R){const mo=Number(mk.slice(5)),A=rkApp(mk),got=(settings.rk||{})[mk],same=got!=null&&got!==""&&Number(got)===A.pay;
   const rows=R.diffs.map(x=>{const dd=`${mo}/${x.day}`,who=x.mem?"No."+x.mem:"会員番号なし";
     const fmt=s=>s?`${yen(s.base)}${s.opt?`＋オプション${yen(s.opt)}`:""}`:"なし";
     return `<button type="button" class="rk-d" data-rkid="${x.ap&&x.ap.ids?esc(x.ap.ids[0]):""}" data-rkday="${x.day}"><b>${dd}　${who}${x.est?"（日付は推定）":""}</b>
@@ -2737,7 +2737,7 @@ function rkResHtml(mk,R){const mo=Number(mk.slice(5));
   const bad=R.bad.length?`<p class="note">読み取れなかった行が${R.bad.length}行あります（下の結果に入っていない可能性があります）。</p>`:"";
   return `<div class="rk-res"><h4>PDFで調べた結果</h4>
     <p class="note" style="margin:0 0 6px">読み取った明細 ${R.n}行（売上 ${yen(R.rkSales)}）・予約ノート ${yen(R.apSales)}</p>
-    ${R.diffs.length||R.side.length?`<p style="margin:4px 0 6px;font-weight:700">違うところが ${R.diffs.length+R.side.length}件 あります</p>${rows}${sd}<p class="note" style="margin-top:8px">直すと、この一覧から自動で消えます。全部直したら「照合する」を押して、一致するか確かめてください。</p>`:`<p class="rk-ok">1件ずつ見ても違いは見つかりませんでした。報酬調整額などを確認してください。</p>`}${bad}</div>`}
+    ${R.diffs.length||R.side.length?`<p style="margin:4px 0 6px;font-weight:700">違うところが ${R.diffs.length+R.side.length}件 あります</p>${rows}${sd}<p class="note" style="margin-top:8px">直すと、この一覧から自動で消えます。全部直したら「照合する」を押して、一致するか確かめてください。</p>`:(same?`<p class="rk-ok">✓ 1件ずつ見ても、すべての記録が精算書と一致しています。</p>`:`<p class="rk-ok">1件ずつ見ても違いは見つかりませんでした。報酬調整額などを確認してください。</p>`)}${bad}</div>`}
 function rkParse(text){const out=[],bad=[];const last={s:null,b:null};
   for(let l of text.normalize("NFKC").split("\n")){l=l.replace(/\s+/g," ").trim();if(!l)continue;
     let m=l.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/),est=false;
@@ -2804,7 +2804,7 @@ async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
     if(t.id==="rkGo"){const v=$("rkIn").value.trim();settings.rk=Object.assign({},settings.rk);if(v==="")delete settings.rk[statsMonth];else settings.rk[statsMonth]=toInt(v);await rkKeep(()=>saveSettingsData());return}
     if(t.id==="rkPdf"&&!rkBusy){inp.value="";inp.click()}
     if(t.id==="rkQ"){const h=$("rkHow");h.hidden=!h.hidden}
-    if(t.classList.contains("rk-d")){const back={tab:"stats",y:window.scrollY};
+    if(t.classList.contains("rk-d")){const back={tab:"stats",y:window.scrollY,anchor:"rkCard"};
       if(t.dataset.rkid){const v=visits.find(x=>x.id===t.dataset.rkid);if(v){loadForm(v);editReturn=back}return}
       resetForm();$("fDate").value=statsMonth+"-"+pad(Number(t.dataset.rkday));renderSideCard();renderChips();editReturn=back;show("input");toast(Number(statsMonth.slice(5))+"/"+t.dataset.rkday+" の記録を入れます")}})})();
 /* ---------- 来年の住民税・国保の目安（ざっくり） ---------- */

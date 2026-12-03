@@ -601,6 +601,26 @@ header.top,#v-list .monthbar,#v-time .tsticky,#v-stats .monthbar{box-shadow:-12p
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,1fr)}
 nav.tabs button{border:0;background:none;padding:10px 0 12px;font-size:13px;color:var(--sub);font-weight:500}
+#naviPop{position:fixed;inset:0;z-index:70}#naviPop .bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+#naviPop .card2{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);background:var(--panel);border-radius:18px;padding:18px;max-width:520px;margin:0 auto}
+#naviPop h2{font-size:18px;margin:0 0 10px}#naviPop .nvp-b{font-size:14px;line-height:1.7;margin:0 0 14px}
+#naviSheet{position:fixed;inset:0;z-index:65;background:var(--panel);overflow:auto;padding:12px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+#naviSheet h4{margin:16px 0 6px;font-size:15px;color:var(--ok)}#naviSheet p,#naviSheet li{font-size:14px;line-height:1.75;margin:0}#naviSheet ul{padding-left:20px;margin:0}
+.nv-top{display:flex;align-items:center;gap:8px;font-size:17px;margin:4px 0 6px}.nv-back{border:0;background:none;font-size:28px;line-height:1;color:var(--ink);padding:4px 8px 4px 0}
+.nv-sec{margin-bottom:16px}.nv-nav{display:flex;justify-content:space-between;margin-top:14px}
+.nv-warn{background:#FFF6E6;border:1.5px solid #E5A93B;border-radius:12px;padding:10px 12px!important;margin:0 0 10px!important;color:#1D2A2F}
+table.nv-tb{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:14px}table.nv-tb td{padding:6px 0;border-bottom:1px dashed var(--line)}table.nv-tb td:last-child{text-align:right;white-space:nowrap}
+.nv-opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:11px 12px;margin:8px 0;font:inherit}.nv-opt b{display:block;font-size:15px}.nv-opt .sub{font-size:12.5px}
+.nv-opt[aria-pressed="true"]{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.nv-row{display:flex;gap:8px}.nv-row .nv-opt{text-align:center}
+.nv .nv-bar{display:flex;gap:4px;margin:8px 0 4px}.nv .nv-bar span{flex:1;height:8px;border-radius:4px;background:var(--line)}.nv .nv-bar span.d{background:var(--ok)}
+.nv-now{display:block;width:100%;text-align:left;font:inherit;color:#1D2A2F;background:#FFF6E6;border:1.5px solid #E5A93B;border-radius:14px;padding:12px;margin:12px 0 6px}.nv-now small{display:block;color:#B7791F;font-weight:700;font-size:12px}.nv-now span{display:block;font-size:16px;font-weight:700;margin-top:3px}.nv-fin{background:#E8F4EC;border-color:var(--ok)}
+.nv-st{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;border-top:1px dashed var(--line);background:none;font:inherit;font-size:14px;color:var(--ink);text-align:left}
+.nv-st .c{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}.nv-st .w{margin-left:auto;color:var(--sub);font-size:12px;white-space:nowrap}
+.nv-st.d{color:var(--sub)}.nv-st.d .c{background:var(--ok);border-color:var(--ok);color:#fff}.nv-st.n .t{font-weight:700}.nv-st.n .c{border-color:#E5A93B;color:#B7791F;font-weight:700}
+.rk-ok{background:#E8F4EC;color:#1F5E3A;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-weight:700;font-size:14px}.rk-ng{background:#FDECEA;color:#8E2A20;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.6}.rk-res{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.rk-res h4{margin:0 0 4px;font-size:15px}.rk-d{background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13.5px;line-height:1.6}.rk-d small{color:var(--sub);margin-left:4px}.rk-h{color:#8a5a00;font-size:13px}
+.fx-r{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:8px 0}.fx-r>div{flex:1}.fx-r b{display:block;font-size:14px}.fx-r small{color:var(--sub);font-size:12px}.exi.exa{opacity:.8}.au-det{border-top:1px dashed var(--line);padding:4px 0}.au-det summary{cursor:pointer;font-weight:700;font-size:15px;padding:8px 0;list-style:none}.au-det summary::-webkit-details-marker{display:none}.au-det summary::after{content:" ▾";color:var(--sub)}.au-det[open] summary::after{content:" ▴"}.au-det summary small{display:block;color:var(--sub);font-size:12px;font-weight:400}
+.ex-find{background:var(--bg);border-radius:12px;padding:10px;margin:6px 0 4px}.ef-r{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:8px 10px;margin-top:6px}.ef-r>div{flex:1}.ef-r b{display:block;font-size:13.5px}.ef-r small{display:block;color:var(--sub);font-size:12px;line-height:1.5}.ef-b{width:auto!important;padding:8px 10px!important;font-size:13px!important;white-space:nowrap}.ef-no b{color:#B23B2E}
+.rc-bar{background:#FFF6E6;border:1.5px solid #E5A93B;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.6;color:#1D2A2F}.rc-bar .side-link{display:block;margin-top:4px}
 #fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:11;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent,#C0392B);color:#fff;font-size:30px;line-height:56px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 #fab[hidden]{display:none!important}
 nav.tabs button .ic{display:block;font-size:20px;line-height:1.2}
@@ -781,7 +801,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
 
   <!-- 集計 -->
   <section class="view" id="v-stats">
-    <div class="seg smode" id="sMode" hidden><button type="button" data-sm="m" aria-pressed="true">月の集計</button><button type="button" data-sm="y" aria-pressed="false">年間まとめ・経費</button></div>
+    <div class="seg smode" id="sMode"><button type="button" data-sm="m" aria-pressed="true">月の集計</button><button type="button" data-sm="y" aria-pressed="false">年間まとめ・経費</button></div>
     <div class="monthbar">
       <button id="sPrev" aria-label="前の月">‹</button>
       <h2 class="num" id="sMonth"></h2>
@@ -906,6 +926,27 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>「ご無沙汰の常連さん」：いつもの間隔より空いている常連さん（本指名あり・3回以上・先の予約なし）。</li>
       <li>「指名の分析」：フリーから指名になった人・指名からフリーになった人の割合、指名までの日数、指名のお客様の続き方などが、項目ごとに折りたたんで見られます（会員番号が入っている記録で集計）。</li>
       <li>「1年の振り返り」も、この分析タブで見られます。</li>
+    </ul>
+  </details>
+  <details class="card" id="helpYear"><summary>年間まとめ・経費（確定申告用）</summary>
+    <ul>
+      <li><b>開き方</b>：集計タブの上の「年間まとめ・経費」を押します。‹ › で年を切り替えます。「月の集計」で元に戻ります。</li>
+      <li><b>りらくるの収入</b>：その年の売上・付随業務・報酬調整額、りらくるへの支払い（システム利用料・施設利用料・固定材料費・危機管理料・損害保険協力金）、入金額が月ごとに出ます。りらくるの売上精算書の「今年度合計」と見比べられます。</li>
+      <li><b>経費</b>：仕事に使ったお金を、確定申告の勘定科目ごとに記録します。車やスマホのように仕事以外にも使う物は、仕事で使う割合（％）の分だけ経費になります。科目と割合は自分で変えられます。</li>
+      <li><b>確定申告ナビ</b>：年間まとめのいちばん上に、確定申告までにやることを時期ごとに1つずつ案内します。ステップを押すと、なぜ必要か・やり方・困ったときの説明が出ます。終わったら「完了にする」。12月・1月・2月・3月に1回ずつお知らせも出ます。</li>
+      <li><b>自動で入る経費</b>：「🚃 交通費」に1日の往復の金額を入れると、出勤日（入店時間か予約がある日）の数をかけて毎月の交通費にします。「📅 毎月決まった経費」にスマホ代などを登録すると、毎月自動で入ります。どちらも経費の一覧に「（自動）」と出ます。</li>
+      <li><b>住民税・国保の目安</b>：所得から、来年の住民税と国保のだいたいの額を出します。給料がある人は年収を入れてください。市区町村で計算が違うので目安です。</li>
+      <li><b>精算書と照合</b>（集計タブの月の画面）：りらくるの売上精算金額を入れると、予約ノートの入金予定額と合っているか確かめます。合わないときは、精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを1件ずつ出します（オプションの付け忘れの候補なども）。</li>
+      <li><b>領収書を撮って入力</b>：経費の「📷 領収書を撮って入力」で、領収書・レシートの写真から日付・金額・お店の名前を読み取ります（種類もお店から推測します）。何枚でもまとめて選べます。感熱紙の薄いレシートや手書きの領収書は読み間違えることがあるので、必ず確認してから保存してください。読み取れないときは、そのまま手で入力できます。<b>写真はアプリに保存しないので、紙の領収書は捨てずにとっておいてください。</b></li>
+      <li><b>種類が分からないとき</b>：経費の「🔍 種類が分からないとき」に買った物（例：タオル、ガソリン、スマホ）を入れると、どの種類にすればいいかと説明が出ます。「これにする」で選べます。食事や国保など、経費にならない物はそう表示します。</li>
+      <li><b>減価償却</b>：10万円以上の物（車・バイクなど）は、使える年数に分けて経費にします。買った日・金額・年数を入れると、その年の分を計算します。</li>
+      <li><b>所得の目安</b>：入金額から経費を引いた額です。青色申告特別控除などは入っていません。</li>
+      <li><b>CSVで保存</b>
+        <ul>
+          <li>「○年のまとめをCSVで保存」：Excel・Googleスプレッドシートで開けます。freee・マネーフォワード・e-Tax（確定申告書等作成コーナー）などで申告するときは、この金額を見ながら入力してください。</li>
+          <li>「弥生に取り込むCSVを保存」：やよいの白色申告・青色申告 オンラインの「スマート取引取込」→「CSVファイル取込」で読み込めます。減価償却は入らないので、弥生の固定資産に登録してください。同じファイルを2回取り込むと二重になります。</li>
+        </ul></li>
+      <li>正式な金額は、りらくるの明細と領収書で確認してください。分からないところは税務署や税理士に相談してください。</li>
     </ul>
   </details>
   <details class="card"><summary>会員タブ</summary>
@@ -1185,7 +1226,7 @@ function toInt(v){const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isN
 // マイナスも使える整数（報酬調整額など）
 function sInt(v){const t=String(v??"").trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return (/^[-−－ー‐]/.test(t)?-1:1)*toInt(t)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?(o.pm440&&toInt(o.optPm)===440?330:toInt(o.optPm)):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[]};return r}
+function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?(o.pm440&&toInt(o.optPm)===440?330:toInt(o.optPm)):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[],navi:(o.navi&&typeof o.navi==="object")?o.navi:null,commute:(o.commute&&typeof o.commute==="object")?o.commute:null,fixed:Array.isArray(o.fixed)?o.fixed:[],rk:(o.rk&&typeof o.rk==="object")?o.rk:{},taxEst:(o.taxEst&&typeof o.taxEst==="object")?o.taxEst:{}};return r}
 settings=mergeSettings({});
 // キャンセルした予約は売上・件数・施術時間・収入に含めない
 function live(list){return list.filter(v=>!v.cancel&&!isEtc(v))}
@@ -1426,8 +1467,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=115; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=116; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:116,date:"12月3日",items:["集計タブの上に「月の集計／年間まとめ・経費」の切り替えを付けました。年間まとめでは、1年の売上・りらくるへの支払い・入金額、経費の記録、減価償却、所得の目安、確定申告用のCSV（弥生にも取り込めます）が見られます。","年間まとめのいちばん上に「確定申告ナビ」を付けました。確定申告までにやることを、時期ごとに1つずつ説明します。12月・1月・2月・3月に1回ずつお知らせも出ます。","経費は「📷 領収書を撮って入力」で、領収書の写真から日付・金額・お店を読み取れます。「🔍 種類が分からないとき」で、買った物から種類を探せます。","交通費（1日の往復×出勤日）と、スマホ代など毎月決まった経費を登録すると、毎月の経費に自動で入ります。","来年の住民税・国保のだいたいの額が見られます。","月の集計に「りらくるの精算書と照合」を付けました。りらくるの売上精算金額を入れると、予約ノートの計算と合っているか確かめます。合わないときは、精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを出します。"]},
   {n:115,date:"12月3日",items:["前回の更新でプレミアムマットレスの料金を440円にしましたが、りらくるの売上精算書では330円のままでした。330円に戻しました（⚙設定で440円になっていた場合も330円に戻ります）。"]},
   {n:114,date:"12月3日",items:["11月分の精算で引かれる「損害保険協力金」（年に1回・3,140円）を、11月の収入・入金予定額の計算に入れました。","下のタブを「時間・一覧・集計・分析・会員」に変えました。入力タブの代わりに、画面右下の赤い「＋」から入力します。アプリを開くと時間タブが出ます。","「お客様ごとの影響」「ご無沙汰の常連さん」「指名の分析」「1年の振り返り」は、新しい分析タブに移しました。集計タブは売上・収入などのお金の画面になります。"]},
   {n:113,date:"12月3日",items:["時間タブ（日・週の表示）で、予約が入っていないところをダブルタップすると、その日・その時刻で入力画面が開くようになりました（日は5分、週は15分きざみ）。保存すると時間タブに戻ります。記録がない日も、時間の表が出るようにしました。"]},
@@ -2650,6 +2692,165 @@ function deprYear(a,Y){const price=Number(a.price)||0,yrs=Number(a.years)||6;if(
   const y0=Number(a.date.slice(0,4)),m0=Number(a.date.slice(5,7));const per=price/yrs/12;
   let before=0;for(let y=y0;y<Y;y++){const ms=y===y0?13-m0:12;before+=Math.floor(per*ms)}
   if(Y<y0)return 0;const ms=Y===y0?13-m0:12;const cap=Math.max(0,price-1-before);return Math.min(cap,Math.floor(per*ms))}
+/* ---------- りらくるの精算書と照合（精算金額 → 合わなければPDFの明細で1件ずつ） ---------- */
+const RK_CHECK=true;
+const PDF_CFG=window.PDF_CFG||{js:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",worker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"};
+let rkRes={},rkBusy=false;
+function rkApp(mk){const mv=live(visits.filter(v=>v.date.startsWith(mk))),c=calcNet(mv);
+  const side=Object.keys(days).filter(dk=>dk.startsWith(mk)).reduce((a,dk)=>a+sideTotal(dk),0),adj=sInt((settings.adj||{})[mk]||0);
+  return {mv,c,side,adj,pay:c.net-riskOf(mv)+side+adj}}
+function rkCard(mk){if(!RK_CHECK)return "";const A=rkApp(mk);if(!A.mv.length&&!A.side)return "";const got=(settings.rk||{})[mk],R=rkRes[mk];
+  const mo=Number(mk.slice(5));let st="";
+  if(got!=null&&got!==""){const d=got-A.pay;
+    st=d===0?`<div class="rk-ok">✓ ${mo}月はりらくるの精算書と一致しました（${yen(got)}）</div>`
+      :`<div class="rk-ng">⚠ りらくる ${yen(got)} ／ 予約ノート ${yen(A.pay)}<br><b>差 ${d>0?"+":"−"}${yen(Math.abs(d))}</b>（りらくるの方が${d>0?"多い":"少ない"}）</div>
+        <p class="note" style="margin:6px 0 8px">オプションの付け忘れ・延長・金額の入力違いなどが考えられます。りらくるの精算書のPDFを読み込むと、どの日のどのお客様かを1件ずつ調べます。</p>
+        <button class="btn" id="rkPdf"${rkBusy?" disabled":""}>${rkBusy?"読み取り中…":"📄 精算書のPDFで1件ずつ調べる"}</button>
+        <p class="note" style="margin:6px 0 0">PDFは、りらくるの「売上精算」の画面の「売上精算明細をダウンロード」などから保存したものを選んでください。6ページほどで、読み取りに30秒〜1分かかります。</p>`}
+  return `<div class="card num" id="rkCard"><h3>りらくるの精算書と照合</h3>
+    <p class="note" style="margin:0 0 8px">りらくるの「売上精算」に出ている<b>売上精算金額</b>を入れると、予約ノートの入金予定額（${yen(A.pay)}）と合っているか確かめます。</p>
+    <div class="row2"><div><input class="fld num" id="rkIn" inputmode="numeric" placeholder="りらくるの精算金額" value="${got??""}"></div><button class="btn" id="rkGo" style="width:auto">照合する</button></div>
+    ${st}${R?rkResHtml(mk,R):""}</div>`}
+function rkOptGuess(d){let best=null;for(let a=0;a<=6;a++)for(let b=0;b<=6;b++)for(let c=0;c<=3;c++)if(330*a+220*b+550*c===d){const n=a+b+c;if(!best||n<best.n)best={a,b,c,n}}
+  if(!best)return "";return [best.a?"マットレス×"+best.a:"",best.b?"顔まくら×"+best.b:"",best.c?"Coolマットレス×"+best.c:""].filter(Boolean).join("・")}
+function rkResHtml(mk,R){const mo=Number(mk.slice(5));
+  const rows=R.diffs.map(x=>{const dd=`${mo}/${x.day}`,who=x.mem?"No."+x.mem:"会員番号なし";
+    const fmt=s=>s?`${yen(s.base)}${s.opt?`＋オプション${yen(s.opt)}`:""}`:"なし";
+    return `<div class="rk-d"><b>${dd}　${who}${x.est?"（日付は推定）":""}</b>
+      <div>りらくる：${fmt(x.rk)}</div><div>予約ノート：${fmt(x.ap)}${x.ap&&x.ap.txt?`<small>（${x.ap.txt}）</small>`:""}</div>${x.hint?`<div class="rk-h">💡 ${x.hint}</div>`:""}</div>`}).join("");
+  const sd=R.side.map(x=>`<div class="rk-d"><b>${mo}/${x.day}　付随業務</b><div>りらくる：${yen(x.rk)} ／ 予約ノート：${yen(x.ap)}</div></div>`).join("");
+  const bad=R.bad.length?`<p class="note">読み取れなかった行が${R.bad.length}行あります（下の結果に入っていない可能性があります）。</p>`:"";
+  return `<div class="rk-res"><h4>PDFで調べた結果</h4>
+    <p class="note" style="margin:0 0 6px">読み取った明細 ${R.n}行（売上 ${yen(R.rkSales)}）・予約ノート ${yen(R.apSales)}</p>
+    ${R.diffs.length||R.side.length?`<p style="margin:4px 0 6px;font-weight:700">違うところが ${R.diffs.length+R.side.length}件 あります</p>${rows}${sd}<p class="note" style="margin-top:8px">記録を直したら、もう一度「照合する」を押してください。</p>`:`<p class="rk-ok">1件ずつ見ても違いは見つかりませんでした。報酬調整額などを確認してください。</p>`}${bad}</div>`}
+function rkParse(text){const out=[],bad=[];const last={s:null,b:null};
+  for(let l of text.normalize("NFKC").split("\n")){l=l.replace(/\s+/g," ").trim();if(!l)continue;
+    let m=l.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/),est=false;
+    const mm=l.replace(/\s/g,"").match(/(\d{10,13})|非会員/);
+    if(!m&&!mm&&!/業務/.test(l))continue;
+    let rest=m?l.slice(m.index+m[0].length):l;const isSide=/業務/.test(rest);
+    const si=rest.lastIndexOf("店");if(si>=0)rest=rest.slice(si+1);else if(mm)rest=rest.replace(/^.*?(\d{10,13}|非\s*会\s*員)/,"");else continue;
+    const nums=rest.split(" ").map(x=>x.replace(/[^\d]/g,"")).filter(x=>x!=="").map(Number);
+    if(nums.length<5)continue;const v=nums.slice(-5);
+    // 明細は日付順なので、前の行より小さい日は読み違い（11→1 など）として直す
+    const lk=isSide?"s":"b",lastD=last[lk];let day=m?Number(m[2]):lastD;if(!m)est=true;if(day==null)continue;
+    if(lastD!=null&&day<lastD){const c=[Number("1"+day),Number("2"+day),Number(day+"1")].filter(x=>x>=lastD&&x<=31).sort((a,b)=>a-b)[0];day=c||lastD;est=true}
+    last[lk]=day;
+    if(v[0]+v[1]+v[2]+v[3]!==v[4]){let fixed=false;
+      for(let i=0;i<5&&!fixed;i++){const o=v.slice();const s4=o[0]+o[1]+o[2]+o[3];const der=i===4?s4:o[4]-(s4-o[i]);
+        if(der>=0&&(String(der).endsWith(String(o[i]).slice(-3))||String(der).startsWith(String(o[i])))){v[i]=der;fixed=true}}
+      if(!fixed){bad.push(l);continue}}
+    if(isSide)out.push({side:true,day,amt:v[4]});
+    else out.push({day,est,mem:mm?(mm[1]?mm[1].slice(-3):""):"",base:v[0]+v[1]+v[3],opt:v[2],tot:v[4]})}
+  return {rows:out,bad}}
+function rkCompare(mk,P){const S=P.rows.filter(r=>!r.side),Sd=P.rows.filter(r=>r.side),A=rkApp(mk);
+  const G=(arr,f)=>{const g={};arr.forEach(x=>{const k=f(x);(g[k]=g[k]||[]).push(x)});return g};
+  const diffs=[];const days_=new Set(S.map(r=>r.day).concat(A.mv.map(v=>Number(v.date.slice(8)))));
+  [...days_].sort((a,b)=>a-b).forEach(day=>{
+    const rk=Object.entries(G(S.filter(r=>r.day===day),r=>r.mem)).map(([mem,a])=>({mem,base:a.reduce((s,r)=>s+r.base,0),opt:a.reduce((s,r)=>s+r.opt,0),est:a.some(r=>r.est)}));
+    const ap=Object.entries(G(A.mv.filter(v=>Number(v.date.slice(8))===day),v=>(v.member||"").slice(-3))).map(([mem,a])=>({mem,base:a.reduce((s,v)=>s+total(v)-optSales(v),0),opt:a.reduce((s,v)=>s+optSales(v),0),txt:a.map(v=>v.time+" "+(v.course||"")).join("・")}));
+    const used=new Set(),ru=new Set();
+    rk.forEach((r,i)=>{if(!r.mem)return;const j=ap.findIndex((a,k)=>!used.has(k)&&a.mem===r.mem);if(j<0)return;used.add(j);ru.add(i);const a=ap[j];
+      if(a.base!==r.base||a.opt!==r.opt)diffs.push({day,mem:r.mem,est:r.est,rk:r,ap:a})});
+    const R2=rk.filter((r,i)=>!ru.has(i)),A2=ap.filter((a,k)=>!used.has(k));
+    const take=(f)=>{R2.slice().forEach(r=>{const j=A2.findIndex(a=>f(a,r));if(j<0)return;const a=A2.splice(j,1)[0];R2.splice(R2.indexOf(r),1);if(a.base!==r.base||a.opt!==r.opt)diffs.push({day,mem:r.mem||a.mem,est:r.est,rk:r,ap:a})})};
+    take((a,r)=>a.base===r.base&&a.opt===r.opt);take((a,r)=>a.base+a.opt===r.base+r.opt);take((a,r)=>a.base===r.base);take(()=>true);
+    R2.forEach(r=>diffs.push({day,mem:r.mem,est:r.est,rk:r,ap:null}));A2.forEach(a=>diffs.push({day,mem:a.mem,rk:null,ap:a}))});
+  diffs.forEach(x=>{const h=[];if(!x.ap)h.push("予約ノートに記録がないようです（入れ忘れ？）");else if(!x.rk)h.push("りらくるの明細にありません（キャンセル・別の日の記録？）");
+    else{const od=x.rk.opt-x.ap.opt,bd=x.rk.base-x.ap.base;
+      if(od>0){const g=rkOptGuess(od);h.push("オプションが"+yen(od)+"少ない"+(g?"（"+g+"の付け忘れ？）":""))}else if(od<0)h.push("オプションが"+yen(-od)+"多い（付けすぎ？）");
+      if(bd&&od&&bd===-od)h.push("合計は同じなので、オプションを付けて金額はそのまま");
+      else if(bd>0)h.push("金額が"+yen(bd)+"少ない（延長・追加メニュー・コースの違い？）");else if(bd<0)h.push("金額が"+yen(-bd)+"多い（金額の入力違い？）")}
+    x.hint=h.join("。")});
+  const sdg=G(Sd,r=>r.day),side=[];Object.keys(Object.assign({},sdg,G(Object.keys(days).filter(dk=>dk.startsWith(mk)&&sideTotal(dk)),dk=>Number(dk.slice(8))))).forEach(d=>{const day=Number(d),rkv=(sdg[day]||[]).reduce((a,r)=>a+r.amt,0),apv=sideTotal(mk+"-"+pad(day));if(rkv!==apv)side.push({day,rk:rkv,ap:apv})});
+  return {n:P.rows.length,bad:P.bad,diffs,side,rkSales:S.reduce((a,r)=>a+r.tot,0),apSales:A.c.sales}}
+async function rkReadPdf(file,mk){rkBusy=true;renderStats();
+  try{if(!window.pdfjsLib){await loadScript(PDF_CFG.js);pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_CFG.worker}
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const w=await ocrWorker();await w.setParameters({tessedit_pageseg_mode:"6"});
+    let text="";for(let i=1;i<=pdf.numPages;i++){toast("精算書を読んでいます（"+i+" / "+pdf.numPages+"ページ）");
+      const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:g,viewport:vp}).promise;
+      // 表の罫線を消す（線があると数字が読めない）
+      const W=c.width,H=c.height,im=g.getImageData(0,0,W,H),d=im.data,dk=k=>d[k]<200,wh=k=>{d[k]=d[k+1]=d[k+2]=255};
+      const rows=[],cols=[];
+      for(let y=0;y<H;y++){let r=0,m=0;for(let x=0;x<W;x++){if(dk((y*W+x)*4)){r++;if(r>m)m=r}else r=0}if(m>W*0.3)rows.push(y)}
+      for(let x=0;x<W;x++){let r=0,m=0;for(let y=0;y<H;y++){if(dk((y*W+x)*4)){r++;if(r>m)m=r}else r=0}if(m>120)cols.push(x)}
+      rows.forEach(y=>{for(let yy=Math.max(0,y-1);yy<=Math.min(H-1,y+1);yy++)for(let x=0;x<W;x++)wh((yy*W+x)*4)});
+      cols.forEach(x=>{for(let xx=Math.max(0,x-1);xx<=Math.min(W-1,x+1);xx++)for(let y=0;y<H;y++)wh((y*W+xx)*4)});
+      g.putImageData(im,0,0);const {data}=await w.recognize(c);text+=data.text+"\n"}
+    await w.setParameters({tessedit_pageseg_mode:"3"});
+    const P=rkParse(text);if(!P.rows.length){toast("PDFから明細を読み取れませんでした");return}
+    rkRes[mk]=rkCompare(mk,P);toast("読み取りが終わりました")}
+  catch(e){toast("PDFを読み取れませんでした");try{await ocrW.setParameters({tessedit_pageseg_mode:"3"})}catch(_){}}
+  finally{rkBusy=false;renderStats();setTimeout(()=>{const r=document.querySelector("#rkCard .rk-res")||$("rkCard");if(r)window.scrollTo(0,r.getBoundingClientRect().top+scrollY-12)},80)}}
+(function(){const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,.pdf";inp.hidden=true;inp.id="rkFile";document.body.appendChild(inp);
+  inp.addEventListener("change",()=>{const f=inp.files[0];if(f)rkReadPdf(f,statsMonth)});
+  $("statsBody").addEventListener("click",async e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
+    if(t.id==="rkGo"){const v=$("rkIn").value.trim();settings.rk=Object.assign({},settings.rk);if(v==="")delete settings.rk[statsMonth];else settings.rk[statsMonth]=toInt(v);delete rkRes[statsMonth];await saveSettingsData();
+      setTimeout(()=>{const r=$("rkCard");if(r)window.scrollTo(0,r.getBoundingClientRect().top+scrollY-12)},60);return}
+    if(t.id==="rkPdf"&&!rkBusy){inp.value="";inp.click()}})})();
+/* ---------- 来年の住民税・国保の目安（ざっくり） ---------- */
+function kyuyoShotoku(x){if(x<=0)return 0;const k=x<=1900000?650000:x<=3600000?x*0.3+80000:x<=6600000?x*0.2+440000:x<=8500000?x*0.1+1100000:1950000;return Math.max(0,Math.floor(x-k))}
+function taxCard(Y,D){const t=settings.taxEst||{},sal=toInt(t.sal||0),soc=toInt(t.soc||0),kok=!!t.kok,inc=Math.max(0,D.income);
+  const ks=kyuyoShotoku(sal),tot=inc+ks,base=Math.max(0,tot-430000-soc),jumin=tot>450000?Math.round(base*0.1/100)*100+5000:0,add=Math.round(inc*0.1/100)*100;
+  const kb=Math.max(0,tot-430000),kLo=Math.round((kb*0.10+50000)/1000)*1000,kHi=Math.round((kb*0.13+60000)/1000)*1000;
+  return `<div class="card num yr" id="taxCard"><h3>${Y+1}年の住民税・国保の目安</h3>
+    <p class="note" style="margin:0 0 8px">${Y}年の所得から、${Y+1}年6月ごろから払う住民税と国保を<b>ざっくり</b>出します。市区町村・家族・控除で変わるので、目安として見てください。</p>
+    <div class="row2"><div><label class="lbl">会社などの給料（年収）</label><input class="fld num" id="txSal" inputmode="numeric" placeholder="なければ0" value="${sal||""}"></div><div><label class="lbl">払った社会保険料など</label><input class="fld num" id="txSoc" inputmode="numeric" placeholder="年金・国保など" value="${soc||""}"></div></div>
+    <label class="chk" style="display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px"><input type="checkbox" id="txKok"${kok?" checked":""}> 国民健康保険に入っている</label>
+    <table class="brk">
+      <tr><td>りらくるの所得</td><td>${yen(inc)}</td></tr>${sal?`<tr><td>給料の所得（給与所得控除のあと）</td><td>${yen(ks)}</td></tr>`:""}
+      <tr><td><b>住民税（年額）</b><br><small class="sub">（所得−基礎控除43万円−社会保険料など）×10％＋均等割 約5,000円</small></td><td><b>約 ${yen(jumin)}</b></td></tr>
+      ${sal?`<tr><td>そのうち、りらくるの分<br><small class="sub">りらくるの所得×10％</small></td><td>約 ${yen(add)}</td></tr>`:""}
+      ${kok?`<tr><td><b>国保（年額・1人）</b><br><small class="sub">（所得−43万円）×10〜13％＋1人あたり5〜6万円</small></td><td><b>約 ${yen(kLo)}〜${yen(kHi)}</b></td></tr>`:""}
+    </table>
+    <p class="note">${sal?"会社員の人は、給料の分の住民税は会社の給料から引かれます。りらくるの分は、確定申告書で「自分で納付（普通徴収）」を選ぶと、自宅に届く納付書で払えます。":"住民税は6月・8月・10月・翌年1月の4回に分けて払うのがふつうです。"}医療費控除・生命保険料控除・ふるさと納税などがあると、もっと少なくなります。正確な額は、6月ごろに届く通知書で確認してください。</p></div>`}
+(function(){$("statsBody").addEventListener("change",async e=>{const id=e.target.id;if(id!=="txSal"&&id!=="txSoc"&&id!=="txKok")return;
+  settings.taxEst={sal:toInt($("txSal").value),soc:toInt($("txSoc").value),kok:$("txKok").checked};await saveSettingsData()})})();
+/* ---------- 自動で入る経費：交通費（出勤日×往復）・毎月の固定費 ---------- */
+function workDays(mk){const t=bizToday(),set=new Set();
+  Object.keys(days).forEach(dk=>{if(dk.startsWith(mk)&&dk<=t&&stayMinDay(dk)>0)set.add(dk)});
+  visits.forEach(v=>{if(v.date.startsWith(mk)&&v.date<=t&&!v.cancel&&!isEtc(v))set.add(v.date)});return set.size}
+function lastDay(mk){const [y,m]=mk.split("-").map(Number);return mk+"-"+pad(new Date(y,m,0).getDate())}
+function autoExp(Y){const out=[],t=bizToday(),c=settings.commute,cats=expCats();
+  for(let m=1;m<=12;m++){const mk=Y+"-"+pad(m);if(mk>t.slice(0,7))break;const end=lastDay(mk)>t?t:lastDay(mk);
+    if(c&&c.amt>0&&(!c.from||mk>=c.from)){const n=workDays(mk);if(n)out.push({id:"auto_c_"+mk,auto:"commute",date:end,cat:c.cat||cats[0].n,amt:n*c.amt,ratio:c.ratio??100,memo:"交通費（自動）"+n+"日×"+c.amt+"円"})}
+    (settings.fixed||[]).forEach(f=>{if(!(f.amt>0)||(f.from&&mk<f.from)||(f.to&&mk>f.to))return;
+      out.push({id:"auto_f_"+f.id+"_"+mk,auto:"fixed",date:end,cat:f.cat,amt:f.amt,ratio:f.ratio??100,memo:(f.name||"毎月の経費")+"（自動）"})})}
+  return out}
+function autoCard(Y){const c=settings.commute||{},cats=expCats(),F=settings.fixed||[],A=autoExp(Y);
+  const sel=(id,v)=>`<select class="fld" id="${id}">${cats.map(x=>`<option${x.n===v?" selected":""}>${esc(x.n)}</option>`).join("")}</select>`;
+  const cSum=A.filter(e=>e.auto==="commute").reduce((a,e)=>a+expBiz(e),0),fSum=A.filter(e=>e.auto==="fixed").reduce((a,e)=>a+expBiz(e),0);
+  const tc=cats.find(x=>x.n.startsWith("旅費交通費"))||cats[0];
+  return `<div class="card num yr" id="autoCard"><h3>自動で入る経費</h3>
+    <p class="note" style="margin:0 0 8px">一度登録すると、毎月の経費に自動で入ります（今日の分まで）。下の経費の一覧に「（自動）」と出ます。</p>
+    <details class="au-det"${c.amt?"":" open"}><summary>🚃 交通費（出勤日×往復）${c.amt?`<small>${yen(c.amt)}／日・${Y}年 ${yen(cSum)}</small>`:""}</summary>
+      <p class="note" style="margin:0 0 6px">お店までの1日の往復の交通費を入れると、入店時間か予約がある日（出勤日）の数をかけて、毎月の交通費にします。車やバイクのガソリン代は割合が違うので、ふだんどおり経費に入れてください。</p>
+      <div class="row2"><div><label class="lbl">1日の往復</label><input class="fld num" id="cmAmt" inputmode="numeric" placeholder="例：460" value="${c.amt||""}"></div><div><label class="lbl">いつから</label><input class="fld num" type="month" id="cmFrom" value="${esc(c.from||(Y+"-01"))}"></div></div>
+      <label class="lbl">種類</label>${sel("cmCat",c.cat||tc.n)}
+      <div class="row2"><div><label class="lbl">仕事の割合</label><div class="pct"><input class="fld num" id="cmRatio" inputmode="numeric" value="${c.ratio??100}">％</div></div><div></div></div>
+      <div class="gap"></div><div class="row2"><button class="btn" id="cmSave">保存</button>${c.amt?`<button class="btn ghost danger" id="cmDel">やめる</button>`:"<span></span>"}</div>
+    </details>
+    <details class="au-det"${F.length?"":""}><summary>📅 毎月決まった経費${F.length?`<small>${F.length}件・${Y}年 ${yen(fSum)}</small>`:""}</summary>
+      <p class="note" style="margin:0 0 6px">スマホ代・Wi-Fi・月極駐車場など、毎月同じ額の物を登録します。金額が変わったら「いつまで」を入れて止め、新しい金額で登録し直してください。</p>
+      ${F.map(f=>`<div class="fx-r"><div><b>${esc(f.name||"名前なし")}</b><small>${yen(f.amt)}／月・仕事${f.ratio??100}％・${esc((f.cat||"").split("（")[0])}・${esc(f.from||"")}〜${esc(f.to||"")}</small></div><button type="button" class="side-link" data-fxdel="${esc(f.id)}">削除</button></div>`).join("")}
+      <div class="row2"><div><label class="lbl">名前</label><input class="fld" id="fxName" placeholder="例：スマホ代"></div><div><label class="lbl">毎月の金額</label><input class="fld num" id="fxAmt" inputmode="numeric" placeholder="0"></div></div>
+      <label class="lbl">種類</label>${sel("fxCat",(cats.find(x=>x.n.startsWith("通信費"))||cats[0]).n)}
+      <div class="row2"><div><label class="lbl">仕事の割合</label><div class="pct"><input class="fld num" id="fxRatio" inputmode="numeric" value="${catRatio((cats.find(x=>x.n.startsWith("通信費"))||cats[0]).n)}">％</div></div><div><label class="lbl">いつから</label><input class="fld num" type="month" id="fxFrom" value="${Y}-01"></div></div>
+      <div class="row2"><div><label class="lbl">いつまで（空なら続く）</label><input class="fld num" type="month" id="fxTo"></div><div></div></div>
+      <div class="gap"></div><button class="btn" id="fxAdd">追加</button>
+    </details></div>`}
+(function(){$("statsBody").addEventListener("click",async e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
+  if(t.dataset.autog){const a=$("autoCard");if(a)window.scrollTo(0,a.getBoundingClientRect().top+scrollY-12);return}
+  if(t.id==="cmSave"){const amt=toInt($("cmAmt").value);if(!amt){toast("1日の往復の金額を入れてください");return}
+    settings.commute={amt,cat:$("cmCat").value,ratio:Math.min(100,toInt($("cmRatio").value)),from:$("cmFrom").value||""};await saveSettingsData();toast("交通費を保存しました");return}
+  if(t.id==="cmDel"){settings.commute=null;await saveSettingsData();toast("交通費の自動計算をやめました");return}
+  if(t.id==="fxAdd"){const amt=toInt($("fxAmt").value),name=$("fxName").value.trim();if(!name){toast("名前を入れてください");return}if(!amt){toast("金額を入れてください");return}
+    const f={id:"f"+Date.now().toString(36),name,amt,cat:$("fxCat").value,ratio:Math.min(100,toInt($("fxRatio").value)),from:$("fxFrom").value||"",to:$("fxTo").value||""};
+    settings.fixed=(settings.fixed||[]).concat(f);await saveSettingsData();toast("「"+name+"」を登録しました");return}
+  if(t.dataset.fxdel){if(t.dataset.armed){settings.fixed=(settings.fixed||[]).filter(f=>f.id!==t.dataset.fxdel);await saveSettingsData();toast("削除しました");return}
+    t.dataset.armed="1";t.textContent="もう一度で削除";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="削除"}},4000)}});
+  $("statsBody").addEventListener("change",e=>{if(e.target.id==="fxCat")$("fxRatio").value=catRatio(e.target.value);if(e.target.id==="cmCat")$("cmRatio").value=catRatio(e.target.value)})})();
 function yearData(Y){
   const months=[];let T={sales:0,side:0,adj:0,sys:0,fac:0,mat:0,risk:0,pay:0};
   for(let m=1;m<=12;m++){const mk=Y+"-"+pad(m);const mv=live(visits.filter(v=>v.date.startsWith(mk)));
@@ -2658,12 +2859,146 @@ function yearData(Y){
     const c=calcNet(mv),risk=riskOf(mv);const r={m,sales:c.sales,side,adj,sys:c.sys,fac:c.fac,mat:c.mat,risk};r.cut=r.sys+r.fac+r.mat+r.risk;r.pay=r.sales-r.cut+side+adj;
     months.push(r);Object.keys(T).forEach(k=>T[k]+=r[k]||0)}
   T.cut=T.sys+T.fac+T.mat+T.risk;
-  const ex=Object.entries(expenses).map(([id,e])=>({id,...e})).filter(e=>(e.date||"").startsWith(Y+"-")).sort((a,b)=>a.date<b.date?1:-1);
+  const ex=Object.entries(expenses).map(([id,e])=>({id,...e})).filter(e=>(e.date||"").startsWith(Y+"-")).concat(autoExp(Y)).sort((a,b)=>a.date<b.date?1:-1);
   const byCat={};ex.forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+expBiz(e)});
   const assets=(settings.assets||[]).map(a=>{const d=deprYear(a,Y);return {...a,depr:d,biz:Math.floor(d*(a.ratio??100)/100)}});
   const expSum=ex.reduce((a,e)=>a+expBiz(e),0)+assets.reduce((a,x)=>a+x.biz,0);
   return {months,T,ex,byCat,assets,expSum,income:T.pay-expSum};
 }
+/* ---------- 確定申告ナビ（年間まとめの画面の上・時期のお知らせ） ---------- */
+const NAVI_KEY="rirakuLog.navi";
+function naviGet(){if(settings.navi)return JSON.parse(JSON.stringify(settings.navi));try{return JSON.parse(lsGet(NAVI_KEY)||"{}")||{}}catch(e){return {}}}
+function naviSet(o){settings.navi=o;saveSettingsData()}
+function naviDone(Y){return (naviGet().done||{})[Y]||[]}
+function naviProf(){return naviGet().prof||null}
+const NAVI_INC={only:"りらくるだけ",sal:"会社員などと掛け持ち",oth:"ほかにも自分の仕事あり"},NAVI_BLUE={yes:"青色申告",no:"白色申告",unk:"白色か青色か確認中"};
+function naviSteps(Y,D){const p=naviProf()||{inc:"only",blue:"no"},T=D.T,gross=T.sales+T.side+T.adj,N=Y+1;
+  const ul=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  const S=[];
+  S.push({id:"kind",t:"白色か青色かを決める",w:"3/15まで",time:"5分",go:null,
+    why:"確定申告には「白色」と「青色」の2種類があります。白色はかんたんです。青色は帳簿をきちんとつける代わりに、所得から最大65万円を引いてもらえて、税金と国保が安くなります。",
+    how:p.blue==="yes"?ul(["青色申告の申請をしているので、"+Y+"年分は青色で申告します。","65万円を引いてもらうには、会計ソフト（弥生など）で帳簿をつけ、e-Taxで提出することが条件です。","帳簿がつけられなかったときは、10万円の控除になります。"])
+      :p.blue==="unk"?ul(["前の年の申告書の控えを見てください。「青色申告決算書」を出していれば青色です。","控えがないときは、税務署に電話で「青色申告の承認を受けていますか」と聞けば教えてもらえます。","分かったら、上の「変更」から選び直してください。"])
+      :ul([Y+"年分は白色で申告します（青色にするには、その年の3/15までに申請が必要です）。",N+"年分から青色にしたいときは、"+N+"年3/15までに「所得税の青色申告承認申請書」を税務署に出します（e-Taxでも出せます）。","初めての年は白色で慣れてから、青色にするのもおすすめです。"]),
+    no:ul(["白色のままでも、申告そのものはちゃんとできます。"]),
+    help:"迷ったら、最初の1年は白色で大丈夫です。"});
+  S.push({id:"env",t:"レシートを月ごとの封筒へ",w:"毎月",time:"1回10秒",go:null,
+    why:"仕事に使ったお金は「経費」になり、その分だけ税金が安くなります。ただし証拠（レシート・領収書）がないと認められないことがあります。申告のあとも5〜7年はとっておきます。",
+    need:ul(["封筒12枚。「1月」「2月」…と書きます（100円ショップので十分）","控除の書類用に「控除」と書いた封筒をもう1枚"]),
+    how:ul(["お店への行き帰りの電車・バス・駐車場・ガソリン代の領収書","施術着・タオル・オイルなど、仕事で使う物のレシート","研修代・本のレシート","もらったら、その月の封筒に入れるだけ。入力は12月にまとめてやります"]),
+    no:ul(["スマホ代・Wi-Fi代（年末に1年分まとめて入れます）","自分の食事・服など、仕事に関係ない物","りらくるの手数料（アプリが自動で計算しています）"]),
+    help:"レシートがもらえないバス代などは、メモに「日付・行き先・金額」を書いて封筒に入れれば大丈夫です。"});
+  S.push({id:"exp",t:"経費をまとめて入力",w:"12月",time:"30分",go:["exp","経費の入力へ"],
+    why:"経費を入れると、その分だけ所得が減って、税金と国保が安くなります。",
+    need:ul(["1〜12月の封筒","仕事に使ったカードの明細","スマホ代・Wi-Fi代の1年分の明細（ネットの明細や通帳）"]),
+    how:ul(["下の「経費の入力へ」を押します","「📷 領収書を撮って入力」で封筒の領収書を撮ると、日付・金額・お店を読み取って入れてくれます（まとめて何枚でも）。読み取れないものは手で入れます","内容を確認して「経費を追加」。種類（交通費・消耗品など）が違っていたら直します","撮ったあとも、紙の領収書は封筒に戻してとっておきます（写真はアプリに保存されません）","スマホ代などは「12/31・1年分の合計」で1件だけ入れます","仕事以外にも使う物（スマホ・車など）は、仕事で使う割合（％）の分だけ経費になります。割合は種類ごとに最初から入っています"]),
+    no:ul(["毎日の入力（まとめてでOK）","りらくるの手数料（自動で入っています）"]),
+    help:"種類が分からないときは、入力欄の「🔍 種類が分からないとき」で買った物の名前を入れると、どの種類か教えてくれます。見つからなければ「雑費」で大丈夫です。仕事とプライベートの割合は、だいたいでかまいませんが、説明できる理由（週何日使うかなど）を考えておきます。"});
+  S.push({id:"asset",t:"10万円以上の物を登録",w:"12月",time:"5分",go:["asset","減価償却へ"],
+    why:"車・バイクなど10万円以上の物は、買った年に全部ではなく、使える年数に分けて経費にします（減価償却）。",
+    need:ul(["買った物の金額と、買った月が分かる物（契約書・領収書）"]),
+    how:ul(["下の「減価償却へ」を押します","名前・買った金額・買った月・使える年数・仕事で使う割合を入れます","新車の普通車は6年、軽自動車は4年。中古はもっと短くなります","毎年の分は、アプリが自動で計算します"]),
+    no:ul(["10万円未満の物（経費にそのまま入れます）",p.blue==="yes"?"青色なら30万円未満の物は買った年に全額経費にできます（年300万円まで）":"今年10万円以上の物を買っていなければ、何もしなくてOKです"]),
+    help:"年数が分からないときは、国税庁の「耐用年数表」で調べるか、税務署に聞けば教えてもらえます。"});
+  S.push({id:"docs",t:"控除の書類を集める",w:"10〜1月",time:"届いたら封筒へ",go:null,
+    why:"払った保険料などは「控除」として所得から引いてもらえます。書類は秋から1月にかけて届くので、「控除」の封筒にまとめておきます。",
+    how:ul((p.inc==="sal"?["<b>源泉徴収票</b>：会社から1月ごろ（12月の給料と一緒のことも）。給料の申告に必要です"]:[]).concat(["<b>国民年金</b>：控除証明書のはがき（11月ごろ）","<b>国民健康保険</b>：1年に払った額（市区町村の通知か、通帳・カードの明細）","<b>生命保険・地震保険</b>：控除証明書（10〜11月ごろ）","<b>iDeCo・小規模企業共済</b>：払込証明書（10〜11月ごろ）","<b>ふるさと納税</b>：寄附した自治体からの受領証明書。確定申告をするとワンストップ特例は使えなくなるので、全部の自治体の分を入れます","<b>医療費</b>：家族の分も合わせて年10万円をこえたら（医療費通知かレシート）"])),
+    no:ul(["当てはまらない書類は、探さなくてOKです"]),
+    help:"マイナンバーカードで「マイナポータル連携」をすると、e-Taxのときに保険料などが自動で入るものもあります。"});
+  S.push({id:"dec",t:"12月分の精算を確認",w:"1月",time:"5分",go:["top","年間まとめを見る"],
+    why:"12月分の精算が確定すると、1年分の売上と手数料がそろいます。",
+    how:ul(["1月上旬に、りらくるで12月分の売上精算を確定します","りらくるの売上精算書の「今年度合計」の入金額と、このアプリの「入金額の合計」（今は "+yen(T.pay)+"）を見比べます","同じなら完了です"]),
+    no:ul(["1件ずつ見比べること（合計が合っていれば大丈夫）"]),
+    help:"ずれていたら、月ごとに精算書と集計タブの「入金予定額」を見比べると、どの月か分かります。"});
+  const small=p.inc==="sal"&&D.income<=200000;
+  S.push({id:"make",t:"作成コーナーで入力",w:"2/16〜",time:"1〜2時間",go:null,
+    why:"国税庁の「確定申告書等作成コーナー」に数字を入れると、税金の計算は全部自動でやってくれます。",
+    need:ul(["マイナンバーカードとスマホ（e-Taxで出すとき）","このアプリの数字（下の表）","控除の書類（ステップ5）"]),
+    how:(small?`<p class="nv-warn">${Y}年のりらくるの所得が20万円以下なので、給料が1か所で年末調整が済んでいれば、確定申告はいらない場合があります。その場合も、お住まいの市区町村への<b>住民税の申告</b>は必要です。医療費控除などで確定申告をするときは、この所得も入れます。</p>`:"")
+      +`<table class="nv-tb"><tr><td>収入（売上＋付随業務＋報酬調整額）</td><td>${yen(gross)}</td></tr><tr><td>りらくるへの支払い（支払手数料）</td><td>${yen(T.cut)}</td></tr><tr><td>記録した経費と減価償却</td><td>${yen(D.expSum)}</td></tr><tr><td><b>所得</b></td><td><b>${yen(D.income)}</b></td></tr></table>`
+      +ul(["「確定申告書等作成コーナー」をスマホで開き、「作成開始」→「e-Taxで提出」を選びます",p.blue==="yes"?"「所得税」→ 先に「青色申告決算書」を作ります（会計ソフトで作った数字を入れます）":"「所得税」→ 先に「収支内訳書」を作ります","「収入金額」に上の収入、「経費」にりらくるへの支払いと経費を、科目ごとに入れます（年間まとめのCSVに科目ごとの金額があります）"].concat(p.inc==="sal"?["次に「給与所得」で、源泉徴収票の数字を入れます"]:[]).concat(p.inc==="oth"?["ほかの自分の仕事の売上・経費も、同じ収支内訳書（決算書）に足します"]:[]).concat(["控除の書類の数字を入れます","最後に、作成コーナーが税金を計算してくれます"])),
+    no:ul(["税金の計算（作成コーナーが自動でやります）"]),
+    help:"分からない欄は、税務署の電話相談か、2〜3月に税務署に開設される申告相談会場で聞けます。"});
+  S.push({id:"submit",t:"e-Taxで提出",w:"3/15まで",time:"10分",go:null,
+    why:"作った申告書を税務署に送ります。期限は"+N+"年3/15です。",
+    how:ul(["作成コーナーの最後に、マイナンバーカードをスマホで読み取って送信します","送ったあとの控え（PDF）を保存しておきます","税金を払うときは、振替納税（4月に口座から引き落とし）・クレジットカード・スマホ決済などで払えます","払いすぎていたら、1〜2か月ほどで口座に戻ってきます（還付）"]),
+    no:ul(["税務署に行くこと（e-Taxなら家で終わります）"]),
+    help:"マイナンバーカードがないときは、印刷して税務署に郵送か持っていくこともできます。"});
+  return S}
+const NAVI_AT={kind:0,env:0,docs:9,exp:11,asset:11,dec:12,make:13,submit:13};
+// 今やること：まだのステップのうち、時期が来ているいちばん新しいもの（なければ最初のまだのもの）
+function naviNext(Y,S,done){const t=bizToday(),cur=(Number(t.slice(0,4))-Y)*12+Number(t.slice(5,7))-1;
+  const open=S.filter(s=>!done.includes(s.id));if(!open.length)return null;
+  const due=open.filter(s=>NAVI_AT[s.id]<=cur);if(!due.length)return open[0];const m=Math.max(...due.map(s=>NAVI_AT[s.id]));return due.find(s=>NAVI_AT[s.id]===m)}
+function naviCard(Y,D){const p=naviProf(),done=naviDone(Y),S=naviSteps(Y,D),nx=naviNext(Y,S,done);
+  if(!p)return `<div class="card nv"><h3>📋 確定申告ナビ（${Y}年分）</h3><p class="note" style="margin:0 0 10px">確定申告までにやることを、時期ごとに1つずつ案内します。はじめに2つだけ質問します。</p><button class="btn" data-navi="setup">はじめる</button></div>`;
+  return `<div class="card nv"><h3>📋 確定申告ナビ（${Y}年分）</h3>
+    <div class="sub">${NAVI_INC[p.inc]}・${NAVI_BLUE[p.blue]}　<button type="button" class="side-link" data-navi="setup">変更</button></div>
+    <div class="nv-bar">${S.map(s=>`<span${done.includes(s.id)?' class="d"':""}></span>`).join("")}</div>
+    <div class="sub">${done.length} / ${S.length} 完了</div>
+    ${nx?`<button type="button" class="nv-now" data-navi="step" data-i="${S.indexOf(nx)}"><small>▶ 今やること（${nx.w}）</small><span>${S.indexOf(nx)+1}. ${nx.t}</span></button>`:`<div class="nv-now nv-fin"><span>🎉 ${Y}年分はすべて完了しました</span></div>`}
+    ${S.map((s,i)=>`<button type="button" class="nv-st${done.includes(s.id)?" d":s===nx?" n":""}" data-navi="step" data-i="${i}"><span class="c">${done.includes(s.id)?"✓":i+1}</span><span class="t">${s.t}</span><span class="w">${s.w}</span></button>`).join("")}
+  </div>`}
+let naviCur=null;
+function naviOpen(Y,i){const D=yearData(Y),S=naviSteps(Y,D),s=S[i];if(!s)return;naviCur={Y,i};const done=naviDone(Y).includes(s.id);
+  const sec=(h,b)=>b?`<h4>${h}</h4>${b.startsWith("<")?b:"<p>"+b+"</p>"}`:"";
+  $("naviSheet").innerHTML=`<div class="nv-top"><button type="button" class="nv-back" data-nv="close">‹</button><b>${i+1}. ${s.t}</b></div>
+    <div class="sub">ステップ ${i+1} / ${S.length}　・　${s.w}　・　目安 ${s.time}</div>
+    <div class="nv-sec">${sec("なぜ必要？",s.why)}${sec("用意するもの",s.need)}${sec(s.id==="env"?"入れるもの":"やり方",s.how)}${sec(s.id==="env"?"入れなくていいもの":"やらなくていいこと",s.no)}${sec("困ったとき",s.help)}</div>
+    ${s.go?`<button class="btn ghost" data-nv="go" data-go="${s.go[0]}">${s.go[1]} ›</button><div class="gap"></div>`:""}
+    <button class="btn${done?" ghost":""}" data-nv="done">${done?"完了を取り消す":"✓ 完了にする"}</button>
+    <div class="nv-nav">${i>0?`<button type="button" class="side-link" data-nv="prev">‹ 前のステップ</button>`:"<span></span>"}${i<S.length-1?`<button type="button" class="side-link" data-nv="next">次のステップ ›</button>`:""}</div>
+    <p class="note" style="margin-top:16px">このナビは目安です。正式な判断は、税務署か税理士に確認してください。</p>`;
+  $("naviSheet").hidden=false;$("naviSheet").scrollTop=0}
+function naviClose(){$("naviSheet").hidden=true;naviCur=null}
+function naviSetup(){const p=naviProf()||{};const opt=(k,v,t,s)=>`<button type="button" class="nv-opt" data-k="${k}" data-v="${v}" aria-pressed="${p[k]===v}"><b>${t}</b>${s?`<span class="sub">${s}</span>`:""}</button>`;
+  $("naviSheet").innerHTML=`<div class="nv-top"><button type="button" class="nv-back" data-nv="close">‹</button><b>確定申告ナビの設定</b></div>
+    <p class="sub">あなたに合った説明を出します。あとから変えられます。</p>
+    <h4>りらくる以外の収入はありますか？</h4>
+    ${opt("inc","only","ない（りらくるだけ）","アプリの数字で申告できます")}${opt("inc","sal","会社員・アルバイトと掛け持ち","源泉徴収票も使います。20万円以下かどうかも見ます")}${opt("inc","oth","ほかにも自分の仕事がある","その仕事の分も合わせて申告します")}
+    <h4>青色申告の申請をしていますか？</h4>
+    <div class="nv-row">${opt("blue","yes","している")}${opt("blue","no","していない")}${opt("blue","unk","分からない")}</div>
+    <div class="gap"></div><button class="btn" data-nv="save">決定</button>`;
+  $("naviSheet").hidden=false;$("naviSheet").scrollTop=0}
+function naviGoYear(Y){statsMode="y";statsYear=Y;document.querySelectorAll("#sMode button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sm==="y"?"true":"false"));
+  if(KO_LAYOUT)statsPart="sum";expEditId=null;asEditId=null;renderStats();show("stats")}
+(function(){const sh=document.createElement("div");sh.id="naviSheet";sh.hidden=true;document.body.appendChild(sh);
+  sh.addEventListener("click",e=>{const o=e.target.closest(".nv-opt");if(o){sh.querySelectorAll(`.nv-opt[data-k="${o.dataset.k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===o?"true":"false"));return}
+    const b=e.target.closest("[data-nv]");if(!b)return;const a=b.dataset.nv;
+    if(a==="close"){naviClose();return}
+    if(a==="save"){const g=k=>{const x=sh.querySelector(`.nv-opt[data-k="${k}"][aria-pressed="true"]`);return x?x.dataset.v:null};const inc=g("inc"),blue=g("blue");if(!inc||!blue){toast("2つとも選んでください");return}
+      const o=naviGet();o.prof={inc,blue};naviSet(o);naviClose();renderStats();return}
+    if(!naviCur)return;const {Y,i}=naviCur,S=naviSteps(Y,yearData(Y));
+    if(a==="prev"){naviOpen(Y,i-1);return}if(a==="next"){naviOpen(Y,i+1);return}
+    if(a==="done"){const o=naviGet();o.done=o.done||{};const l=o.done[Y]||[],id=S[i].id;o.done[Y]=l.includes(id)?l.filter(x=>x!==id):l.concat(id);naviSet(o);naviClose();renderStats();
+      if(o.done[Y].includes(id))toast("完了にしました");return}
+    if(a==="go"){const t=b.dataset.go;naviClose();naviGoYear(Y);setTimeout(()=>{let el=null;
+      if(t==="exp")el=[...$("statsBody").querySelectorAll("h3")].find(h=>h.textContent.startsWith("経費"));
+      if(t==="asset")el=[...$("statsBody").querySelectorAll("h3")].find(h=>h.textContent.startsWith("減価償却"));
+      if(t==="top")el=[...$("statsBody").querySelectorAll("h3")].find(h=>h.textContent.startsWith("りらくるの収入"));
+      if(el){const c=el.closest(".card");if(t==="exp"){const d=c.querySelector("details");if(d&&!d.classList.contains("yr-det"))d.open=true}
+        if(t==="asset"){const d=c.querySelector("details.yr-det2");if(d)d.open=true}
+        window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-12)}},80)}});
+  $("statsBody").addEventListener("click",e=>{const b=e.target.closest?e.target.closest("[data-navi]"):null;if(!b)return;e.stopPropagation();
+    if(b.dataset.navi==="setup")naviSetup();else naviOpen(statsYear,Number(b.dataset.i))},true);
+})();
+// 時期のお知らせ（年に数回・1回ずつ）。年間まとめが使える版だけ
+const NAVI_POPS=[{id:"exp",from:"12-10",to:"12-31",dy:0,t:"今年の経費をまとめて入れる時期です",b:"12月のうちに、1年分のレシートと明細から経費を入れておくと、2月の申告がすぐ終わります。目安は30分です。"},
+  {id:"docs",from:"01-05",to:"01-31",dy:-1,t:"控除の書類はそろいましたか？",b:"国民年金・生命保険の控除証明書、会社の源泉徴収票などを「控除」の封筒にまとめておきましょう。"},
+  {id:"make",from:"02-16",to:"03-05",dy:-1,t:"確定申告が始まりました",b:"受付は3/15までです。アプリの数字を見ながら、作成コーナーで入力していきましょう。"},
+  {id:"submit",from:"03-06",to:"03-15",dy:-1,t:"確定申告の締め切りは3/15です",b:"まだ提出していなければ、今週のうちに済ませましょう。"}];
+let naviPopCur=null;
+function maybeNaviPop(){if($("sMode").hidden||!visits.length)return false;const t=bizToday(),md=t.slice(5),y=Number(t.slice(0,4)),o=naviGet();
+  const n=NAVI_POPS.find(x=>md>=x.from&&md<=x.to&&!((o.done||{})[y+x.dy]||[]).includes(x.id)&&!((o.popSeen||[]).includes(x.id+(y+x.dy)))&&!(o.snooze&&o.snooze[x.id+(y+x.dy)]>t));
+  if(!n)return false;const Y=y+n.dy;naviPopCur={...n,Y};
+  $("naviPop").querySelector("h2").textContent=n.t;$("naviPop").querySelector(".nvp-b").textContent=n.b;$("naviPop").hidden=false;return true}
+(function(){const d=document.createElement("div");d.id="naviPop";d.hidden=true;
+  d.innerHTML=`<div class="bg"></div><div class="card2" role="dialog" aria-modal="true"><p class="sub" style="margin:0 0 4px">📋 確定申告ナビ</p><h2></h2><p class="nvp-b"></p><button class="btn" id="nvpGo">やり方を見る</button><div class="gap"></div><button class="btn ghost" id="nvpLater">あとで（1週間後）</button></div>`;
+  document.body.appendChild(d);
+  const close=go=>{const c=naviPopCur,o=naviGet();if(c){const k=c.id+c.Y;if(go){o.popSeen=(o.popSeen||[]).concat(k)}else{const dt=new Date(bizToday()+"T00:00");dt.setDate(dt.getDate()+7);o.snooze=o.snooze||{};o.snooze[k]=dateKey(dt)}naviSet(o)}
+    d.hidden=true;if(go&&c){naviGoYear(c.Y);const S=naviSteps(c.Y,yearData(c.Y));const i=S.findIndex(s=>s.id===c.id);if(!naviProf())naviSetup();else if(i>=0)naviOpen(c.Y,i)}};
+  d.querySelector("#nvpGo").addEventListener("click",()=>close(true));d.querySelector("#nvpLater").addEventListener("click",()=>close(false));d.querySelector(".bg").addEventListener("click",()=>close(false));
+})();
 function renderYear(){
   const Y=statsYear,D=yearData(Y),T=D.T;$("sMonth").textContent=Y+"年（1〜12月）";
   const has=D.months.some(Boolean);
@@ -2684,13 +3019,19 @@ function renderYear(){
       ${D.months.map((r,i)=>r?`<tr><td>${i+1}月</td><td>${yen(r.sales)}</td><td>−${yen(r.cut)}</td><td>${yen(r.pay)}</td></tr>`:`<tr class="none"><td>${i+1}月</td><td colspan="3">記録なし</td></tr>`).join("")}
     </table>`:`<p class="note">この年の記録はまだありません。</p>`}
   </div>
+  ${autoCard(Y)}
   <div class="card num yr">
     <h3>経費（${Y}年）</h3>
     <p class="note" style="margin:0 0 8px">仕事に使ったお金を記録します。種類は確定申告の勘定科目に合わせています。車やスマホのように仕事以外にも使う物は、仕事で使う割合（％）の分だけ経費になります。割合の根拠（使った日数・距離など）は控えておきましょう。</p>
+    ${eEdit?"":`<button type="button" class="btn ghost" id="exOcr">📷 領収書を撮って入力</button>
+    <p class="note" style="margin:6px 0 10px">領収書・レシートを撮る（または写真を選ぶ）と、日付・金額・お店の名前を読み取って下の欄に入れます。何枚でもまとめて選べます。読み取れないときや間違っているときは、下の欄で直すか、そのまま手で入力してください。<b>写真はアプリに保存しません。紙の領収書は捨てずに、月ごとの封筒にとっておいてください（申告のあとも5〜7年）。</b></p>`}
+    ${rcptCur?`<div class="rc-bar"><b>領収書 ${rcptCur.n} / ${rcptCur.of}</b>：${rcptCur.ok?"読み取った内容を確認して「経費を追加」を押してください。":"うまく読み取れませんでした。手で入力してください。"}<button type="button" class="side-link" id="exOcrSkip">${rcptQ.length?"この1枚をとばす":"やめる"}</button></div>`:""}
     <div class="exf" id="expForm">
       <div class="row2"><div><label class="lbl">日付</label><input class="fld num" type="date" id="exDate" value="${esc(eEdit?eEdit.date:(today.startsWith(Y+"-")?today:Y+"-12-31"))}"></div>
         <div><label class="lbl">金額</label><input class="fld num" id="exAmt" inputmode="numeric" placeholder="0" value="${eEdit?eEdit.amt:""}"></div></div>
       <label class="lbl">種類</label><select class="fld" id="exCat">${cats.map(c=>`<option${eEdit&&eEdit.cat===c.n?" selected":""}>${esc(c.n)}</option>`).join("")}${eEdit&&!cats.some(c=>c.n===eEdit.cat)?`<option selected>${esc(eEdit.cat)}</option>`:""}</select>
+      <button type="button" class="side-link" id="exFindT">🔍 種類が分からないとき</button>
+      <div class="ex-find" id="exFind" hidden><input class="fld" id="exFindQ" placeholder="買った物・払った物（例：タオル、ガソリン、スマホ）" enterkeyhint="search"><div id="exFindR"></div></div>
       <div class="row2"><div><label class="lbl">仕事で使う割合</label><div class="pct"><input class="fld num" id="exRatio" inputmode="numeric" value="${eEdit?(eEdit.ratio??100):catRatio(cats[0].n)}">％</div></div>
         <div><label class="lbl">経費になる額</label><div class="big2" id="exBiz">${yen(eEdit?expBiz(eEdit):0)}</div></div></div>
       <label class="lbl">メモ（店名・内容など）</label><input class="fld" id="exMemo" value="${esc(eEdit?eEdit.memo||"":"")}" placeholder="例：ガソリン代、オイル">
@@ -2699,7 +3040,7 @@ function renderYear(){
       ${eEdit?`<div class="gap"></div><div class="row2"><button class="btn ghost" id="exCancel">やめる</button><button class="btn ghost danger" id="exDel">${expDelArmed?"もう一度で削除":"この経費を削除"}</button></div>`:""}
     </div>
     ${Object.keys(D.byCat).length?`<table class="brk" style="margin-top:12px">${cats.map(c=>c.n).concat(Object.keys(D.byCat).filter(n=>!cats.some(c=>c.n===n))).filter(n=>D.byCat[n]).map(n=>`<tr><td>${esc(n)}</td><td>${yen(D.byCat[n])}</td></tr>`).join("")}</table>`:""}
-    ${D.ex.length?`<div class="exl">${D.ex.map(e=>`<button type="button" class="exi" data-exid="${esc(e.id)}"><span class="d">${Number(e.date.slice(5,7))}/${Number(e.date.slice(8))}</span><span class="c">${esc(e.cat)}${e.memo?`<small>${esc(e.memo)}</small>`:""}</span><span class="a">${yen(expBiz(e))}${(e.ratio??100)<100?`<small>${yen(e.amt)}×${e.ratio}％</small>`:""}</span></button>`).join("")}</div>`:`<p class="note">まだ経費はありません。</p>`}
+    ${D.ex.length?`<div class="exl">${D.ex.map(e=>`<button type="button" class="exi${e.auto?" exa":""}" ${e.auto?`data-autog="1"`:`data-exid="${esc(e.id)}"`}><span class="d">${Number(e.date.slice(5,7))}/${Number(e.date.slice(8))}</span><span class="c">${esc(e.cat)}${e.memo?`<small>${esc(e.memo)}</small>`:""}</span><span class="a">${yen(expBiz(e))}${(e.ratio??100)<100?`<small>${yen(e.amt)}×${e.ratio}％</small>`:""}</span></button>`).join("")}</div>`:`<p class="note">まだ経費はありません。</p>`}
     <details class="yt-det yr-det"><summary></summary>
       <p class="note">種類と、最初に入る「仕事で使う割合」を変えられます。</p>
       ${cats.map((c,i)=>`<div class="catrow"><input class="fld" data-catn="${i}" value="${esc(c.n)}"><input class="fld num" data-catr="${i}" inputmode="numeric" value="${c.r}"><span>％</span><button type="button" class="side-link" data-catdel="${i}">削除</button></div>`).join("")}
@@ -2727,15 +3068,76 @@ function renderYear(){
     </table>
     <p class="note">会社員などの給料がある人は、この所得が年20万円を超えると確定申告が必要です。青色申告の控除などはここには入っていません。確定申告の期間は翌年2/16〜3/15です。確定申告では「売上」と「りらくるへの支払い」を分けて書く方法もあります。正式な金額は、りらくるの明細と領収書で確認し、分からないところは税務署や税理士に相談してください。</p>
     <button class="btn ghost" id="yrCsv">${Y}年のまとめをCSVで保存</button>
+    <p class="note">Excel・Googleスプレッドシートで開けます。弥生以外（freee・マネーフォワード・e-Taxの確定申告書等作成コーナーなど）で申告するときは、このまとめの金額を見ながら入力してください。</p>
     <div class="gap"></div>
     <button class="btn ghost" id="yrYayoi">弥生に取り込むCSVを保存</button>
     <p class="note">やよいの白色申告・青色申告 オンラインの「スマート取引取込」→「CSVファイル取込」で読み込めます。りらくるの月ごとの売上・手数料と、記録した経費（仕事の割合の分）が1行ずつ入ります。減価償却は入らないので、弥生の固定資産に登録してください。同じファイルを2回取り込むと二重になるので注意してください。</p>
   </div>`;
+  $("statsBody").insertAdjacentHTML("afterbegin",naviCard(Y,D));
+  if(RK_CHECK){const yc=[...$("statsBody").querySelectorAll(".card")].find(c=>(c.querySelector("h3")||{}).textContent?.startsWith("所得の目安"));if(yc)yc.insertAdjacentHTML("afterend",taxCard(Y,D))}
   $("statsBody").insertAdjacentHTML("beforeend",etcYearCard(Y));
   const upBiz=()=>{$("exBiz").textContent=yen(Math.floor(toInt($("exAmt").value)*Math.min(100,toInt($("exRatio").value))/100))};
   $("exAmt").addEventListener("input",upBiz);$("exRatio").addEventListener("input",upBiz);upBiz();
   $("exCat").addEventListener("change",()=>{$("exRatio").value=catRatio($("exCat").value);upBiz()});
+  if(rcptCur&&rcptCur.fill){const f=rcptCur.fill;rcptCur.fill=null;if(f.date)$("exDate").value=f.date;if(f.amt)$("exAmt").value=f.amt;if(f.memo)$("exMemo").value=f.memo;
+    if(f.cat){$("exCat").value=f.cat;$("exRatio").value=catRatio(f.cat)}upBiz();setTimeout(()=>$("expForm").scrollIntoView({block:"center"}),60)}
 }
+/* ---------- 種類の検索（何の経費か分からないとき） ---------- */
+const EXP_DICT=[
+ ["旅費交通費","電車 バス 地下鉄 JR 西鉄 タクシー 駐車場 パーキング コインパーキング 高速 ETC 有料道路 新幹線 飛行機 ホテル 宿泊 出張 交通費 定期","お店や研修への行き帰りの交通費・駐車場代"],
+ ["車両費","ガソリン 給油 軽油 オイル交換 車検 修理 タイヤ バッテリー 洗車 点検 バイク 原付 自転車の修理 カー用品","仕事で使う車・バイクの費用（仕事で使う割合の分だけ）"],
+ ["損害保険料","自動車保険 任意保険 バイク保険 火災保険 賠償責任保険","仕事で使う車などの保険（割合の分だけ）。生命保険は経費ではなく控除"],
+ ["租税公課","自動車税 軽自動車税 重量税 印紙 収入印紙 事業税 個人事業税","仕事に関係する税金。所得税・住民税は経費になりません"],
+ ["消耗品費","タオル バスタオル フェイスタオル シーツ 施術着 ユニフォーム 白衣 オイル クリーム ジェル アルコール 消毒 マスク 手袋 ティッシュ 洗剤 柔軟剤 ハンガー 文房具 ボールペン ノート 電池 充電器 ケーブル イヤホン かばん 靴 サンダル 枕 クッション マット 時計 スマホケース 100円ショップ ダイソー","仕事で使う10万円未満の物"],
+ ["図書研究費","本 書籍 雑誌 解剖学 教科書 セミナー 研修 講習 勉強会 オンライン講座 動画講座 検定 試験 受験料 資格","技術や知識のための本・研修・検定"],
+ ["通信費","スマホ 携帯 携帯代 通話 Wi-Fi ポケットWi-Fi インターネット 光回線 切手 郵便 レターパック","仕事で使う通信の費用（割合の分だけ）"],
+ ["水道光熱費","電気 電気代 ガス ガス代 水道 水道代","自宅で仕事をする場合の光熱費（割合の分だけ）"],
+ ["支払家賃","家賃 部屋代 レンタルスペース 駐車場の月極","仕事に使う部屋の家賃（割合の分だけ）。月極駐車場は車両費でも可"],
+ ["交際費","手土産 お菓子 差し入れ 贈り物 お歳暮 お中元 お祝い 香典 接待 会食","仕事の付き合いの費用。自分だけの食事は入りません"],
+ ["雑費","クリーニング 振込手数料 手数料 ATM 銀行手数料 印刷 コピー 写真 証明写真 名刺 ゴミ袋","ほかの種類に当てはまらない少しの費用"]];
+const EXP_NOT=[["食事 昼ごはん 弁当 コンビニ飯 外食 カフェ コーヒー 飲み物","自分の食事は経費になりません"],["服 私服 下着 美容院 散髪 化粧品","普段も使う服・美容は経費になりません（施術着は消耗品費）"],["国民年金 年金 国保 国民健康保険 健康保険 iDeCo 小規模企業共済","経費ではなく「控除」です（確定申告ナビのステップ5）"],["生命保険 医療保険 がん保険 地震保険","経費ではなく「控除」です（確定申告ナビのステップ5）"],["病院 薬 整骨院 歯医者 健康診断 人間ドック","経費ではなく「医療費控除」の対象です（年10万円をこえたら）"],["所得税 住民税 罰金 反則金 駐車違反","経費になりません"],["ふるさと納税 寄附","経費ではなく「寄附金控除」です"]];
+function expFind(q){q=q.normalize("NFKC").trim().toLowerCase();if(!q)return "";
+  const hit=(w)=>w.toLowerCase().split(" ").some(x=>x.includes(q)||q.includes(x));
+  const cats=expCats(),out=[];
+  EXP_DICT.forEach(([k,w,d])=>{if(hit(w)||k.includes(q)){const c=cats.find(x=>x.n.startsWith(k))||cats.find(x=>x.n.startsWith("雑費"));if(c)out.push(`<div class="ef-r"><div><b>${esc(c.n)}</b><small>${d}</small></div><button type="button" class="btn ghost ef-b" data-efcat="${esc(c.n)}">これにする</button></div>`)}});
+  EXP_NOT.forEach(([w,d])=>{if(hit(w))out.push(`<div class="ef-r ef-no"><div><b>⚠ 経費ではありません</b><small>${d}</small></div></div>`)});
+  return out.length?out.join(""):`<p class="note">見つかりませんでした。ほかに当てはまらない少しの費用なら「雑費」で大丈夫です。迷うものは、メモに何を買ったか書いておけば、あとで税務署や税理士に聞くときに困りません。</p>`}
+(function(){$("statsBody").addEventListener("click",e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
+  if(t.id==="exFindT"){const f=$("exFind");f.hidden=!f.hidden;if(!f.hidden){$("exFindQ").focus();$("exFindR").innerHTML=""}}
+  if(t.dataset.efcat){$("exCat").value=t.dataset.efcat;$("exCat").dispatchEvent(new Event("change"));$("exFind").hidden=true;toast("種類を「"+t.dataset.efcat.split("（")[0]+"」にしました")}});
+  $("statsBody").addEventListener("input",e=>{if(e.target.id==="exFindQ")$("exFindR").innerHTML=expFind(e.target.value)})})();
+/* ---------- 領収書の読み取り（写真は保存しない） ---------- */
+let rcptQ=[],rcptCur=null,rcptN=0,rcptOf=0;
+const RCPT_CAT=[["車両費",/ENEOS|エネオス|出光|apollo|アポロ|コスモ石油|COSMO|シェル|Shell|キグナス|ガソリン|給油|レギュラー|ハイオク|軽油|オートバックス|イエローハット|ジェームス|洗車/i],
+  ["旅費交通費",/駐車|パーキング|PARKING|タイムズ|Times|リパーク|NPC|名鉄協商|西鉄|JR|地下鉄|交通局|乗車|バス|タクシー|TAXI|高速|NEXCO|ETC/i],
+  ["図書研究費",/書店|書房|ブックス|BOOKS?|紀伊國屋|紀伊国屋|蔦屋|TSUTAYA|ジュンク堂|丸善|セミナー|講習|研修/i],
+  ["通信費",/docomo|ドコモ|ソフトバンク|SoftBank|楽天モバイル|郵便局|切手/i],
+  ["消耗品費",/ダイソー|DAISO|セリア|Seria|キャンドゥ|ドラッグ|薬局|ホームセンター|ナフコ|グッデイ|コーナン|カインズ|ニトリ|無印|ユニクロ|ワークマン|ハンズ|ロフト|Amazon|アマゾン|ヨドバシ|ビックカメラ|ケーズ|エディオン/i]];
+function rcptParse(raw){const L=raw.normalize("NFKC").split(/\r?\n/).map(l=>l.replace(/\s+/g,"")).filter(Boolean),all=L.join("\n");
+  // 日付
+  let date="";const dm=all.match(/(令和|R)?(\d{1,4})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/);
+  if(dm){let y=Number(dm[2]);if(dm[1])y=2018+y;else if(y<100)y=2000+y;const mo=Number(dm[3]),d=Number(dm[4]);
+    if(y>=2015&&y<=2099&&mo>=1&&mo<=12&&d>=1&&d<=31)date=y+"-"+pad(mo)+"-"+pad(d)}
+  // 金額（「合計」などの行を優先。小計・預り・お釣り・税の行は使わない）
+  const num=t=>{const m=t.replace(/[,，.](?=\d{3}(\D|$))/g,"").match(/[¥￥\\]?(\d{2,7})(円)?/g);return m?m.map(x=>Number(x.replace(/\D/g,""))):[]};
+  const bad=/小計|対象|内税|消費税|税額|預り|預かり|お預|釣|ポイント|残高|値引|割引|TEL|電話|No\.|番号/i;
+  let amt=0;for(const l of L){if(/合計|お買上|お買い上げ|領収金額|ご請求|お支払|支払金額|税込/.test(l)&&!bad.test(l.replace(/税込/,""))){const n=num(l.replace(/^.*?(合計|お買上げ?|お買い上げ|領収金額|ご請求額?|お支払金額?|支払金額|税込)/,""));if(n.length){amt=n[0];break}}}
+  if(!amt){const c=L.filter(l=>/[¥￥円]/.test(l)&&!bad.test(l)).flatMap(num).filter(n=>n<1000000);if(c.length)amt=Math.max(...c)}
+  // お店の名前（上の方の、領収書・日付・電話でない行）
+  const memo=(L.slice(0,5).find(l=>!/領収|レシート|receipt|様|\d{2,}[-\/年]|TEL|電話|〒/i.test(l)&&!/^[\d\p{P}\p{S}]+$/u.test(l)&&(l.match(/[\p{L}]/gu)||[]).length>=2)||"").slice(0,30);
+  // 種類（お店の名前や中身から推測）
+  let cat="";const hit=RCPT_CAT.find(([,re])=>re.test(all));if(hit){const c=expCats().find(x=>x.n.startsWith(hit[0]));if(c)cat=c.n}
+  return {date,amt,memo,cat,ok:!!(date||amt)}}
+async function rcptNext(){if(!rcptQ.length){rcptCur=null;renderStats();return}
+  const f=rcptQ.shift();rcptN++;toast("領収書を読み取っています…（"+rcptN+" / "+rcptOf+"）");
+  let fill={ok:false};try{const w=await ocrWorker();const {data}=await w.recognize(f);fill=rcptParse(data.text||"")}catch(e){toast("読み取りに失敗しました。手で入力してください")}
+  rcptCur={n:rcptN,of:rcptOf,ok:fill.ok,fill};expEditId=null;renderStats()}
+(function(){const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.multiple=true;inp.hidden=true;inp.id="rcptFile";document.body.appendChild(inp);
+  inp.addEventListener("change",()=>{const fs=[...inp.files];if(!fs.length)return;rcptQ=fs;rcptN=0;rcptOf=fs.length;if(!window.Tesseract)toast("はじめてのときは読み取りの準備に少し時間がかかります");rcptNext()});
+  $("statsBody").addEventListener("click",e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
+    if(t.id==="exOcr"){inp.value="";inp.click()}
+    if(t.id==="exOcrSkip"){if(rcptQ.length)rcptNext();else{rcptCur=null;renderStats()}}});
+})();
 // 弥生「スマート取引取込」用（日付・入金・出金・摘要、Shift-JIS）
 function yayoiRows(Y){const D=yearData(Y),R=[["日付","入金","出金","摘要"]];
   D.months.forEach((r,i)=>{if(!r)return;const m=i+1,d=Y+"/"+pad(m)+"/"+pad(new Date(Y,m,0).getDate()),t=`りらくる ${m}月分`;
@@ -2769,7 +3171,8 @@ $("statsBody").addEventListener("click",async e=>{if(statsMode!=="y")return;cons
     const o={date,cat:$("exCat").value,amt,ratio:Math.min(100,toInt($("exRatio").value)),memo:$("exMemo").value.trim(),updatedAt:Date.now()};
     const id=expEditId||("e_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));const was=!!expEditId;expEditId=null;expDelArmed=null;
     if(date.slice(0,4)!==String(statsYear))statsYear=Number(date.slice(0,4));
-    await saveExpense(id,o);toast(was?"変更を保存しました":"経費を追加しました（"+yen(expBiz(o))+"）");return}
+    await saveExpense(id,o);toast(was?"変更を保存しました":"経費を追加しました（"+yen(expBiz(o))+"）");
+    if(!was&&rcptCur){if(rcptQ.length)setTimeout(rcptNext,600);else{rcptCur=null;renderStats()}}return}
   if(t.dataset.exid){expEditId=t.dataset.exid;expDelArmed=null;renderStats();$("expForm").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(t.id==="exCancel"){expEditId=null;expDelArmed=null;renderStats();return}
   if(t.id==="exDel"){if(!expDelArmed){expDelArmed=setTimeout(()=>{expDelArmed=null;if($("exDel"))$("exDel").textContent="この経費を削除"},4000);t.textContent="もう一度で削除";return}
@@ -2883,6 +3286,7 @@ function renderStats(){
       </table>
       ${rateFor(statsMonth)?"":`<p class="note">システム利用料が未設定です。⚙︎から入力してください。</p>`}
     </div>`})()}
+    ${rkCard(statsMonth)}
     ${sideCard}
     <div class="card num">
       <h3>組み合わせ別</h3>
@@ -3114,7 +3518,7 @@ function renderSettings(){$("setFee").value=settings.shimeiFee;$("setGm").value=
   if(!draftRates.length)draftRates=[{m:bizToday().slice(0,7),r:settings.sysRate||""}];
   drawRates();$("setFac").value=settings.facRate;$("setMat").value=settings.matRate;$("setIv").value=settings.interval;$("setOptPm").value=settings.optPm;$("setOptCpm").value=settings.optCpm;$("setOptPf").value=settings.optPf;$("setOptPs").value=settings.optPs;$("setRisk").value=settings.riskFee}
 $("saveSettings").addEventListener("click",async()=>{
-  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[]};
+  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[],navi:settings.navi||null,commute:settings.commute||null,fixed:settings.fixed||[],rk:settings.rk||{},taxEst:settings.taxEst||{}};
   await saveSettingsData();toast("設定を保存しました（指名料 "+yen(settings.shimeiFee)+"）");show("input");
 });
 // ファイル保存：Claude上ではdownloads機能、単体アプリでは通常のダウンロード
@@ -3162,7 +3566,7 @@ function rkClose(mark){if(rkCur){if(mark){const l=rkSeenList();l.push(rkCur.id);
   $("rkNotice").hidden=true;setTimeout(nextRemind,300)}
 $("rkOk").addEventListener("click",()=>rkClose(true));$("rkLater").addEventListener("click",()=>rkClose(false));$("rkNotice").querySelector(".bg").addEventListener("click",()=>rkClose(false));
 // お知らせ → りらくルームのお知らせ → バックアップ → 売上の確定 の順に、ひとつずつ出す
-function nextRemind(){if(!$("news").hidden||!$("rkNotice").hidden||!$("bkRemind").hidden||!$("stRemind").hidden)return;if(maybeRkNotice())return;if(maybeBackupRemind())return;maybeSettleRemind()}
+function nextRemind(){if(!$("news").hidden||!$("rkNotice").hidden||($("naviPop")&&!$("naviPop").hidden)||!$("bkRemind").hidden||!$("stRemind").hidden)return;if(maybeRkNotice())return;if(maybeBackupRemind())return;if(maybeSettleRemind())return;maybeNaviPop()}
 $("bkrNow").addEventListener("click",async()=>{if(await saveFile("予約ノート_バックアップ_"+dateKey(new Date())+".json",backupJSON(),"application/json"))markBackup()});
 $("bkrDone").addEventListener("click",()=>{markBackup();toast("今月のバックアップ済みにしました")});
 const bkLater=()=>{lsSet(BK_SNOOZE,bizToday());$("bkRemind").hidden=true;setTimeout(nextRemind,300)};

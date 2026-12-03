@@ -618,6 +618,7 @@ table.nv-tb{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:14px}t
 .nv-st .c{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}.nv-st .w{margin-left:auto;color:var(--sub);font-size:12px;white-space:nowrap}
 .nv-st.d{color:var(--sub)}.nv-st.d .c{background:var(--ok);border-color:var(--ok);color:#fff}.nv-st.n .t{font-weight:700}.nv-st.n .c{border-color:#E5A93B;color:#B7791F;font-weight:700}
 .rk-q{margin-left:8px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--sub);font-size:13px;font-weight:700;line-height:1;vertical-align:middle;padding:0}.rk-how{margin:0 0 8px;background:var(--bg);border-radius:12px;padding:8px 12px}.rk-next{background:var(--bg);border-radius:12px;padding:8px 12px;margin:8px 0}.rk-next b{font-size:14px}.rk-next ul{margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.7}.rk-how ul{margin:0 0 6px;padding-left:20px;font-size:13.5px;line-height:1.7}.rk-step{margin:6px 0 2px;font-size:14px}
+.rk-clr{float:right;font-size:12.5px;font-weight:400}.rk-warn{background:#FFF6E6;border:1.5px solid #E5A93B;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13.5px;line-height:1.6;color:#1D2A2F}
 .rk-ok{background:#E8F4EC;color:#1F5E3A;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-weight:700;font-size:14px}.rk-ng{background:#FDECEA;color:#8E2A20;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.6}.rk-res{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.rk-res h4{margin:0 0 4px;font-size:15px}.rk-d{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13.5px;line-height:1.6}.rk-e{color:#2E6DA4;font-size:12.5px;margin-top:2px}.rk-d small{color:var(--sub);margin-left:4px}.rk-h{color:#8a5a00;font-size:13px}
 .fx-r{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:8px 0}.fx-r>div{flex:1}.fx-r b{display:block;font-size:14px}.fx-r small{color:var(--sub);font-size:12px}.exi.exa{opacity:.8}.au-det{border-top:1px dashed var(--line);padding:4px 0}.au-det summary{cursor:pointer;font-weight:700;font-size:15px;padding:8px 0;list-style:none}.au-det summary::-webkit-details-marker{display:none}.au-det summary::after{content:" ▾";color:var(--sub)}.au-det[open] summary::after{content:" ▴"}.au-det summary small{display:block;color:var(--sub);font-size:12px;font-weight:400}
 .ex-find{background:var(--bg);border-radius:12px;padding:10px;margin:6px 0 4px}.ef-r{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:8px 10px;margin-top:6px}.ef-r>div{flex:1}.ef-r b{display:block;font-size:13.5px}.ef-r small{display:block;color:var(--sub);font-size:12px;line-height:1.5}.ef-b{width:auto!important;padding:8px 10px!important;font-size:13px!important;white-space:nowrap}.ef-no b{color:#B23B2E}
@@ -937,7 +938,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li><b>確定申告ナビ</b>：年間まとめのいちばん上に、確定申告までにやることを時期ごとに1つずつ案内します。ステップを押すと、なぜ必要か・やり方・困ったときの説明が出ます。終わったら「完了にする」。12月・1月・2月・3月に1回ずつお知らせも出ます。</li>
       <li><b>自動で入る経費</b>：「🚃 交通費」に1日の往復の金額を入れると、出勤日（入店時間か予約がある日）の数をかけて毎月の交通費にします。「📅 毎月決まった経費」にスマホ代などを登録すると、毎月自動で入ります。どちらも経費の一覧に「（自動）」と出ます。</li>
       <li><b>住民税・国保の目安</b>：所得から、来年の住民税と国保のだいたいの額を出します。給料がある人は年収を入れてください。市区町村で計算が違うので目安です。</li>
-      <li><b>精算書と照合</b>（集計タブの月の画面）：確定する前に、りらくるの売上精算金額を入れて、予約ノートの入金予定額と合っているか確かめます。合っていれば確定してOKです。合わないときは、確定したあとにダウンロードできる精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを1件ずつ出します（オプションの付け忘れの候補なども）。りらくるの方が間違っていそうなときは、確定する前に「確認依頼はこちら」から問い合わせてください。</li>
+      <li><b>精算書と照合</b>（集計タブの月の画面）：確定する前に、りらくるの売上精算金額を入れて、予約ノートの入金予定額と合っているか確かめます。合っていれば確定してOKです。合わないときは、確定したあとにダウンロードできる精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを1件ずつ出します（オプションの付け忘れの候補なども）。りらくるの方が間違っていそうなときは、確定する前に「確認依頼はこちら」から問い合わせてください。違う月の画面でPDFを選んだときは、PDFの月の画面に自動で切り替えて知らせます。結果は「結果を消す」で消せます（アプリを閉じても消えます）。</li>
       <li><b>領収書を撮って入力</b>：経費の「📷 領収書を撮って入力」で、領収書・レシートの写真から日付・金額・お店の名前を読み取ります（種類もお店から推測します）。何枚でもまとめて選べます。感熱紙の薄いレシートや手書きの領収書は読み間違えることがあるので、必ず確認してから保存してください。読み取れないときは、そのまま手で入力できます。<b>写真はアプリに保存しないので、紙の領収書は捨てずにとっておいてください。</b></li>
       <li><b>種類が分からないとき</b>：経費の「🔍 種類が分からないとき」に買った物（例：タオル、ガソリン、スマホ）を入れると、どの種類にすればいいかと説明が出ます。「これにする」で選べます。食事や国保など、経費にならない物はそう表示します。</li>
       <li><b>減価償却</b>：10万円以上の物（車・バイクなど）は、使える年数に分けて経費にします。買った日・金額・年数を入れると、その年の分を計算します。</li>
@@ -2735,12 +2736,12 @@ function rkResHtml(mk,R){const mo=Number(mk.slice(5)),A=rkApp(mk),got=(settings.
       <div>りらくる：${fmt(x.rk)}</div><div>予約ノート：${fmt(x.ap)}${x.ap&&x.ap.txt?`<small>（${x.ap.txt}）</small>`:""}</div>${x.hint?`<div class="rk-h">💡 ${x.hint}</div>`:""}<div class="rk-e">${x.ap?"✏️ 押すとこの記録を直せます":"✏️ 押すとこの日の記録を入れられます"}</div></button>`}).join("");
   const sd=R.side.map(x=>`<div class="rk-d"><b>${mo}/${x.day}　付随業務</b><div>りらくる：${yen(x.rk)} ／ 予約ノート：${yen(x.ap)}</div></div>`).join("");
   const bad=R.bad.length?`<p class="note">読み取れなかった行が${R.bad.length}行あります（下の結果に入っていない可能性があります）。</p>`:"";
-  return `<div class="rk-res"><h4>PDFで調べた結果</h4>
+  return `<div class="rk-res"><h4>PDFで調べた結果<button type="button" class="side-link rk-clr" id="rkClr">結果を消す</button></h4>${rkRes[mk]&&rkRes[mk].warn?`<div class="rk-warn">⚠ ${rkRes[mk].warn}</div>`:""}
     <p class="note" style="margin:0 0 6px">読み取った明細 ${R.n}行（売上 ${yen(R.rkSales)}）・予約ノート ${yen(R.apSales)}</p>
     ${R.diffs.length||R.side.length?`<p style="margin:4px 0 6px;font-weight:700">違うところが ${R.diffs.length+R.side.length}件 あります</p>${rows}${sd}<p class="note" style="margin-top:8px">直すと、この一覧から自動で消えます。全部直したら「照合する」を押して、一致するか確かめてください。</p>`:(same?`<p class="rk-ok">✓ 1件ずつ見ても、すべての記録が精算書と一致しています。</p>`:`<p class="rk-ok">1件ずつ見ても違いは見つかりませんでした。報酬調整額などを確認してください。</p>`)}${bad}</div>`}
-function rkParse(text){const out=[],bad=[];const last={s:null,b:null};
+function rkParse(text){const out=[],bad=[];const last={s:null,b:null},mc={};
   for(let l of text.normalize("NFKC").split("\n")){l=l.replace(/\s+/g," ").trim();if(!l)continue;
-    let m=l.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/),est=false;
+    let m=l.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/),est=false;if(m)mc[m[1]]=(mc[m[1]]||0)+1;
     const mm=l.replace(/\s/g,"").match(/(\d{10,13})|非会員/);
     if(!m&&!mm&&!/業務/.test(l))continue;
     let rest=m?l.slice(m.index+m[0].length):l;const isSide=/業務/.test(rest);
@@ -2757,7 +2758,11 @@ function rkParse(text){const out=[],bad=[];const last={s:null,b:null};
       if(!fixed){bad.push(l);continue}}
     if(isSide)out.push({side:true,day,amt:v[4]});
     else out.push({day,est,mem:mm?(mm[1]?mm[1].slice(-3):""):"",base:v[0]+v[1]+v[3],opt:v[2],tot:v[4]})}
-  return {rows:out,bad}}
+  // 何月分のPDFか（「2026年11月度」の見出し、なければ明細の月の多数決）
+  const t=text.normalize("NFKC").replace(/\s+/g,""),h=t.match(/(20\d{2})年(\d{1,2})月度/);
+  const mm=h?Number(h[2]):Number((Object.entries(mc).sort((a,b)=>b[1]-a[1])[0]||[0])[0]);
+  let yy=h?Number(h[1]):Number(bizToday().slice(0,4));if(!h&&mm>Number(bizToday().slice(5,7)))yy--;
+  return {rows:out,bad,mk:mm>=1&&mm<=12?yy+"-"+pad(mm):null}}
 function rkCompare(mk,P){const S=P.rows.filter(r=>!r.side),Sd=P.rows.filter(r=>r.side),A=rkApp(mk);
   const G=(arr,f)=>{const g={};arr.forEach(x=>{const k=f(x);(g[k]=g[k]||[]).push(x)});return g};
   const diffs=[];const days_=new Set(S.map(r=>r.day).concat(A.mv.map(v=>Number(v.date.slice(8)))));
@@ -2795,7 +2800,10 @@ async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
       g.putImageData(im,0,0);const {data}=await w.recognize(c);text+=data.text+"\n"}
     await w.setParameters({tessedit_pageseg_mode:"3"});
     const P=rkParse(text);if(!P.rows.length){toast("PDFから明細を読み取れませんでした");return}
-    rkRes[mk]={P};toast("読み取りが終わりました")}
+    if(P.mk&&P.mk!==mk){const a=Number(mk.slice(5)),b=Number(P.mk.slice(5));
+      rkRes[P.mk]={P,warn:`読み込んだPDFは<b>${b}月分</b>でした（${a}月の画面で選ばれました）。${b}月の画面に切り替えて照合しています。`};statsMonth=P.mk;
+      toast("このPDFは"+b+"月分です。"+b+"月の画面に切り替えました")}
+    else{rkRes[mk]={P};toast("読み取りが終わりました")}}
   catch(e){toast("PDFを読み取れませんでした");try{await ocrW.setParameters({tessedit_pageseg_mode:"3"})}catch(_){}}
   finally{rkBusy=false;await rkKeep(()=>renderStats())}}
 (function(){const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,.pdf";inp.hidden=true;inp.id="rkFile";document.body.appendChild(inp);
@@ -2803,6 +2811,7 @@ async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
   $("statsBody").addEventListener("click",async e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
     if(t.id==="rkGo"){const v=$("rkIn").value.trim();settings.rk=Object.assign({},settings.rk);if(v==="")delete settings.rk[statsMonth];else settings.rk[statsMonth]=toInt(v);await rkKeep(()=>saveSettingsData());return}
     if(t.id==="rkPdf"&&!rkBusy){inp.value="";inp.click()}
+    if(t.id==="rkClr"){await rkKeep(()=>{delete rkRes[statsMonth];renderStats()});toast("PDFの結果を消しました");return}
     if(t.id==="rkQ"){const h=$("rkHow");h.hidden=!h.hidden}
     if(t.classList.contains("rk-d")){const back={tab:"stats",y:window.scrollY,anchor:"rkCard"};
       if(t.dataset.rkid){const v=visits.find(x=>x.id===t.dataset.rkid);if(v){loadForm(v);editReturn=back}return}

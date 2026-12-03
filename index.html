@@ -922,6 +922,8 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>オプション売上は、予約で選んだプレミアムマットレス・Coolプレミアムの料金（⚙設定で変更可）から計算します。</li>
       <li>施設利用料・固定材料費：施術時間15分ごとにかかる金額 × 回数。</li>
       <li>危機管理料：毎月決まった額（⚙設定で変更可）。</li>
+      <li>損害保険協力金：年に1回、3,140円が11月分の精算で引かれます（契約で決まっている額）。</li>
+      <li>プレミアムマットレスは、2026年10月までの記録は330円、11月からは⚙設定の料金（440円）で計算します。</li>
       <li>報酬調整額（キャンペーンの報奨金など）は、明細を見て集計タブに月ごとに入れてください。</li>
     </ul>
   </details>
@@ -985,7 +987,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       </div>
       <div class="gap"></div>
       <div class="row2">
-        <div><label class="lbl" for="setOptPm">プレミアムマットレスの料金</label><input class="fld num" id="setOptPm" inputmode="numeric" placeholder="330"></div>
+        <div><label class="lbl" for="setOptPm">プレミアムマットレスの料金</label><input class="fld num" id="setOptPm" inputmode="numeric" placeholder="440"></div>
         <div><label class="lbl" for="setOptCpm">Coolプレミアムの料金</label><input class="fld num" id="setOptCpm" inputmode="numeric" placeholder="550"></div>
       </div>
       <div class="gap"></div>
@@ -1184,7 +1186,7 @@ function toInt(v){const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isN
 // マイナスも使える整数（報酬調整額など）
 function sInt(v){const t=String(v??"").trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return (/^[-−－ー‐]/.test(t)?-1:1)*toInt(t)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?toInt(o.optPm):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[]};return r}
+function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.pm440&&o.optPm!=null?toInt(o.optPm):440,pm440:true,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[]};return r}
 settings=mergeSettings({});
 // キャンセルした予約は売上・件数・施術時間・収入に含めない
 function live(list){return list.filter(v=>!v.cancel&&!isEtc(v))}
@@ -1427,7 +1429,7 @@ $("setBack").addEventListener("click",()=>show("input"));
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
 const APP_VER=113; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
-  {n:113,date:"12月3日",items:["下のタブを「時間・一覧・集計・分析・会員」に変えました。入力タブの代わりに、画面右下の赤い「＋」から入力します。アプリを開くと時間タブが出ます。","「お客様ごとの影響」「ご無沙汰の常連さん」「指名の分析」「1年の振り返り」は、新しい分析タブに移しました。集計タブは売上・収入などのお金の画面になります。","時間タブ（日・週の表示）で、予約が入っていないところをダブルタップすると、その日・その時刻で入力画面が開くようになりました（日は5分、週は15分きざみ）。保存すると時間タブに戻ります。記録がない日も、時間の表が出るようにしました。"]},
+  {n:113,date:"12月3日",items:["11月分の精算で引かれる「損害保険協力金」（年に1回・3,140円）を、11月の収入・入金予定額の計算に入れました。","プレミアムマットレスの料金を、11月から440円で計算するようにしました（10月までの記録は330円のまま）。","下のタブを「時間・一覧・集計・分析・会員」に変えました。入力タブの代わりに、画面右下の赤い「＋」から入力します。アプリを開くと時間タブが出ます。","「お客様ごとの影響」「ご無沙汰の常連さん」「指名の分析」「1年の振り返り」は、新しい分析タブに移しました。集計タブは売上・収入などのお金の画面になります。","時間タブ（日・週の表示）で、予約が入っていないところをダブルタップすると、その日・その時刻で入力画面が開くようになりました（日は5分、週は15分きざみ）。保存すると時間タブに戻ります。記録がない日も、時間の表が出るようにしました。"]},
   {n:112,date:"11月28日",items:["集計タブに「指名の分析」を追加しました。フリーから指名になった人の割合と日数、指名になりやすいお客様（最初のコース・曜日・時間帯・性別）、指名からフリーになった人、指名のお客様の続き方、月ごとの新しい指名のお客様、指名の来店の間隔、指名の多いお客様が見られます。項目ごとに折りたためます。"]},
   {n:111,date:"11月26日",items:["集計タブ（今月を表示しているとき）に「ご無沙汰の常連さん」を追加しました。本指名があって3回以上来ている常連さんのうち、いつもの間隔より空いている人が出ます。前回からの日数・いつもの間隔・前回のコースが見られ、押すとそのお客様の記録が開きます。"]},
   {n:110,date:"11月21日",items:["集計タブに「その他（練習など）の内訳」を追加しました。その月のその他の記録が、日付・時間・内容・金額の一覧で見られます。行を押すと、その記録を開きます。年の表示では、月ごとの件数・時間・金額と、日付ごとの一覧が見られます。"]},
@@ -1537,7 +1539,7 @@ function rateFor(mk){
   return r;
 }
 // オプション売上（プレミアムマットレスなど）
-function optSales(v){return (v.opts||[]).reduce((a,k)=>a+(k==="pm"?(settings.optPm||0):k==="cpm"?(settings.optCpm||0):k==="pf"?(settings.optPf||0):k==="ps"?(settings.optPs||0):0),0)}
+function optSales(v){return (v.opts||[]).reduce((a,k)=>a+(k==="pm"?(v.date<"2026-11-01"?330:(settings.optPm||0)):k==="cpm"?(settings.optCpm||0):k==="pf"?(settings.optPf||0):k==="ps"?(settings.optPs||0):0),0)}
 const ceil10=x=>Math.ceil(Math.round(x*100)/100/10)*10;
 function calcNet(list){
   const sales=list.reduce((a,v)=>a+total(v),0);
@@ -1552,8 +1554,10 @@ function calcNet(list){
   const cost=sys+fac+mat;
   return {sales,fees,units,sys,fac,mat,cost,net:sales-cost,seju,opt,gm};
 }
-// 危機管理料は月に1回（その月に施術があれば）
-function riskOf(list){return list.length?(settings.riskFee||0):0}
+// 危機管理料は月に1回（その月に施術があれば）。損害保険協力金（年額3,140円）は11月分の精算で引かれる（契約 第10条・別紙1）
+const INS_FEE=3140;
+function insOf(list){return list.length&&list[0].date.slice(5,7)==="11"?INS_FEE:0}
+function riskOf(list){return list.length?(settings.riskFee||0)+insOf(list):0}
 function netText(list){const c=calcNet(list);return `収入 <b>${yen(c.net)}</b>（引かれる額 ${yen(c.cost)}）`}
 function renderHeader(){
   const tk=bizToday();
@@ -2672,7 +2676,7 @@ function renderYear(){
       <tr><td>売上（お客様の支払い）</td><td>${yen(T.sales)}</td></tr>
       <tr><td>付随業務</td><td>＋${yen(T.side)}</td></tr>
       ${T.adj?`<tr><td>報酬調整額</td><td>${T.adj<0?"−"+yen(-T.adj):"＋"+yen(T.adj)}</td></tr>`:""}
-      <tr><td>りらくるへの支払い<br><small class="sub">システム利用料 ${yen(T.sys)}・施設利用料 ${yen(T.fac)}・固定材料費 ${yen(T.mat)}・危機管理料 ${yen(T.risk)}</small></td><td>−${yen(T.cut)}</td></tr>
+      <tr><td>りらくるへの支払い<br><small class="sub">システム利用料 ${yen(T.sys)}・施設利用料 ${yen(T.fac)}・固定材料費 ${yen(T.mat)}・危機管理料と損害保険協力金 ${yen(T.risk)}</small></td><td>−${yen(T.cut)}</td></tr>
       <tr><td><b>入金額の合計</b></td><td style="color:var(--ok)">${yen(T.pay)}</td></tr>
     </table>
     <table class="ytab"><tr><th>月</th><th>売上</th><th>差し引き</th><th>入金額</th></tr>
@@ -2737,7 +2741,7 @@ function yayoiRows(Y){const D=yearData(Y),R=[["日付","入金","出金","摘要
     if(r.sales)R.push([d,r.sales,0,`売上高 ${t} 施術売上`]);
     if(r.side)R.push([d,r.side,0,`売上高 ${t} 付随業務`]);
     if(r.adj>0)R.push([d,r.adj,0,`雑収入 ${t} 報酬調整額`]);if(r.adj<0)R.push([d,0,-r.adj,`支払手数料 ${t} 報酬調整額`]);
-    [["sys","システム利用料"],["fac","施設利用料"],["mat","固定材料費"],["risk","危機管理料"]].forEach(([k,n])=>{if(r[k])R.push([d,0,r[k],`支払手数料 ${t} ${n}`])})});
+    [["sys","システム利用料"],["fac","施設利用料"],["mat","固定材料費"],["risk","危機管理料・損害保険協力金"]].forEach(([k,n])=>{if(r[k])R.push([d,0,r[k],`支払手数料 ${t} ${n}`])})});
   D.ex.slice().reverse().forEach(e=>{const b=expBiz(e);if(!b)return;const ac=(e.cat||"雑費").split("（")[0];
     R.push([e.date.replace(/-/g,"/"),0,b,`${ac} ${e.memo||e.cat}${(e.ratio??100)<100?`（${e.amt}円の${e.ratio}%）`:""}`.slice(0,80)])});
   return R}
@@ -2870,7 +2874,7 @@ function renderStats(){
         <tr><td>システム利用料<br><small style="color:var(--sub)">施術${yen(c.seju)}×${rateFor(statsMonth)}％${c.opt?`＋オプション${yen(c.opt)}×50％`:""}${c.gm?`＋男女指名料${yen(c.gm)}`:""}</small></td><td>−${yen(c.sys)}</td></tr>
         <tr><td>施設利用料（${settings.facRate}円×${c.units}）</td><td>−${yen(c.fac)}</td></tr>
         <tr><td>固定材料費（${settings.matRate}円×${c.units}）</td><td>−${yen(c.mat)}</td></tr>
-        <tr><td>危機管理料（毎月）</td><td>−${yen(riskOf(mv))}</td></tr>
+        <tr><td>危機管理料（毎月）</td><td>−${yen(riskOf(mv)-insOf(mv))}</td></tr>${insOf(mv)?`<tr><td>損害保険協力金（年に1回・11月分）</td><td>−${yen(insOf(mv))}</td></tr>`:""}
         <tr><td><b>収入（差し引き後）</b></td><td style="color:var(--ok)">${yen(c.net-riskOf(mv))}</td></tr>
         <tr><td>付随業務</td><td>＋${yen(sideSum)}</td></tr>
         <tr><td>報酬調整額<br><small style="color:var(--sub)">キャンペーンの報奨金など（明細を見て入力）</small></td><td><input class="fld num adj-in" id="adjIn" inputmode="tel" value="${(settings.adj||{})[statsMonth]||""}" placeholder="0"></td></tr>
@@ -3109,7 +3113,7 @@ function renderSettings(){$("setFee").value=settings.shimeiFee;$("setGm").value=
   if(!draftRates.length)draftRates=[{m:bizToday().slice(0,7),r:settings.sysRate||""}];
   drawRates();$("setFac").value=settings.facRate;$("setMat").value=settings.matRate;$("setIv").value=settings.interval;$("setOptPm").value=settings.optPm;$("setOptCpm").value=settings.optCpm;$("setOptPf").value=settings.optPf;$("setOptPs").value=settings.optPs;$("setRisk").value=settings.riskFee}
 $("saveSettings").addEventListener("click",async()=>{
-  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[]};
+  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),pm440:true,optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[]};
   await saveSettingsData();toast("設定を保存しました（指名料 "+yen(settings.shimeiFee)+"）");show("input");
 });
 // ファイル保存：Claude上ではdownloads機能、単体アプリでは通常のダウンロード

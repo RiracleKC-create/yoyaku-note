@@ -618,7 +618,7 @@ table.nv-tb{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:14px}t
 .nv-st .c{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}.nv-st .w{margin-left:auto;color:var(--sub);font-size:12px;white-space:nowrap}
 .nv-st.d{color:var(--sub)}.nv-st.d .c{background:var(--ok);border-color:var(--ok);color:#fff}.nv-st.n .t{font-weight:700}.nv-st.n .c{border-color:#E5A93B;color:#B7791F;font-weight:700}
 .rk-q{margin-left:8px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--sub);font-size:13px;font-weight:700;line-height:1;vertical-align:middle;padding:0}.rk-how{margin:0 0 8px;background:var(--bg);border-radius:12px;padding:8px 12px}.rk-next{background:var(--bg);border-radius:12px;padding:8px 12px;margin:8px 0}.rk-next b{font-size:14px}.rk-next ul{margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.7}.rk-how ul{margin:0 0 6px;padding-left:20px;font-size:13.5px;line-height:1.7}.rk-step{margin:6px 0 2px;font-size:14px}
-.rk-ok{background:#E8F4EC;color:#1F5E3A;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-weight:700;font-size:14px}.rk-ng{background:#FDECEA;color:#8E2A20;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.6}.rk-res{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.rk-res h4{margin:0 0 4px;font-size:15px}.rk-d{background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13.5px;line-height:1.6}.rk-d small{color:var(--sub);margin-left:4px}.rk-h{color:#8a5a00;font-size:13px}
+.rk-ok{background:#E8F4EC;color:#1F5E3A;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-weight:700;font-size:14px}.rk-ng{background:#FDECEA;color:#8E2A20;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.6}.rk-res{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.rk-res h4{margin:0 0 4px;font-size:15px}.rk-d{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13.5px;line-height:1.6}.rk-e{color:#2E6DA4;font-size:12.5px;margin-top:2px}.rk-d small{color:var(--sub);margin-left:4px}.rk-h{color:#8a5a00;font-size:13px}
 .fx-r{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:8px 0}.fx-r>div{flex:1}.fx-r b{display:block;font-size:14px}.fx-r small{color:var(--sub);font-size:12px}.exi.exa{opacity:.8}.au-det{border-top:1px dashed var(--line);padding:4px 0}.au-det summary{cursor:pointer;font-weight:700;font-size:15px;padding:8px 0;list-style:none}.au-det summary::-webkit-details-marker{display:none}.au-det summary::after{content:" ▾";color:var(--sub)}.au-det[open] summary::after{content:" ▴"}.au-det summary small{display:block;color:var(--sub);font-size:12px;font-weight:400}
 .ex-find{background:var(--bg);border-radius:12px;padding:10px;margin:6px 0 4px}.ef-r{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:8px 10px;margin-top:6px}.ef-r>div{flex:1}.ef-r b{display:block;font-size:13.5px}.ef-r small{display:block;color:var(--sub);font-size:12px;line-height:1.5}.ef-b{width:auto!important;padding:8px 10px!important;font-size:13px!important;white-space:nowrap}.ef-no b{color:#B23B2E}
 .rc-bar{background:#FFF6E6;border:1.5px solid #E5A93B;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.6;color:#1D2A2F}.rc-bar .side-link{display:block;margin-top:4px}
@@ -2697,10 +2697,12 @@ function deprYear(a,Y){const price=Number(a.price)||0,yrs=Number(a.years)||6;if(
 const RK_CHECK=true;
 const PDF_CFG=window.PDF_CFG||{js:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",worker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"};
 let rkRes={},rkBusy=false;
+// 画面を描き直しても、照合のカードが同じ位置に見えたままにする
+async function rkKeep(fn){const e=$("rkCard"),top=e?e.getBoundingClientRect().top:null;await fn();const e2=$("rkCard");if(e2&&top!=null)window.scrollTo(0,e2.getBoundingClientRect().top+window.scrollY-top)}
 function rkApp(mk){const mv=live(visits.filter(v=>v.date.startsWith(mk))),c=calcNet(mv);
   const side=Object.keys(days).filter(dk=>dk.startsWith(mk)).reduce((a,dk)=>a+sideTotal(dk),0),adj=sInt((settings.adj||{})[mk]||0);
   return {mv,c,side,adj,pay:c.net-riskOf(mv)+side+adj}}
-function rkCard(mk){if(!RK_CHECK)return "";const A=rkApp(mk);if(!A.mv.length&&!A.side)return "";const got=(settings.rk||{})[mk],R=rkRes[mk];
+function rkCard(mk){if(!RK_CHECK)return "";const A=rkApp(mk);if(!A.mv.length&&!A.side)return "";const got=(settings.rk||{})[mk],R=rkRes[mk]?rkCompare(mk,rkRes[mk].P):null;
   const mo=Number(mk.slice(5));let st="";
   if(got!=null&&got!==""){const d=got-A.pay;
     st=d===0?`<div class="rk-ok">✓ ${mo}月はりらくるの精算書と一致しました（${yen(got)}）</div>`
@@ -2729,13 +2731,13 @@ function rkOptGuess(d){let best=null;for(let a=0;a<=6;a++)for(let b=0;b<=6;b++)f
 function rkResHtml(mk,R){const mo=Number(mk.slice(5));
   const rows=R.diffs.map(x=>{const dd=`${mo}/${x.day}`,who=x.mem?"No."+x.mem:"会員番号なし";
     const fmt=s=>s?`${yen(s.base)}${s.opt?`＋オプション${yen(s.opt)}`:""}`:"なし";
-    return `<div class="rk-d"><b>${dd}　${who}${x.est?"（日付は推定）":""}</b>
-      <div>りらくる：${fmt(x.rk)}</div><div>予約ノート：${fmt(x.ap)}${x.ap&&x.ap.txt?`<small>（${x.ap.txt}）</small>`:""}</div>${x.hint?`<div class="rk-h">💡 ${x.hint}</div>`:""}</div>`}).join("");
+    return `<button type="button" class="rk-d" data-rkid="${x.ap&&x.ap.ids?esc(x.ap.ids[0]):""}" data-rkday="${x.day}"><b>${dd}　${who}${x.est?"（日付は推定）":""}</b>
+      <div>りらくる：${fmt(x.rk)}</div><div>予約ノート：${fmt(x.ap)}${x.ap&&x.ap.txt?`<small>（${x.ap.txt}）</small>`:""}</div>${x.hint?`<div class="rk-h">💡 ${x.hint}</div>`:""}<div class="rk-e">${x.ap?"✏️ 押すとこの記録を直せます":"✏️ 押すとこの日の記録を入れられます"}</div></button>`}).join("");
   const sd=R.side.map(x=>`<div class="rk-d"><b>${mo}/${x.day}　付随業務</b><div>りらくる：${yen(x.rk)} ／ 予約ノート：${yen(x.ap)}</div></div>`).join("");
   const bad=R.bad.length?`<p class="note">読み取れなかった行が${R.bad.length}行あります（下の結果に入っていない可能性があります）。</p>`:"";
   return `<div class="rk-res"><h4>PDFで調べた結果</h4>
     <p class="note" style="margin:0 0 6px">読み取った明細 ${R.n}行（売上 ${yen(R.rkSales)}）・予約ノート ${yen(R.apSales)}</p>
-    ${R.diffs.length||R.side.length?`<p style="margin:4px 0 6px;font-weight:700">違うところが ${R.diffs.length+R.side.length}件 あります</p>${rows}${sd}<p class="note" style="margin-top:8px">記録を直したら、もう一度「照合する」を押してください。</p>`:`<p class="rk-ok">1件ずつ見ても違いは見つかりませんでした。報酬調整額などを確認してください。</p>`}${bad}</div>`}
+    ${R.diffs.length||R.side.length?`<p style="margin:4px 0 6px;font-weight:700">違うところが ${R.diffs.length+R.side.length}件 あります</p>${rows}${sd}<p class="note" style="margin-top:8px">直すと、この一覧から自動で消えます。全部直したら「照合する」を押して、一致するか確かめてください。</p>`:`<p class="rk-ok">1件ずつ見ても違いは見つかりませんでした。報酬調整額などを確認してください。</p>`}${bad}</div>`}
 function rkParse(text){const out=[],bad=[];const last={s:null,b:null};
   for(let l of text.normalize("NFKC").split("\n")){l=l.replace(/\s+/g," ").trim();if(!l)continue;
     let m=l.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/),est=false;
@@ -2761,7 +2763,7 @@ function rkCompare(mk,P){const S=P.rows.filter(r=>!r.side),Sd=P.rows.filter(r=>r
   const diffs=[];const days_=new Set(S.map(r=>r.day).concat(A.mv.map(v=>Number(v.date.slice(8)))));
   [...days_].sort((a,b)=>a-b).forEach(day=>{
     const rk=Object.entries(G(S.filter(r=>r.day===day),r=>r.mem)).map(([mem,a])=>({mem,base:a.reduce((s,r)=>s+r.base,0),opt:a.reduce((s,r)=>s+r.opt,0),est:a.some(r=>r.est)}));
-    const ap=Object.entries(G(A.mv.filter(v=>Number(v.date.slice(8))===day),v=>(v.member||"").slice(-3))).map(([mem,a])=>({mem,base:a.reduce((s,v)=>s+total(v)-optSales(v),0),opt:a.reduce((s,v)=>s+optSales(v),0),txt:a.map(v=>v.time+" "+(v.course||"")).join("・")}));
+    const ap=Object.entries(G(A.mv.filter(v=>Number(v.date.slice(8))===day),v=>(v.member||"").slice(-3))).map(([mem,a])=>({mem,base:a.reduce((s,v)=>s+total(v)-optSales(v),0),opt:a.reduce((s,v)=>s+optSales(v),0),txt:a.map(v=>v.time+" "+(v.course||"")).join("・"),ids:a.map(v=>v.id)}));
     const used=new Set(),ru=new Set();
     rk.forEach((r,i)=>{if(!r.mem)return;const j=ap.findIndex((a,k)=>!used.has(k)&&a.mem===r.mem);if(j<0)return;used.add(j);ru.add(i);const a=ap[j];
       if(a.base!==r.base||a.opt!==r.opt)diffs.push({day,mem:r.mem,est:r.est,rk:r,ap:a})});
@@ -2777,7 +2779,7 @@ function rkCompare(mk,P){const S=P.rows.filter(r=>!r.side),Sd=P.rows.filter(r=>r
     x.hint=h.join("。")});
   const sdg=G(Sd,r=>r.day),side=[];Object.keys(Object.assign({},sdg,G(Object.keys(days).filter(dk=>dk.startsWith(mk)&&sideTotal(dk)),dk=>Number(dk.slice(8))))).forEach(d=>{const day=Number(d),rkv=(sdg[day]||[]).reduce((a,r)=>a+r.amt,0),apv=sideTotal(mk+"-"+pad(day));if(rkv!==apv)side.push({day,rk:rkv,ap:apv})});
   return {n:P.rows.length,bad:P.bad,diffs,side,rkSales:S.reduce((a,r)=>a+r.tot,0),apSales:A.c.sales}}
-async function rkReadPdf(file,mk){rkBusy=true;renderStats();
+async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
   try{if(!window.pdfjsLib){await loadScript(PDF_CFG.js);pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_CFG.worker}
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const w=await ocrWorker();await w.setParameters({tessedit_pageseg_mode:"6"});
     let text="";for(let i=1;i<=pdf.numPages;i++){toast("精算書を読んでいます（"+i+" / "+pdf.numPages+"ページ）");
@@ -2793,16 +2795,18 @@ async function rkReadPdf(file,mk){rkBusy=true;renderStats();
       g.putImageData(im,0,0);const {data}=await w.recognize(c);text+=data.text+"\n"}
     await w.setParameters({tessedit_pageseg_mode:"3"});
     const P=rkParse(text);if(!P.rows.length){toast("PDFから明細を読み取れませんでした");return}
-    rkRes[mk]=rkCompare(mk,P);toast("読み取りが終わりました")}
+    rkRes[mk]={P};toast("読み取りが終わりました")}
   catch(e){toast("PDFを読み取れませんでした");try{await ocrW.setParameters({tessedit_pageseg_mode:"3"})}catch(_){}}
-  finally{rkBusy=false;renderStats();setTimeout(()=>{const r=document.querySelector("#rkCard .rk-res")||$("rkCard");if(r)window.scrollTo(0,r.getBoundingClientRect().top+scrollY-12)},80)}}
+  finally{rkBusy=false;await rkKeep(()=>renderStats())}}
 (function(){const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,.pdf";inp.hidden=true;inp.id="rkFile";document.body.appendChild(inp);
   inp.addEventListener("change",()=>{const f=inp.files[0];if(f)rkReadPdf(f,statsMonth)});
   $("statsBody").addEventListener("click",async e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
-    if(t.id==="rkGo"){const v=$("rkIn").value.trim();settings.rk=Object.assign({},settings.rk);if(v==="")delete settings.rk[statsMonth];else settings.rk[statsMonth]=toInt(v);delete rkRes[statsMonth];await saveSettingsData();
-      setTimeout(()=>{const r=$("rkCard");if(r)window.scrollTo(0,r.getBoundingClientRect().top+scrollY-12)},60);return}
+    if(t.id==="rkGo"){const v=$("rkIn").value.trim();settings.rk=Object.assign({},settings.rk);if(v==="")delete settings.rk[statsMonth];else settings.rk[statsMonth]=toInt(v);await rkKeep(()=>saveSettingsData());return}
     if(t.id==="rkPdf"&&!rkBusy){inp.value="";inp.click()}
-    if(t.id==="rkQ"){const h=$("rkHow");h.hidden=!h.hidden}})})();
+    if(t.id==="rkQ"){const h=$("rkHow");h.hidden=!h.hidden}
+    if(t.classList.contains("rk-d")){const back={tab:"stats",y:window.scrollY};
+      if(t.dataset.rkid){const v=visits.find(x=>x.id===t.dataset.rkid);if(v){loadForm(v);editReturn=back}return}
+      resetForm();$("fDate").value=statsMonth+"-"+pad(Number(t.dataset.rkday));renderSideCard();renderChips();editReturn=back;show("input");toast(Number(statsMonth.slice(5))+"/"+t.dataset.rkday+" の記録を入れます")}})})();
 /* ---------- 来年の住民税・国保の目安（ざっくり） ---------- */
 function kyuyoShotoku(x){if(x<=0)return 0;const k=x<=1900000?650000:x<=3600000?x*0.3+80000:x<=6600000?x*0.2+440000:x<=8500000?x*0.1+1100000:1950000;return Math.max(0,Math.floor(x-k))}
 function taxCard(Y,D){const t=settings.taxEst||{},sal=toInt(t.sal||0),soc=toInt(t.soc||0),kok=!!t.kok,inc=Math.max(0,D.income);

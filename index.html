@@ -938,6 +938,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li><b>確定申告ナビ</b>：年間まとめのいちばん上に、確定申告までにやることを時期ごとに1つずつ案内します。ステップを押すと、なぜ必要か・やり方・困ったときの説明が出ます。終わったら「完了にする」。12月・1月・2月・3月に1回ずつお知らせも出ます。</li>
       <li><b>自動で入る経費</b>：「🚃 交通費」に1日の往復の金額を入れると、出勤日（入店時間か予約がある日）の数をかけて毎月の交通費にします。「📅 毎月決まった経費」にスマホ代などを登録すると、毎月自動で入ります。どちらも経費の一覧に「（自動）」と出ます。</li>
       <li><b>住民税・国保の目安</b>：所得から、来年の住民税と国保のだいたいの額を出します。給料がある人は年収を入れてください。市区町村で計算が違うので目安です。</li>
+      <li><b>精算書PDFから過去の記録を取り込む</b>（年間まとめのいちばん下）：予約ノートを使う前の月の記録を、りらくるの売上精算書のPDFから取り込みます（何枚でもまとめて）。すでに記録がある分は取り込みません。【注意⚠️】PDFには時間・コース・性別がないので、時間は空（時間タブには出ません）、コースの長さは金額からの推定（月の合計は施設利用料に合わせます）、性別・メモは空になります。精算金額と報酬調整額も入るので、照合で一致を確かめられます。月ごとに「取り消す」で元に戻せます。<br>すでにある記録は書きかえません：同じ日・同じ会員番号の記録があれば取り込まず、時間・性別などはそのまま残ります。金額が違う記録もそのままにして、件数を知らせます（照合で確かめて直してください）。取り込んだ記録に時間や性別を入れて保存すると、自分で入れた記録と同じ扱いになり、「取り消す」でも消えません。</li>
       <li><b>精算書と照合</b>（集計タブの月の画面）：確定する前に、りらくるの売上精算金額を入れて、予約ノートの入金予定額と合っているか確かめます。合っていれば確定してOKです。合わないときは、確定したあとにダウンロードできる精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを1件ずつ出します（オプションの付け忘れの候補なども）。りらくるの方が間違っていそうなときは、確定する前に「確認依頼はこちら」から問い合わせてください。違う月の画面でPDFを選んだときは、PDFの月の画面に自動で切り替えて知らせます。結果は「結果を消す」で消せます（アプリを閉じても消えます）。</li>
       <li><b>領収書を撮って入力</b>：経費の「📷 領収書を撮って入力」で、領収書・レシートの写真から日付・金額・お店の名前を読み取ります（種類もお店から推測します）。何枚でもまとめて選べます。感熱紙の薄いレシートや手書きの領収書は読み間違えることがあるので、必ず確認してから保存してください。読み取れないときは、そのまま手で入力できます。<b>写真はアプリに保存しないので、紙の領収書は捨てずにとっておいてください。</b></li>
       <li><b>種類が分からないとき</b>：経費の「🔍 種類が分からないとき」に買った物（例：タオル、ガソリン、スマホ）を入れると、どの種類にすればいいかと説明が出ます。「これにする」で選べます。食事や国保など、経費にならない物はそう表示します。</li>
@@ -1469,8 +1470,10 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=116; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=117; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:117,date:"12月4日",items:["年間まとめのいちばん下に「精算書PDFから過去の記録を取り込む」を付けました。予約ノートを使う前の月の記録を、りらくるの売上精算書のPDFから取り込めます（何枚でもまとめて）。売上・収入・指名・お客様ごとの回数の集計に使えます。すでに入っている記録は書きかえず、記録がない分だけ取り込むので、二重にはなりません。",
+    "【注意⚠️】PDFには日付・会員番号・金額しか載っていないため、取り込んだ記録には次のことができません。①時間がないので時間タブに出ません ②コースの長さは金額からの推定です（月の合計は精算書に合わせます） ③お客様の性別・メモ・お疲れ部位は空です ④1枚の読み取りに30秒ほどかかります。取り込んだ月は「取り消す」で元に戻せます。","照合で、違う月の画面でPDFを選んだときは、PDFの月に切り替えて知らせるようにしました。違う箇所を押すと、その記録をすぐ直せます。"]},
   {n:116,date:"12月3日",items:["集計タブの上に「月の集計／年間まとめ・経費」の切り替えを付けました。年間まとめでは、1年の売上・りらくるへの支払い・入金額、経費の記録、減価償却、所得の目安、確定申告用のCSV（弥生にも取り込めます）が見られます。","年間まとめのいちばん上に「確定申告ナビ」を付けました。確定申告までにやることを、時期ごとに1つずつ説明します。12月・1月・2月・3月に1回ずつお知らせも出ます。","経費は「📷 領収書を撮って入力」で、領収書の写真から日付・金額・お店を読み取れます。「🔍 種類が分からないとき」で、買った物から種類を探せます。","交通費（1日の往復×出勤日）と、スマホ代など毎月決まった経費を登録すると、毎月の経費に自動で入ります。","来年の住民税・国保のだいたいの額が見られます。","月の集計に「りらくるの精算書と照合」を付けました。りらくるの売上精算金額を入れると、予約ノートの計算と合っているか確かめます。合わないときは、精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを出します。"]},
   {n:115,date:"12月3日",items:["前回の更新でプレミアムマットレスの料金を440円にしましたが、りらくるの売上精算書では330円のままでした。330円に戻しました（⚙設定で440円になっていた場合も330円に戻ります）。"]},
   {n:114,date:"12月3日",items:["11月分の精算で引かれる「損害保険協力金」（年に1回・3,140円）を、11月の収入・入金予定額の計算に入れました。","下のタブを「時間・一覧・集計・分析・会員」に変えました。入力タブの代わりに、画面右下の赤い「＋」から入力します。アプリを開くと時間タブが出ます。","「お客様ごとの影響」「ご無沙汰の常連さん」「指名の分析」「1年の振り返り」は、新しい分析タブに移しました。集計タブは売上・収入などのお金の画面になります。"]},
@@ -2756,18 +2759,24 @@ function rkParse(text){const out=[],bad=[];const last={s:null,b:null},mc={};
       for(let i=0;i<5&&!fixed;i++){const o=v.slice();const s4=o[0]+o[1]+o[2]+o[3];const der=i===4?s4:o[4]-(s4-o[i]);
         if(der>=0&&(String(der).endsWith(String(o[i]).slice(-3))||String(der).startsWith(String(o[i])))){v[i]=der;fixed=true}}
       if(!fixed){bad.push(l);continue}}
-    if(isSide)out.push({side:true,day,amt:v[4]});
-    else out.push({day,est,mem:mm?(mm[1]?mm[1].slice(-3):""):"",base:v[0]+v[1]+v[3],opt:v[2],tot:v[4]})}
+    if(isSide)out.push({side:true,day,amt:v[4],k:/開店/.test(l)?"open":"close"});
+    else out.push({day,est,mem:mm?(mm[1]?mm[1].slice(-3):""):"",base:v[0]+v[1]+v[3],opt:v[2],tot:v[4],seju:v[0],fee:v[1],gm:v[3]})}
   // 何月分のPDFか（「2026年11月度」の見出し、なければ明細の月の多数決）
   const t=text.normalize("NFKC").replace(/\s+/g,""),h=t.match(/(20\d{2})年(\d{1,2})月度/);
   const mm=h?Number(h[2]):Number((Object.entries(mc).sort((a,b)=>b[1]-a[1])[0]||[0])[0]);
   let yy=h?Number(h[1]):Number(bizToday().slice(0,4));if(!h&&mm>Number(bizToday().slice(5,7)))yy--;
-  return {rows:out,bad,mk:mm>=1&&mm<=12?yy+"-"+pad(mm):null}}
+  // 1ページ目のまとめ（経費・報酬・精算金額）
+  const L=text.normalize("NFKC").split("\n"),nx=(re,n)=>{const i=L.findIndex(l=>re.test(l.replace(/\s/g,"")));if(i<0)return null;
+    for(let j=i+1;j<Math.min(L.length,i+4);j++){const v=(L[j].match(/\d{1,3}(?:[.,]\d{3})+|\d+/g)||[]).map(x=>Number(x.replace(/\D/g,"")));if(v.length>=n)return v}return null};
+  const ex=nx(/システム利用料.*施設利用料/,6),rw=nx(/付随業務報酬/,5),sm=(()=>{const l=L.find(l=>/^当月/.test(l.replace(/\s/g,"")));return l?(l.match(/\d{1,3}(?:[.,]\d{3})+|\d+/g)||[]).map(x=>Number(x.replace(/\D/g,""))):null})();
+  const sum={};if(ex){sum.mat=ex[1];sum.fac=ex[2]}if(rw&&rw[4]===rw[0]+rw[1]+rw[2]+rw[3])sum.adj=rw[3];if(sm&&sm.length>=3)sum.pay=sm[sm.length-1];
+  return {rows:out,bad,sum,mk:mm>=1&&mm<=12?yy+"-"+pad(mm):null}}
 function rkCompare(mk,P){const S=P.rows.filter(r=>!r.side),Sd=P.rows.filter(r=>r.side),A=rkApp(mk);
   const G=(arr,f)=>{const g={};arr.forEach(x=>{const k=f(x);(g[k]=g[k]||[]).push(x)});return g};
   const diffs=[];const days_=new Set(S.map(r=>r.day).concat(A.mv.map(v=>Number(v.date.slice(8)))));
   [...days_].sort((a,b)=>a-b).forEach(day=>{
-    const rk=Object.entries(G(S.filter(r=>r.day===day),r=>r.mem)).map(([mem,a])=>({mem,base:a.reduce((s,r)=>s+r.base,0),opt:a.reduce((s,r)=>s+r.opt,0),est:a.some(r=>r.est)}));
+    const sm=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+    const rk=Object.entries(G(S.filter(r=>r.day===day),r=>r.mem)).map(([mem,a])=>({mem,base:sm(a,"base"),opt:sm(a,"opt"),seju:sm(a,"seju"),fee:sm(a,"fee"),gm:sm(a,"gm"),est:a.some(r=>r.est)}));
     const ap=Object.entries(G(A.mv.filter(v=>Number(v.date.slice(8))===day),v=>(v.member||"").slice(-3))).map(([mem,a])=>({mem,base:a.reduce((s,v)=>s+total(v)-optSales(v),0),opt:a.reduce((s,v)=>s+optSales(v),0),txt:a.map(v=>v.time+" "+(v.course||"")).join("・"),ids:a.map(v=>v.id)}));
     const used=new Set(),ru=new Set();
     rk.forEach((r,i)=>{if(!r.mem)return;const j=ap.findIndex((a,k)=>!used.has(k)&&a.mem===r.mem);if(j<0)return;used.add(j);ru.add(i);const a=ap[j];
@@ -2783,11 +2792,11 @@ function rkCompare(mk,P){const S=P.rows.filter(r=>!r.side),Sd=P.rows.filter(r=>r
       else if(bd>0)h.push("金額が"+yen(bd)+"少ない（延長・追加メニュー・コースの違い？）");else if(bd<0)h.push("金額が"+yen(-bd)+"多い（金額の入力違い？）")}
     x.hint=h.join("。")});
   const sdg=G(Sd,r=>r.day),side=[];Object.keys(Object.assign({},sdg,G(Object.keys(days).filter(dk=>dk.startsWith(mk)&&sideTotal(dk)),dk=>Number(dk.slice(8))))).forEach(d=>{const day=Number(d),rkv=(sdg[day]||[]).reduce((a,r)=>a+r.amt,0),apv=sideTotal(mk+"-"+pad(day));if(rkv!==apv)side.push({day,rk:rkv,ap:apv})});
-  return {n:P.rows.length,bad:P.bad,diffs,side,rkSales:S.reduce((a,r)=>a+r.tot,0),apSales:A.c.sales}}
-async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
+  return {n:P.rows.length,bad:P.bad,diffs,side,sdg,rkSales:S.reduce((a,r)=>a+r.tot,0),apSales:A.c.sales}}
+async function pdfText(file,prog){
   try{if(!window.pdfjsLib){await loadScript(PDF_CFG.js);pdfjsLib.GlobalWorkerOptions.workerSrc=PDF_CFG.worker}
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const w=await ocrWorker();await w.setParameters({tessedit_pageseg_mode:"6"});
-    let text="";for(let i=1;i<=pdf.numPages;i++){toast("精算書を読んでいます（"+i+" / "+pdf.numPages+"ページ）");
+    let text="";for(let i=1;i<=pdf.numPages;i++){prog(i,pdf.numPages);
       const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);
       await pg.render({canvasContext:g,viewport:vp}).promise;
       // 表の罫線を消す（線があると数字が読めない）
@@ -2798,13 +2807,16 @@ async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
       rows.forEach(y=>{for(let yy=Math.max(0,y-1);yy<=Math.min(H-1,y+1);yy++)for(let x=0;x<W;x++)wh((yy*W+x)*4)});
       cols.forEach(x=>{for(let xx=Math.max(0,x-1);xx<=Math.min(W-1,x+1);xx++)for(let y=0;y<H;y++)wh((y*W+xx)*4)});
       g.putImageData(im,0,0);const {data}=await w.recognize(c);text+=data.text+"\n"}
-    await w.setParameters({tessedit_pageseg_mode:"3"});
+    return text}
+  finally{try{await ocrW.setParameters({tessedit_pageseg_mode:"3"})}catch(_){}}}
+async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
+  try{const text=await pdfText(file,(i,n)=>toast("精算書を読んでいます（"+i+" / "+n+"ページ）"));
     const P=rkParse(text);if(!P.rows.length){toast("PDFから明細を読み取れませんでした");return}
     if(P.mk&&P.mk!==mk){const a=Number(mk.slice(5)),b=Number(P.mk.slice(5));
       rkRes[P.mk]={P,warn:`読み込んだPDFは<b>${b}月分</b>でした（${a}月の画面で選ばれました）。${b}月の画面に切り替えて照合しています。`};statsMonth=P.mk;
       toast("このPDFは"+b+"月分です。"+b+"月の画面に切り替えました")}
     else{rkRes[mk]={P};toast("読み取りが終わりました")}}
-  catch(e){toast("PDFを読み取れませんでした");try{await ocrW.setParameters({tessedit_pageseg_mode:"3"})}catch(_){}}
+  catch(e){toast("PDFを読み取れませんでした")}
   finally{rkBusy=false;await rkKeep(()=>renderStats())}}
 (function(){const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,.pdf";inp.hidden=true;inp.id="rkFile";document.body.appendChild(inp);
   inp.addEventListener("change",()=>{const f=inp.files[0];if(f)rkReadPdf(f,statsMonth)});
@@ -2816,6 +2828,60 @@ async function rkReadPdf(file,mk){rkBusy=true;await rkKeep(()=>renderStats());
     if(t.classList.contains("rk-d")){const back={tab:"stats",y:window.scrollY,anchor:"rkCard"};
       if(t.dataset.rkid){const v=visits.find(x=>x.id===t.dataset.rkid);if(v){loadForm(v);editReturn=back}return}
       resetForm();$("fDate").value=statsMonth+"-"+pad(Number(t.dataset.rkday));renderSideCard();renderChips();editReturn=back;show("input");toast(Number(statsMonth.slice(5))+"/"+t.dataset.rkday+" の記録を入れます")}})})();
+/* ---------- 精算書PDFから過去の記録を取り込む（時間・コースは推定） ---------- */
+let impPlan=null,impBusy=false;
+function impMinGuess(){const map={},yen_=[0,0];live(visits).forEach(v=>{if(v.imp||!vMin(v))return;const k=total(v)-feeOf(v)-optSales(v);(map[k]=map[k]||{})[vMin(v)]=((map[k]||{})[vMin(v)]||0)+1;yen_[0]+=k;yen_[1]+=vMin(v)});
+  const rate=yen_[1]?yen_[0]/yen_[1]:75;return k=>{const m=map[k];if(m)return Number(Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0]);return Math.max(15,Math.round(k/rate/15)*15)}}
+function impOpts(o){let best=null;for(let a=0;a<=8;a++)for(let b=0;b<=8;b++)for(let c=0;c<=4;c++)if(330*a+220*b+550*c===o){const n=a+b+c;if(!best||n<best.n)best={a,b,c,n}}
+  return best?[...Array(best.a).fill("pm"),...Array(best.b).fill("pf"),...Array(best.c).fill("cpm")]:[]}
+function impBuild(P){const mk=P.mk,R=rkCompare(mk,P),g=impMinGuess(),vs=[],dz={};
+  R.diffs.filter(x=>!x.ap&&x.rk).forEach(x=>{const r=x.rk,type=r.fee>0?"shimei":r.gm>0?"gm":"free",fee=type==="shimei"?r.fee:type==="gm"?r.gm:0,min=g(r.seju);
+    vs.push({id:newId(),date:mk+"-"+pad(x.day),time:"",type,member:r.mem||"",sex:"",course:"H"+min,min,parts:[{k:"H",m:min}],price:r.base+r.opt,fee,extra:0,incl:true,opts:impOpts(r.opt),
+      memo:"精算書PDFから取り込み（時間・コース・性別は推定／不明）",imp:mk,updatedAt:Date.now()})});
+  Object.entries(R.sdg).forEach(([d,a])=>{const dk=mk+"-"+pad(Number(d)),cur=dayOf(dk);a.forEach(r=>{if(cur[r.k])return;const o=dz[dk]=dz[dk]||{};o[r.k]=(o[r.k]||0)+r.amt})});
+  const keep=R.diffs.filter(x=>x.ap&&x.rk).length,S=P.sum||{};
+  const fr=settings.facRate||53,mr=settings.matRate||27,tU=S.fac?Math.round(S.fac/fr):S.mat?Math.round(S.mat/mr):0;
+  if(tU&&vs.length){const have=live(visits.filter(v=>v.date.startsWith(mk))).reduce((a,v)=>a+Math.ceil((vMin(v)||0)/15),0);let need=tU-have-vs.reduce((a,v)=>a+v.min/15,0),guard=500;
+    const set=(v,m)=>{v.min=m;v.course="H"+m;v.parts=[{k:"H",m}]};
+    while(need!==0&&guard--){const sorted=vs.slice().sort((a,b)=>(b.price-b.fee)/b.min-(a.price-a.fee)/a.min);const v=need>0?sorted[0]:sorted.filter(x=>x.min>15).pop();if(!v)break;set(v,v.min+(need>0?15:-15));need+=need>0?-1:1}}
+  return {mk,vs,dz,keep,sum:S,sales:vs.reduce((a,v)=>a+v.price,0),have:live(visits.filter(v=>v.date.startsWith(mk))).length}}
+function impCard(){const done={};visits.forEach(v=>{if(v.imp)done[v.imp]=(done[v.imp]||0)+1});
+  const plan=impPlan?impPlan.map(p=>`<div class="rk-d"><b>${p.mk?p.mk.replace("-","年").replace(/^(\d+年)0?/,"$1")+"月":"月が分からないPDF"}</b>${p.err?`<div>${p.err}</div>`:`<div>取り込む記録：<b>${p.vs.length}件</b>（売上 ${yen(p.sales)}）${Object.keys(p.dz).length?`・付随業務 ${Object.keys(p.dz).length}日分`:""}</div>${p.have?`<div class="sub">この月はすでに${p.have}件の記録があるので、記録がない分だけ取り込みます${p.keep?`（金額が違う${p.keep}件はそのまま。照合で確かめてください）`:""}。</div>`:""}`}</div>`).join(""):"";
+  const any=impPlan&&impPlan.some(p=>p.vs&&(p.vs.length||Object.keys(p.dz).length));
+  return `<div class="card num yr" id="impCard"><h3>精算書PDFから過去の記録を取り込む</h3>
+    <p class="note" style="margin:0 0 8px">予約ノートを使う前の月などの記録を、りらくるの売上精算書のPDFから取り込みます。何枚でもまとめて選べます。すでに記録がある分は取り込みません。</p>
+    <div class="rk-warn"><b>【注意⚠️】取り込んだ記録でできないこと</b><br>PDFに載っているのは<b>日付・会員番号・金額</b>だけです。<br>① 時間がないので、時間タブには出ません<br>② コースの長さは金額からの推定です（月の合計は精算書の施設利用料に合わせます）<br>③ お客様の性別・メモ・お疲れ部位は空です<br>④ 1枚の読み取りに30秒ほどかかります（読み取り中は画面を開いたままに）</div>
+    <p class="note" style="margin:6px 0 8px">精算金額と報酬調整額も一緒に入るので、照合で一致を確かめられます。取り込んだ月は「取り消す」で元に戻せます。</p>
+    <details class="au-det rk-how"><summary>すでに記録がある月は？</summary><ul>
+      <li><b>自分で入れた記録は書きかえません。</b>同じ日・同じ会員番号の記録があれば取り込まず、時間・性別・メモなどはそのまま残ります（会員番号がないフリーは、同じ日の金額で見分けます）。取り込むのは記録がない分だけなので、二重にはなりません。</li>
+      <li><b>金額が違う記録</b>も、PDFの金額で書きかえません。確認画面に件数が出るので、その月の「りらくるの精算書と照合」で1件ずつ確かめて直してください。</li>
+      <li><b>取り込んだ記録に時間や性別を入れて保存</b>すると、自分で入れた記録と同じ扱いになります（時間タブにも出ます）。その月を「取り消す」しても、直した記録は残ります。</li></ul></details>
+    <button class="btn ghost" id="impPick"${impBusy?" disabled":""}>${impBusy?"読み取り中…":"📄 精算書のPDFを選ぶ"}</button>
+    ${plan?`<div class="rk-res"><h4>読み取った内容</h4>${plan}${any?`<div class="gap"></div><button class="btn" id="impGo">この内容で取り込む</button><button type="button" class="side-link" id="impCancel" style="margin-top:6px">やめる</button>`:`<p class="note">取り込む記録はありませんでした。</p>`}</div>`:""}
+    ${Object.keys(done).length?`<div class="rk-res"><h4>取り込んだ記録</h4>${Object.keys(done).sort().map(mk=>`<div class="fx-r"><div><b>${Number(mk.slice(0,4))}年${Number(mk.slice(5))}月</b><small>${done[mk]}件</small></div><button type="button" class="side-link" data-impdel="${mk}">取り消す</button></div>`).join("")}</div>`:""}
+  </div>`}
+(function(){const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,.pdf";inp.multiple=true;inp.hidden=true;document.body.appendChild(inp);
+  const keep=fn=>{const e=$("impCard"),top=e?e.getBoundingClientRect().top:null;fn();const e2=$("impCard");if(e2&&top!=null)window.scrollTo(0,e2.getBoundingClientRect().top+window.scrollY-top)};
+  inp.addEventListener("change",async()=>{const fs=[...inp.files];if(!fs.length)return;impBusy=true;impPlan=null;keep(renderStats);const out=[];
+    for(let i=0;i<fs.length;i++){try{const t=await pdfText(fs[i],(p,n)=>toast("PDF "+(i+1)+" / "+fs.length+"：読んでいます（"+p+" / "+n+"ページ）"));const P=rkParse(t);
+        if(!P.rows.length||!P.mk)out.push({mk:P.mk,err:"明細を読み取れませんでした（"+esc(fs[i].name)+"）"});else{const o=impBuild(P);if(out.some(x=>x.mk===o.mk))out.push({mk:o.mk,err:"同じ月のPDFが2つあります（"+esc(fs[i].name)+"）"});else out.push(o)}}
+      catch(e){out.push({mk:null,err:"PDFを読み取れませんでした（"+esc(fs[i].name)+"）"})}}
+    impPlan=out.sort((a,b)=>(a.mk||"")<(b.mk||"")?-1:1);impBusy=false;toast("読み取りが終わりました。内容を確かめて「取り込む」を押してください");keep(renderStats)});
+  $("statsBody").addEventListener("click",async e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
+    if(t.id==="impPick"&&!impBusy){inp.value="";inp.click()}
+    if(t.id==="impCancel"){impPlan=null;keep(renderStats)}
+    if(t.id==="impGo"&&impPlan){const P=impPlan;impPlan=null;let n=0;
+      P.forEach(p=>{if(!p.vs)return;p.vs.forEach(v=>{visits.push(v);n++});Object.entries(p.dz).forEach(([dk,o])=>{days[dk]=Object.assign({},days[dk]||{},o,{imp:p.mk})});
+        const S=p.sum||{};if(S.pay!=null&&(settings.rk||{})[p.mk]==null)settings.rk=Object.assign({},settings.rk,{[p.mk]:S.pay});
+        if(S.adj&&!(settings.adj||{})[p.mk])settings.adj=Object.assign({},settings.adj,{[p.mk]:S.adj})});
+      sortVisits(visits);writeCache();await saveSettingsData();keep(renderAll);toast(n+"件の記録を取り込みました");
+      if(col){for(const p of P){if(!p.vs)continue;for(const v of p.vs){const {id,...b}=v;try{await col.doc(id).set(b)}catch(_){}}for(const dk of Object.keys(p.dz)){try{await col.doc("d_"+dk).set(days[dk])}catch(_){}}}}}
+    if(t.dataset.impdel){if(!t.dataset.armed){t.dataset.armed="1";t.textContent="もう一度押すと取り消します";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="取り消す"}},4000);return}
+      const mk=t.dataset.impdel,ids=visits.filter(v=>v.imp===mk).map(v=>v.id);visits=visits.filter(v=>v.imp!==mk);
+      const dks=Object.keys(days).filter(dk=>days[dk].imp===mk);dks.forEach(dk=>{const o={...days[dk]};delete o.imp;delete o.open;delete o.close;if(Object.keys(o).length)days[dk]=o;else delete days[dk]});
+      if(!visits.some(v=>v.date.startsWith(mk))){settings.rk=Object.assign({},settings.rk);delete settings.rk[mk];settings.adj=Object.assign({},settings.adj);delete settings.adj[mk]}
+      writeCache();await saveSettingsData();keep(renderAll);toast(ids.length+"件の取り込みを取り消しました");
+      if(col){for(const id of ids){try{await col.doc(id).delete()}catch(_){}}for(const dk of dks){try{days[dk]?await col.doc("d_"+dk).set(days[dk]):await col.doc("d_"+dk).delete()}catch(_){}}}}})})();
 /* ---------- 来年の住民税・国保の目安（ざっくり） ---------- */
 function kyuyoShotoku(x){if(x<=0)return 0;const k=x<=1900000?650000:x<=3600000?x*0.3+80000:x<=6600000?x*0.2+440000:x<=8500000?x*0.1+1100000:1950000;return Math.max(0,Math.floor(x-k))}
 function taxCard(Y,D){const t=settings.taxEst||{},sal=toInt(t.sal||0),soc=toInt(t.soc||0),kok=!!t.kok,inc=Math.max(0,D.income);
@@ -3103,6 +3169,7 @@ function renderYear(){
   $("statsBody").insertAdjacentHTML("afterbegin",naviCard(Y,D));
   if(RK_CHECK){const yc=[...$("statsBody").querySelectorAll(".card")].find(c=>(c.querySelector("h3")||{}).textContent?.startsWith("所得の目安"));if(yc)yc.insertAdjacentHTML("afterend",taxCard(Y,D))}
   $("statsBody").insertAdjacentHTML("beforeend",etcYearCard(Y));
+  $("statsBody").insertAdjacentHTML("beforeend",impCard());
   const upBiz=()=>{$("exBiz").textContent=yen(Math.floor(toInt($("exAmt").value)*Math.min(100,toInt($("exRatio").value))/100))};
   $("exAmt").addEventListener("input",upBiz);$("exRatio").addEventListener("input",upBiz);upBiz();
   $("exCat").addEventListener("change",()=>{$("exRatio").value=catRatio($("exCat").value);upBiz()});

@@ -617,6 +617,7 @@ table.nv-tb{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:14px}t
 .nv-st{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;border-top:1px dashed var(--line);background:none;font:inherit;font-size:14px;color:var(--ink);text-align:left}
 .nv-st .c{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}.nv-st .w{margin-left:auto;color:var(--sub);font-size:12px;white-space:nowrap}
 .nv-st.d{color:var(--sub)}.nv-st.d .c{background:var(--ok);border-color:var(--ok);color:#fff}.nv-st.n .t{font-weight:700}.nv-st.n .c{border-color:#E5A93B;color:#B7791F;font-weight:700}
+.rk-q{margin-left:8px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--sub);font-size:13px;font-weight:700;line-height:1;vertical-align:middle;padding:0}.rk-how{margin:0 0 8px;background:var(--bg);border-radius:12px;padding:8px 12px}.rk-next{background:var(--bg);border-radius:12px;padding:8px 12px;margin:8px 0}.rk-next b{font-size:14px}.rk-next ul{margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.7}.rk-how ul{margin:0 0 6px;padding-left:20px;font-size:13.5px;line-height:1.7}.rk-step{margin:6px 0 2px;font-size:14px}
 .rk-ok{background:#E8F4EC;color:#1F5E3A;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-weight:700;font-size:14px}.rk-ng{background:#FDECEA;color:#8E2A20;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.6}.rk-res{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.rk-res h4{margin:0 0 4px;font-size:15px}.rk-d{background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13.5px;line-height:1.6}.rk-d small{color:var(--sub);margin-left:4px}.rk-h{color:#8a5a00;font-size:13px}
 .fx-r{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:8px 0}.fx-r>div{flex:1}.fx-r b{display:block;font-size:14px}.fx-r small{color:var(--sub);font-size:12px}.exi.exa{opacity:.8}.au-det{border-top:1px dashed var(--line);padding:4px 0}.au-det summary{cursor:pointer;font-weight:700;font-size:15px;padding:8px 0;list-style:none}.au-det summary::-webkit-details-marker{display:none}.au-det summary::after{content:" ▾";color:var(--sub)}.au-det[open] summary::after{content:" ▴"}.au-det summary small{display:block;color:var(--sub);font-size:12px;font-weight:400}
 .ex-find{background:var(--bg);border-radius:12px;padding:10px;margin:6px 0 4px}.ef-r{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:8px 10px;margin-top:6px}.ef-r>div{flex:1}.ef-r b{display:block;font-size:13.5px}.ef-r small{display:block;color:var(--sub);font-size:12px;line-height:1.5}.ef-b{width:auto!important;padding:8px 10px!important;font-size:13px!important;white-space:nowrap}.ef-no b{color:#B23B2E}
@@ -936,7 +937,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li><b>確定申告ナビ</b>：年間まとめのいちばん上に、確定申告までにやることを時期ごとに1つずつ案内します。ステップを押すと、なぜ必要か・やり方・困ったときの説明が出ます。終わったら「完了にする」。12月・1月・2月・3月に1回ずつお知らせも出ます。</li>
       <li><b>自動で入る経費</b>：「🚃 交通費」に1日の往復の金額を入れると、出勤日（入店時間か予約がある日）の数をかけて毎月の交通費にします。「📅 毎月決まった経費」にスマホ代などを登録すると、毎月自動で入ります。どちらも経費の一覧に「（自動）」と出ます。</li>
       <li><b>住民税・国保の目安</b>：所得から、来年の住民税と国保のだいたいの額を出します。給料がある人は年収を入れてください。市区町村で計算が違うので目安です。</li>
-      <li><b>精算書と照合</b>（集計タブの月の画面）：りらくるの売上精算金額を入れると、予約ノートの入金予定額と合っているか確かめます。合わないときは、精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを1件ずつ出します（オプションの付け忘れの候補なども）。</li>
+      <li><b>精算書と照合</b>（集計タブの月の画面）：確定する前に、りらくるの売上精算金額を入れて、予約ノートの入金予定額と合っているか確かめます。合っていれば確定してOKです。合わないときは、確定したあとにダウンロードできる精算書のPDFを読み込むと、どの日のどのお客様の記録が違うかを1件ずつ出します（オプションの付け忘れの候補なども）。りらくるの方が間違っていそうなときは、確定する前に「確認依頼はこちら」から問い合わせてください。</li>
       <li><b>領収書を撮って入力</b>：経費の「📷 領収書を撮って入力」で、領収書・レシートの写真から日付・金額・お店の名前を読み取ります（種類もお店から推測します）。何枚でもまとめて選べます。感熱紙の薄いレシートや手書きの領収書は読み間違えることがあるので、必ず確認してから保存してください。読み取れないときは、そのまま手で入力できます。<b>写真はアプリに保存しないので、紙の領収書は捨てずにとっておいてください。</b></li>
       <li><b>種類が分からないとき</b>：経費の「🔍 種類が分からないとき」に買った物（例：タオル、ガソリン、スマホ）を入れると、どの種類にすればいいかと説明が出ます。「これにする」で選べます。食事や国保など、経費にならない物はそう表示します。</li>
       <li><b>減価償却</b>：10万円以上の物（車・バイクなど）は、使える年数に分けて経費にします。買った日・金額・年数を入れると、その年の分を計算します。</li>
@@ -2704,10 +2705,22 @@ function rkCard(mk){if(!RK_CHECK)return "";const A=rkApp(mk);if(!A.mv.length&&!A
   if(got!=null&&got!==""){const d=got-A.pay;
     st=d===0?`<div class="rk-ok">✓ ${mo}月はりらくるの精算書と一致しました（${yen(got)}）</div>`
       :`<div class="rk-ng">⚠ りらくる ${yen(got)} ／ 予約ノート ${yen(A.pay)}<br><b>差 ${d>0?"+":"−"}${yen(Math.abs(d))}</b>（りらくるの方が${d>0?"多い":"少ない"}）</div>
-        <p class="note" style="margin:6px 0 8px">オプションの付け忘れ・延長・金額の入力違いなどが考えられます。りらくるの精算書のPDFを読み込むと、どの日のどのお客様かを1件ずつ調べます。</p>
+        <div class="rk-next"><b>このあとの流れ</b><ul>
+          <li>違いは、たいてい予約ノートの記録の入れ違いです（オプションの付け忘れ・延長・金額の入力違いなど）。その場合は、りらくるの金額が正しいので、確定して大丈夫です。</li>
+          <li>りらくるの方が間違っていそうなときは、<b>確定する前</b>に、りらくるの「確認依頼はこちら」から問い合わせます。</li>
+          <li>確定したあと、精算書のPDFを読み込むと、予約ノートのどの記録が違うかを1件ずつ調べます。</li></ul></div>
         <button class="btn" id="rkPdf"${rkBusy?" disabled":""}>${rkBusy?"読み取り中…":"📄 精算書のPDFで1件ずつ調べる"}</button>
-        <p class="note" style="margin:6px 0 0">PDFは、りらくるの「売上精算」の画面の「売上精算明細をダウンロード」などから保存したものを選んでください。6ページほどで、読み取りに30秒〜1分かかります。</p>`}
-  return `<div class="card num" id="rkCard"><h3>りらくるの精算書と照合</h3>
+        <p class="note" style="margin:6px 0 0">PDFは、確定したあとにりらくるの「売上精算」の画面の「売上精算明細をダウンロード」から保存したものを選んでください。6ページほどで、読み取りに30秒〜1分かかります。</p>`}
+  return `<div class="card num" id="rkCard"><h3>りらくるの精算書と照合<button type="button" class="rk-q" id="rkQ" aria-label="使い方">？</button></h3>
+    <div class="rk-how" id="rkHow" hidden>      <p class="rk-step"><b>① 確定する前（毎月7日17時まで）</b></p>
+      <ul><li>りらくるの「売上精算」に出ている精算金額を、下に入れて「照合する」を押します（確定前でも金額は見られます）。</li>
+      <li><b>合っていれば</b>、安心して「売上精算確定」を押せます。</li>
+      <li><b>合わないとき</b>は、たいてい予約ノートの記録の入れ違いです（オプションの付け忘れ・延長など）。りらくるの方が間違っていそうなときは、確定する前に「確認依頼はこちら」から問い合わせます。</li></ul>
+      <p class="rk-step"><b>② 確定したあと</b></p>
+      <ul><li>りらくるの「売上精算明細をダウンロード」で精算書のPDFを保存します（確定したあとに出ます）。</li>
+      <li>「📄 精算書のPDFで1件ずつ調べる」で読み込むと、予約ノートのどの記録が違うかが出ます。</li>
+      <li>記録を直して、もう一度「照合する」を押し、一致すれば完了です。</li></ul>
+</div>
     <p class="note" style="margin:0 0 8px">りらくるの「売上精算」に出ている<b>売上精算金額</b>を入れると、予約ノートの入金予定額（${yen(A.pay)}）と合っているか確かめます。</p>
     <div class="row2"><div><input class="fld num" id="rkIn" inputmode="numeric" placeholder="りらくるの精算金額" value="${got??""}"></div><button class="btn" id="rkGo" style="width:auto">照合する</button></div>
     ${st}${R?rkResHtml(mk,R):""}</div>`}
@@ -2788,7 +2801,8 @@ async function rkReadPdf(file,mk){rkBusy=true;renderStats();
   $("statsBody").addEventListener("click",async e=>{const t=e.target.closest?e.target.closest("button"):null;if(!t)return;
     if(t.id==="rkGo"){const v=$("rkIn").value.trim();settings.rk=Object.assign({},settings.rk);if(v==="")delete settings.rk[statsMonth];else settings.rk[statsMonth]=toInt(v);delete rkRes[statsMonth];await saveSettingsData();
       setTimeout(()=>{const r=$("rkCard");if(r)window.scrollTo(0,r.getBoundingClientRect().top+scrollY-12)},60);return}
-    if(t.id==="rkPdf"&&!rkBusy){inp.value="";inp.click()}})})();
+    if(t.id==="rkPdf"&&!rkBusy){inp.value="";inp.click()}
+    if(t.id==="rkQ"){const h=$("rkHow");h.hidden=!h.hidden}})})();
 /* ---------- 来年の住民税・国保の目安（ざっくり） ---------- */
 function kyuyoShotoku(x){if(x<=0)return 0;const k=x<=1900000?650000:x<=3600000?x*0.3+80000:x<=6600000?x*0.2+440000:x<=8500000?x*0.1+1100000:1950000;return Math.max(0,Math.floor(x-k))}
 function taxCard(Y,D){const t=settings.taxEst||{},sal=toInt(t.sal||0),soc=toInt(t.soc||0),kok=!!t.kok,inc=Math.max(0,D.income);

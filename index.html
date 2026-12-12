@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>予約ノート（個）</title>
-<meta name="theme-color" content="#F3D6D1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#3A1714" media="(prefers-color-scheme: dark)">
+<title>予約ノート</title>
+<meta name="theme-color" content="#E9EEEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121819" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="予約ノート（個）">
+<meta name="apple-mobile-web-app-title" content="予約ノート">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
@@ -650,16 +650,13 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
 #gate p{font-size:14px;color:var(--sub);margin:0 0 18px}
 #gate input{text-align:center;letter-spacing:.12em;font-size:20px;text-transform:uppercase}
 #gate .err{color:var(--danger);font-size:13px;min-height:20px;margin-top:8px}
-header.top{border-top:6px solid #C0392B}
-.ko-tag{font-size:12px;font-weight:700;color:#C0392B;margin:0 0 2px;display:flex;align-items:center;gap:6px}
-.ko-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:12px}
 </style>
 </head>
 <body>
 <div id="gate" hidden>
   <div class="box">
     <img src="icon-192.png" alt="">
-    <h1>予約ノート（個）</h1>
+    <h1>予約ノート</h1>
     <p id="gateMsg">配布された利用コードを入力してください</p>
     <input class="fld num" id="gateCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XX" aria-label="利用コード">
     <div class="gap"></div>
@@ -671,7 +668,6 @@ header.top{border-top:6px solid #C0392B}
   <header class="top">
     <div class="top-row">
       <div>
-        <div class="ko-tag"><span class="ko-badge">個</span>予約ノート（個）</div>
         <div class="today-label" id="todayLabel">今日の売上</div>
         <div class="today-amt num" id="todayAmt">¥0</div>
         <div class="today-meta num" id="todayMeta">0件</div>
@@ -697,7 +693,7 @@ header.top{border-top:6px solid #C0392B}
       <p class="note" style="margin:6px 0 0">りらくるアプリで予約通知をコピーしてから押してください。</p>
       <button type="button" class="btn ghost ocr-btn" id="ocrBtn">📷 予約画面のスクショから読み取る</button>
       <input type="file" id="ocrFile" accept="image/*" multiple hidden>
-      <p class="note" style="margin:4px 0 0">りらくるアプリで「ご予約内容」を開いてスクショし、ここで選んでください（何枚でもまとめて選べます）。スクショの「共有」から「予約ノート（個）」を選んでも読み取れます。個人の閲覧用DWB（時間の表）のスクショも一緒に選ぶと、お客様マークの色（青・赤）から性別も入ります。</p>
+      <p class="note" style="margin:4px 0 0">りらくるアプリで「ご予約内容」を開いてスクショし、ここで選んでください（何枚でもまとめて選べます）。スクショの「共有」から「予約ノート」を選んでも読み取れます。個人の閲覧用DWB（時間の表）のスクショも一緒に選ぶと、お客様マークの色（青・赤）から性別も入ります。</p>
       <button type="button" class="ocr-help" id="ocrHelp">？ スクショ読み取りのくわしい使い方</button>
       <div class="warn" id="pasteMsg"></div>
       <div id="pasteSum" hidden></div>
@@ -872,7 +868,7 @@ header.top{border-top:6px solid #C0392B}
     </ol>
     <p><b>② 読み取り方</b></p>
     <ul>
-      <li><b>Android</b>：入力画面の「📷 予約画面のスクショから読み取る」を押すと、写真の一覧が開きます。1枚目を長押しすると選ぶモードになり、続けて押すとまとめて選べます。選び終わったら「選択」や「完了」を押します（ボタンの名前は機種によって違います）。<br>スクショを撮った直後に出る「共有」から「予約ノート（個）」を選んでも読み取れます（共有先に出てくるまで、アプリの更新から少し時間がかかることがあります）。</li>
+      <li><b>Android</b>：入力画面の「📷 予約画面のスクショから読み取る」を押すと、写真の一覧が開きます。1枚目を長押しすると選ぶモードになり、続けて押すとまとめて選べます。選び終わったら「選択」や「完了」を押します（ボタンの名前は機種によって違います）。<br>スクショを撮った直後に出る「共有」から「予約ノート」を選んでも読み取れます（共有先に出てくるまで、アプリの更新から少し時間がかかることがあります）。</li>
       <li><b>iPhone</b>：入力画面の「📷 予約画面のスクショから読み取る」を押し、出てきたメニューで「写真ライブラリ」を選びます。読み取りたいスクショを順に押すと、チェックが付いてまとめて選べます。右上の「追加」を押すと読み取りが始まります。<br>iPhoneは「共有」から予約ノートを選べないので、必ずこのボタンから選んでください。</li>
       <li>個人の閲覧用DWBのスクショも、一緒に選んでください。</li>
       <li><b>2件以上を一緒に読み取ったとき</b>：読み取った予約が<b>予約時間の早い順に一覧</b>で出ます。予約の日付（今日・明日・日付を選択）を1回選び、内容を確かめて「<b>まとめて保存</b>」を押すと、全部まとめて保存されます。
@@ -1192,7 +1188,7 @@ header.top{border-top:6px solid #C0392B}
 (function(){
 "use strict";
 const $ = id => document.getElementById(id);
-const CACHE_KEY = "rirakuLogKo.v1";
+const CACHE_KEY = "rirakuLog.v1";
 // 画面構成：入力タブを下から外して「分析」タブを置き、右下の＋で入力する。false にすれば元の形に戻る
 const KO_LAYOUT=true;
 let statsPart="all"; // KO_LAYOUT のとき "sum"（集計）か "ana"（分析）
@@ -1458,7 +1454,7 @@ if(KO_LAYOUT){statsPart="sum";
     else{if(L.endsWith("%"))return;if(L==="0"&&k!==".")ex=ex.slice(0,-1);if(k==="00"&&!/^[\d.]+$/.test(L))k="0";ex+=k}
     draw()}
   $("calcKeys").addEventListener("click",e=>{const b=e.target.closest("button");if(b)key(b.dataset.k)});
-  const box=$("calc"),POS="rirakuLogKo.calcPos";
+  const box=$("calc"),POS="rirakuLog.calcPos";
   function place(x,y){const w=box.offsetWidth,h=box.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
     x=Math.max(4,Math.min(x,vw-w-4));y=Math.max(4,Math.min(y,vh-h-4));box.style.left=x+"px";box.style.top=y+"px";return [x,y]}
   const open=()=>{box.hidden=false;draw();let p=null;try{p=JSON.parse(localStorage.getItem(POS))}catch(e){}
@@ -1498,7 +1494,7 @@ const CHANGELOG=[
   {n:96,date:"11月15日",items:["⚙設定の「使い方」に「📷 スクショから読み取る」の説明を追加しました（スクショの撮り方・読み取り方・うまく読み取れないとき）。","入力タブのスクショ読み取りボタンの下にある「？ スクショ読み取りのくわしい使い方」からも、同じ説明を開けます。"]},
   {n:95,date:"11月14日",items:["「その他（練習など）」の記録にも料金を入れられるようになりました。売上・収入には入れず、集計タブの「その他の金額（別集計）」に分けて表示します。"]},
   {n:94,date:"11月14日",items:["スクショをまとめて読み取ったとき、撮った順ではなく予約時間の早い順に出てくるようにしました。","個人の閲覧用DWB（時間の表）のスクショも一緒に選ぶか共有すると、お客様マークの色（青＝男性・赤＝女性）から性別が自動で入ります。日付と性別が分かっているときは、質問の画面を出さずにすぐ確認画面になります。"]},
-  {n:93,date:"11月14日",items:["りらくるアプリの「ご予約内容」のスクショから予約を読み取れるようになりました。入力タブの「📷 予約画面のスクショから読み取る」から、スクショを何枚でもまとめて選べます。1件保存すると、次のスクショを読み取ります。","スクショを撮ったあと、Androidの「共有」から「予約ノート（個）」を選んでも読み取れます（共有先に出てくるまで、アプリの更新から少し時間がかかることがあります）。","はじめて使うときだけ、読み取りの準備にネット通信（約6MB）が必要です。"]},
+  {n:93,date:"11月14日",items:["りらくるアプリの「ご予約内容」のスクショから予約を読み取れるようになりました。入力タブの「📷 予約画面のスクショから読み取る」から、スクショを何枚でもまとめて選べます。1件保存すると、次のスクショを読み取ります。","スクショを撮ったあと、Androidの「共有」から「予約ノート」を選んでも読み取れます（共有先に出てくるまで、アプリの更新から少し時間がかかることがあります）。","はじめて使うときだけ、読み取りの準備にネット通信（約6MB）が必要です。"]},
   {n:92,date:"11月13日",items:["入店時間を30分単位で入れられるようになりました（りらくるの30分単位エントリーに合わせました）。これまでに入れた入店時間はそのままです。"]},
   {n:91,date:"11月13日",items:["時間タブの日・週・月に稼働率（施術時間÷入店時間）を表示するようにしました。","今週・今月の稼働率と集計タブの稼働率は、今日までの入店時間で計算します（先の予定の入店時間は入れません）。"]},
   {n:89,date:"11月11日",items:["予約通知を貼り付けたあと、「予約の日付」と「性別」を聞く画面が出るようにしました。予約通知には日付が書かれていないので、今日・明日・日付を選択から選んでください。2回目以降のお客様は、性別が前回の記録から入っています。はじめてのお客様には「はじめてのお客様です」と出ます。"]},
@@ -1531,7 +1527,7 @@ const CHANGELOG=[
   {n:32,date:"10月9日",items:["一覧タブと時間タブの週・月で、今日が色で分かるようにしました。"]},
   {n:30,date:"10月9日まで",items:["予約のキャンセルを記録できるようになりました。","時間タブの週表示の各日の下に売上・収入を表示しました。","インターバル時間を表示し、⚙設定で変えられるようにしました。","時間の表示を「20:40-22:20」の形にしました。","時間タブに「今日」ボタンと週・月の表示を追加しました。","付随業務を開店業務・閉店業務に分けて記録できるようにしました。"]}
 ];
-const SEEN_KEY="rirakuLogKo.seenVer";
+const SEEN_KEY="rirakuLog.seenVer";
 // 同じ日の更新はひとつにまとめて、更新した日だけを見出しにする
 function chgHtml(list){const g=[];list.forEach(c=>{const l=g[g.length-1];if(l&&l.date===c.date)l.items.push(...c.items);else g.push({date:c.date,items:[...c.items]})});
   return g.map(c=>`<div class="chg"><h4>${esc(c.date)}の更新</h4><ul>${c.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}
@@ -1563,7 +1559,7 @@ setTimeout(function(){let seen=0;try{seen=Number(localStorage.getItem(SEEN_KEY))
 },0);
 
 /* ---------- header ---------- */
-const MASK_KEY="rirakuLogKo.hideAmt";
+const MASK_KEY="rirakuLog.hideAmt";
 let hideAmt=false;try{hideAmt=localStorage.getItem(MASK_KEY)==="1"}catch(e){}
 function applyMask(){
   $("eyeBtn").setAttribute("aria-pressed",hideAmt);$("eyeBtn").textContent=hideAmt?"金額を表示":"金額を隠す";
@@ -2557,8 +2553,8 @@ $("tNext").addEventListener("click",()=>shiftDay(1));
 $("tToday").addEventListener("click",()=>{timeDay=bizToday();renderTime()});
 $("stayBtn").addEventListener("click",()=>{stayEdit=!stayEdit;renderTime();
   // 説明は最初の1回だけ自動で出す。あとは「？」でいつでも見られる
-  if(stayEdit){let seen="";try{seen=localStorage.getItem("rirakuLogKo.stayHelpOff")||""}catch(e){}
-    if(!seen){$("stayPop").hidden=false;try{localStorage.setItem("rirakuLogKo.stayHelpOff","1")}catch(e){}}}});
+  if(stayEdit){let seen="";try{seen=localStorage.getItem("rirakuLog.stayHelpOff")||""}catch(e){}
+    if(!seen){$("stayPop").hidden=false;try{localStorage.setItem("rirakuLog.stayHelpOff","1")}catch(e){}}}});
 $("spOk").addEventListener("click",()=>{$("stayPop").hidden=true});
 $("stayQ").addEventListener("click",()=>{$("stayPop").hidden=false});
 $("stayPop").querySelector(".bg").addEventListener("click",()=>{$("stayPop").hidden=true});
@@ -2616,7 +2612,7 @@ function slotCheck(Q,desig,today){
   const grp=(name,list)=>{const ng=list.filter(d=>!ok(d));return `<div>${name}：${list.length-ng.length}／${list.length}日${ng.length?`<span class="ng">（6時間未満：${ng.slice(0,6).map(d=>Number(d.slice(5,7))+"/"+Number(d.slice(8))).join("・")}${ng.length>6?" ほか":""}）</span>`:""}</div>`};
   const pd=desig.filter(d=>d<=today);
   return `<div class="yt-chk"><small>入店時間の記録で6時間以上の日（今日まで）</small>${grp("指定日",pd)}${grp("日曜・祝日",past.filter(hol))}${grp("土曜",past.filter(sat))}</div>`}
-let ytOpen5=(v=>v==="1"?true:v==="0"?false:null)(lsGet("rirakuLogKo.ytCal5")); // ⑤の指定日カレンダーを開いているか（閉じたら、押すまで開かない）
+let ytOpen5=(v=>v==="1"?true:v==="0"?false:null)(lsGet("rirakuLog.ytCal5")); // ⑤の指定日カレンダーを開いているか（閉じたら、押すまで開かない）
 let ytOpen4=null; // ④の入力欄を開いているか（null＝入力前は開く）
 // 指定日を選ぶカレンダー（3か月分。日付を押すたびに選択・解除）
 // りらくるのカレンダー（りらくが指定する休日＝黄色の日）。最初から入れておく。外したい日は押して外せる（desigOffに残す）
@@ -2684,7 +2680,7 @@ function yutaiCard(mk){
   </div>`}
 $("statsBody").addEventListener("change",async e=>{const k=e.target.dataset&&e.target.dataset.yt;if(!k)return;
   settings.yt=Object.assign({},settings.yt||{},{[k]:e.target.value});await saveSettingsData();renderStats();toast("保存しました")});
-$("statsBody").addEventListener("toggle",e=>{if(e.target.id==="ytDet4")ytOpen4=e.target.open;if(e.target.id==="ytDet5"){ytOpen5=e.target.open;lsSet("rirakuLogKo.ytCal5",ytOpen5?"1":"0")}},true);
+$("statsBody").addEventListener("toggle",e=>{if(e.target.id==="ytDet4")ytOpen4=e.target.open;if(e.target.id==="ytDet5"){ytOpen5=e.target.open;lsSet("rirakuLog.ytCal5",ytOpen5?"1":"0")}},true);
 // りらくるの指定日（時間枠加算・休日売上に使う）
 $("statsBody").addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-desday]");if(!b)return;
   const d=b.dataset.desday,yt=settings.yt||{},list=new Set(yt.desig||[]),off=new Set(yt.desigOff||[]);
@@ -2969,7 +2965,7 @@ function yearData(Y){
   return {months,T,ex,byCat,assets,expSum,income:T.pay-expSum};
 }
 /* ---------- 確定申告ナビ（年間まとめの画面の上・時期のお知らせ） ---------- */
-const NAVI_KEY="rirakuLogKo.navi";
+const NAVI_KEY="rirakuLog.navi";
 function naviGet(){if(settings.navi)return JSON.parse(JSON.stringify(settings.navi));try{return JSON.parse(lsGet(NAVI_KEY)||"{}")||{}}catch(e){return {}}}
 function naviSet(o){settings.navi=o;saveSettingsData()}
 function naviDone(Y){return (naviGet().done||{})[Y]||[]}
@@ -3646,7 +3642,7 @@ async function saveFile(filename,text,mime){
 function backupJSON(){return JSON.stringify({app:"yoyaku-note",version:1,exportedAt:new Date().toISOString(),visits,days,settings,members,expenses})}
 /* ---------- 月初のバックアップ案内 ---------- */
 // 毎月1日〜3日に案内を出す。バックアップをする（または「済み」を押す）とその月はもう出ない。「あとで」はその日だけ出さない
-const BK_DONE="rirakuLogKo.bkDoneMonth",BK_LAST="rirakuLogKo.bkLast",BK_SNOOZE="rirakuLogKo.bkSnooze";
+const BK_DONE="rirakuLog.bkDoneMonth",BK_LAST="rirakuLog.bkLast",BK_SNOOZE="rirakuLog.bkSnooze";
 function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function bkLastText(){const d=lsGet(BK_LAST);return d?"最後のバックアップ："+Number(d.slice(5,7))+"月"+Number(d.slice(8,10))+"日":"まだバックアップをしていません"}
@@ -3660,7 +3656,7 @@ const RK_NOTICES=[
   {id:"seven-2026-12",from:"2026-11-01",until:"2026-12-01",title:"【12月1日(火)～】セブン入金アプリ切替",
    body:'<p>2026年12月1日(火)から、ATM集金で使う<b>セブン入金アプリが新しいアプリに切り替わります</b>。</p><p><b>11月30日(月)まで</b>に、新しいアプリをダウンロードしておいてください。</p><p>新しいアプリのダウンロード先は、りらくルームのお知らせ「セブン入金アプリ切替について」に載っています。</p>'}
 ];
-const RK_SEEN="rirakuLogKo.rkSeen",RK_SNOOZE="rirakuLogKo.rkSnooze";
+const RK_SEEN="rirakuLog.rkSeen",RK_SNOOZE="rirakuLog.rkSnooze";
 function rkSeenList(){try{return JSON.parse(lsGet(RK_SEEN)||"[]")}catch(e){return []}}
 let rkCur=null;
 function maybeRkNotice(){const t=bizToday(),seen=rkSeenList();
@@ -3671,7 +3667,7 @@ function rkClose(mark){if(rkCur){if(mark){const l=rkSeenList();l.push(rkCur.id);
 $("rkOk").addEventListener("click",()=>rkClose(true));$("rkLater").addEventListener("click",()=>rkClose(false));$("rkNotice").querySelector(".bg").addEventListener("click",()=>rkClose(false));
 // お知らせ → りらくルームのお知らせ → バックアップ → 売上の確定 の順に、ひとつずつ出す
 function nextRemind(){if(!$("news").hidden||!$("rkNotice").hidden||($("naviPop")&&!$("naviPop").hidden)||!$("bkRemind").hidden||!$("stRemind").hidden)return;if(maybeRkNotice())return;if(maybeBackupRemind())return;if(maybeSettleRemind())return;maybeNaviPop()}
-$("bkrNow").addEventListener("click",async()=>{if(await saveFile("予約ノート（個）_バックアップ_"+dateKey(new Date())+".json",backupJSON(),"application/json"))markBackup()});
+$("bkrNow").addEventListener("click",async()=>{if(await saveFile("予約ノート_バックアップ_"+dateKey(new Date())+".json",backupJSON(),"application/json"))markBackup()});
 $("bkrDone").addEventListener("click",()=>{markBackup();toast("今月のバックアップ済みにしました")});
 const bkLater=()=>{lsSet(BK_SNOOZE,bizToday());$("bkRemind").hidden=true;setTimeout(nextRemind,300)};
 $("bkrLater").addEventListener("click",bkLater);$("bkRemind").querySelector(".bg").addEventListener("click",bkLater);
@@ -3698,7 +3694,7 @@ function isBankHoliday(d){const y=Number(d.slice(0,4)),md=d.slice(5),w=new Date(
 function nthBankDay(ym,n){let d=ym+"-01",c=0;for(;;){if(!isBankHoliday(d)&&++c===n)return d;d=addDays(d,1)}}
 function settleInfo(now){const ym=dateKey(now).slice(0,7);let pay=ym+"-15";while(isBankHoliday(pay))pay=addDays(pay,1);
   return {ym,open:nthBankDay(ym,3),close:nthBankDay(ym,5),pay,prev:shiftMonth(ym,-1)}}
-const ST_DONE="rirakuLogKo.settleDone",ST_SNOOZE="rirakuLogKo.settleSnooze";
+const ST_DONE="rirakuLog.settleDone",ST_SNOOZE="rirakuLog.settleSnooze";
 function prevMonthText(pm){const mv=live(visits.filter(v=>v.date.startsWith(pm))),side=Object.keys(days).filter(dk=>dk.startsWith(pm)).reduce((a,dk)=>a+sideTotal(dk),0);
   const adj=sInt((settings.adj||{})[pm]||0);
   if(!mv.length&&!side)return "";const c=calcNet(mv),base=c.net-riskOf(mv),pay=base+side+adj;
@@ -3727,7 +3723,7 @@ function renderSettleCard(){const now=new Date(),si=settleInfo(now),done=lsGet(S
     <p class="note" style="margin-top:8px">第3銀行営業日から締め切りまでの間、アプリを開くとお知らせが出ます（「確定した」を押すまで）。</p>`;
   $("settleToggle").addEventListener("click",()=>{if(lsGet(ST_DONE)===si.ym)lsSet(ST_DONE,"");else lsSet(ST_DONE,si.ym);renderSettleCard()})}
 renderSettleCard();
-$("bkFile").addEventListener("click",async()=>{if(await saveFile("予約ノート（個）_バックアップ_"+dateKey(new Date())+".json",backupJSON(),"application/json"))markBackup()});
+$("bkFile").addEventListener("click",async()=>{if(await saveFile("予約ノート_バックアップ_"+dateKey(new Date())+".json",backupJSON(),"application/json"))markBackup()});
 $("bkCopy").addEventListener("click",async()=>{
   const t=backupJSON(),out=$("bkOut");out.value=t;out.hidden=false;out.focus();out.select();
   markBackup();
@@ -3788,6 +3784,45 @@ connect();
 setTimeout(checkShared,300);
 })();
 </script>
+<script src="access.js"></script>
+<script>
+// 利用コードの確認（記録データはスマホの中にあり、コードが無効になっても消えません）
+(function(){
+  const KEY="rirakuLog.accessCode";
+  const gate=document.getElementById("gate"),inp=document.getElementById("gateCode"),err=document.getElementById("gateErr"),msg=document.getElementById("gateMsg");
+  const norm=c=>String(c||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
+  async function hash(code){
+    const A=window.ACCESS;const enc=new TextEncoder();
+    const key=await crypto.subtle.importKey("raw",enc.encode(norm(code)),"PBKDF2",false,["deriveBits"]);
+    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(A.salt),iterations:A.iter,hash:"SHA-256"},key,256);
+    return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  async function valid(code){return !!(window.ACCESS&&window.ACCESS.hashes[await hash(code)])}
+  function lock(text){if(text)msg.textContent=text;gate.hidden=false;setTimeout(()=>inp.focus(),100)}
+  async function check(){
+    let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+    if(!window.ACCESS){ // 読み込めなかった（初回かつ電波なし）
+      if(saved)return;lock("はじめて使うときはネットにつないで開いてください");return;
+    }
+    if(!saved){lock();return}
+    try{if(await valid(saved))return}catch(e){return}
+    lock("この利用コードは使えなくなりました。配布した人に確認してください");
+  }
+  async function submit(){
+    err.textContent="";const c=inp.value;
+    if(norm(c).length!==10){err.textContent="10文字のコードを入力してください";return}
+    document.getElementById("gateBtn").disabled=true;
+    try{
+      if(await valid(c)){try{localStorage.setItem(KEY,norm(c))}catch(e){}gate.hidden=true;}
+      else err.textContent="コードが違います";
+    }catch(e){err.textContent="確認できませんでした。ネットにつないでもう一度お試しください"}
+    document.getElementById("gateBtn").disabled=false;
+  }
+  document.getElementById("gateBtn").addEventListener("click",submit);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")submit()});
+  check();
+})();
+</script>
 <script>
 // オフラインで使えるようにする & 保存データが勝手に消されにくくする
 // 上の固定部分の高さを覚えておく（集計タブの月の行をその下に固定するため）
@@ -3796,447 +3831,5 @@ setTimeout(checkShared,300);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 </script>
-<!-- ===== からだ図鑑（（個）だけ） ===== -->
-<style>
-#zukan{position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
-#zukan[hidden]{display:none!important}
-#zukan .zk-head{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 16px 8px;border-bottom:1px solid var(--line)}
-#zukan .zk-top{display:flex;align-items:center;gap:10px}
-#zukan .zk-back{border:0;background:var(--panel);color:inherit;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
-#zukan h2{font-size:18px;margin:0;flex:1}
-#zukan .zk-tabs{display:flex;gap:6px;margin-top:10px}
-#zukan .zk-tabs button{flex:1;border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:10px;padding:9px 0;font-size:14px;font-weight:700}
-#zukan .zk-tabs button.on{background:#C0392B;border-color:#C0392B;color:#fff}
-#zukan .zk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#zukan .zk-chips button{border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:999px;padding:5px 11px;font-size:13px}
-#zukan .zk-chips button.on{background:#C0392B22;border-color:#C0392B;color:#C0392B;font-weight:700}
-#zukan .zk-q{width:100%;box-sizing:border-box;margin-top:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;font-size:15px}
-#zukan .zk-from{font-size:12px;color:var(--sub);margin-top:6px}
-#zukan .zk-list{padding:10px 16px 40px}
-#zukan .zk-item{background:var(--panel);border-radius:14px;margin-bottom:8px;overflow:hidden}
-#zukan .zk-sum{display:flex;align-items:baseline;gap:8px;padding:12px 14px;cursor:pointer}
-#zukan .zk-sum b{font-size:16px}
-#zukan .zk-sum small{color:var(--sub);font-size:12px}
-#zukan .zk-sum .zk-code{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
-#zukan .zk-det{padding:0 14px 14px;font-size:14px;line-height:1.65}
-#zukan .zk-figs{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}
-#zukan .zk-figs figure{margin:0;flex:1;max-width:170px;text-align:center}
-#zukan .zk-figs figcaption{font-size:11px;color:var(--sub)}
-#zukan .zk-figs svg{width:100%;height:auto;display:block}
-#zukan .zk-figrow{display:flex;gap:8px;align-items:flex-end;margin:2px 0 8px}
-#zukan .zk-figrow figure{margin:0;text-align:center}
-#zukan .zk-zoomf{flex:1}
-#zukan .zk-zoomf svg{width:100%;max-height:330px;display:block;background:var(--bg);border-radius:12px}
-#zukan .zk-thumb{width:62px;flex:none}
-#zukan .zk-thumb svg{width:100%;display:block}
-#zukan h4{font-size:14px;margin:16px 0 4px;padding-top:10px;border-top:1px dashed var(--line)}
-#zukan .zk-legend{font-size:12px;color:var(--sub);margin:-2px 0 4px}
-#zukan .zk-legend b{color:#7A1F12}
-#zukan dl{margin:0}#zukan dt{font-size:12px;color:var(--sub);margin-top:6px}#zukan dd{margin:0}
-#zukan .zk-rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-#zukan .zk-rel button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:3px 10px;font-size:12px}
-#zukan .zk-warn{font-size:12px;color:#C0392B;margin-top:6px}
-#zukan .zk-note{font-size:12px;color:var(--sub);margin:12px 2px 0;line-height:1.6}
-#zukan .zk-empty{color:var(--sub);font-size:14px;padding:20px 4px}
-.zk-link{margin-top:8px}
-.zk-link button{border:1px solid #C0392B;background:transparent;color:#C0392B;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
-.zk-btn{font-size:19px}
-</style>
-<div id="zukan" hidden>
-  <div class="zk-head">
-    <div class="zk-top"><button class="zk-back" id="zkBack">‹ 戻る</button><h2>からだ図鑑</h2></div>
-    <div class="zk-tabs" id="zkTabs"><button data-t="m" class="on">筋肉</button><button data-t="p">経穴（ツボ）</button><button data-t="k">経絡</button></div>
-    <div class="zk-chips" id="zkChips"></div>
-    <input class="zk-q" id="zkQ" type="search" placeholder="名前・よみで探す（例：そうぼう、ふうち）">
-    <div class="zk-from" id="zkFrom" hidden></div>
-  </div>
-  <div class="zk-list" id="zkList"></div>
-</div>
-<script>
-(function(){
-const $z=id=>document.getElementById(id);
-const REG=[["head","頭・顔"],["neck","首"],["shoulder","肩"],["back","背中"],["lowback","腰"],["arm","腕・手"],["hip","お尻"],["thigh","ふともも"],["calf","ふくらはぎ・すね"],["foot","足・足裏"]];
-const REGN=Object.fromEntries(REG);
-// 予約ノートの「お疲れ部位」の言葉 → 図鑑の部位
-const AREA2REG={"首":"neck","肩":"shoulder","背中":"back","腕":"arm","腰":"lowback","臀部":"hip","お尻":"hip","ふともも":"thigh","太もも":"thigh","ふくらはぎ":"calf","すね":"calf","足裏":"foot","足":"foot","頭":"head","顔":"head","手":"arm"};
-// 図：左が前・右が後ろ。座標は「図の左側」に描き、左右対称に反転して両側に出す（x=100 は体の真ん中）
-const M=[
-{n:"胸鎖乳突筋",y:"きょうさにゅうとつきん",r:["neck","head"],v:"F",s:["M87,39 Q91,52 98,64 L100,66 L100,62 Q94,50 90,38 Z","M88,42 Q90,54 91,64 L94,64 Q93,52 90,41 Z"],
- o:"胸骨頭：胸骨柄の前面／鎖骨頭：鎖骨の内側1/3",i:"側頭骨の乳様突起、後頭骨の上項線の外側",nv:"副神経、頸神経叢（C2・C3）",
- w:"片側：頭を同じ側に倒し、反対側に回す／両側：首を前に曲げる、あごを前に出す、呼吸を助ける",
- p:"スマホ・前かがみの姿勢でこわばりやすい。すぐそばに頸動脈があるので、つまむように触れ、強く押し込まない。",
- tl:"筋腹の上・中・下部のあちこち（胸骨頭・鎖骨頭とも）",t:[["F",91,48],["F",94,57],["F",92,62]],
- z:[["F",95,15,6,3],["F",91,25,4,4],["F",90,33,3,4],["F",82,30,3,5],["B",92,38,6,6],["B",100,6,6,3]],
- rf:"目の奥・眉の上・頬・おでこ、耳の奥と耳の後ろ、後頭部、頭のてっぺん。めまい・ふらつきを伴うことも"},
-{n:"斜角筋（前・中・後）",y:"しゃかくきん",r:["neck"],v:"F",s:["M89,46 Q87,56 81,66 L88,66 Q90,57 92,47 Z"],
- o:"頸椎（C2〜C7）の横突起",i:"前斜角筋・中斜角筋：第1肋骨／後斜角筋：第2肋骨",nv:"頸神経の前枝（C3〜C8）",
- w:"首を同じ側に倒す、肋骨を引き上げて息を吸うのを助ける",
- p:"浅い呼吸のくせがある人は張りやすい。前斜角筋と中斜角筋の間を腕神経叢が通るため、腕のしびれ（胸郭出口）に関わる。",
- tl:"首の横、鎖骨のすぐ上",t:[["F",86,58]],
- z:[["F",80,96,9,10],["B",91,100,3,12],["F",56,120,4,12],["B",53,124,4,12],["F",44,192,3,12],["F",38,246,4,6]],
- rf:"胸の前、肩甲骨の内側のふち、腕の前と後ろ、前腕の親指側、親指と人差し指"},
-{n:"頭板状筋",y:"とうばんじょうきん",r:["neck","head"],v:"B",s:["M98,74 L100,74 L100,58 Q96,47 90,38 L87,40 Q94,52 98,74 Z"],
- o:"項靭帯の下半分、第7頸椎〜第3胸椎の棘突起",i:"側頭骨の乳様突起、後頭骨の上項線の外側1/3",nv:"頸神経の後枝（C3〜C5）",
- w:"首を後ろに反らす、同じ側に回す・倒す",p:"うつむき姿勢で張り、後頭部〜頭頂の頭痛につながりやすい。",
- tl:"乳様突起の下、第2頸椎の高さあたり",t:[["B",90,52]],z:[["B",100,8,9,5],["F",100,6,8,3]],rf:"頭のてっぺん"},
-{n:"後頭下筋群",y:"こうとうかきんぐん",r:["neck","head"],v:"B",e:[[93,48,6,3.5]],
- o:"大・小後頭直筋：軸椎の棘突起・環椎の後結節／上・下頭斜筋：環椎の横突起・軸椎の棘突起",i:"後頭骨の下項線、環椎の横突起",nv:"後頭下神経（C1の後枝）",
- w:"頭を後ろに反らす・回す。頭の位置の細かい調整、目の動きとも連動する",
- p:"目の疲れ・頭痛と関係が深い。風池・天柱のあたりの深いところ。",
- tl:"後頭骨のすぐ下のくぼみの深部",t:[["B",94,48]],z:[["F",88,24,7,4],["B",87,32,6,4]],rf:"側頭部から目の奥・おでこにかけての帯状の頭痛"},
-{n:"肩甲挙筋",y:"けんこうきょきん",r:["neck","shoulder"],v:"B",s:["M90,44 L94,46 Q93,62 92,80 L87,81 Q88,62 90,44 Z"],
- o:"第1〜第4頸椎の横突起",i:"肩甲骨の上角と内側縁の上部",nv:"肩甲背神経（C5）、頸神経（C3・C4）",
- w:"肩甲骨を引き上げる・下方回旋、首を同じ側に倒す",p:"寝違えや、首の付け根〜肩甲骨の上の角の痛みの原因になりやすい。",
- tl:"首と肩の角、肩甲骨の上角の少し上",t:[["B",90,62],["B",89,77]],
- z:[["B",87,66,6,6],["B",91,100,3,10],["B",66,84,5,6]],rf:"首と肩の角、肩甲骨の内側のふち、肩の後ろ"},
-{n:"僧帽筋",y:"そうぼうきん",r:["shoulder","neck","back"],v:"B",s:["M100,40 Q94,41 92,46 Q90,58 80,64 Q70,68 60,74 L68,80 L89,88 Q94,118 100,152 Z"],
- o:"外後頭隆起、上項線の内側1/3、項靭帯、第7頸椎〜第12胸椎の棘突起",i:"鎖骨の外側1/3、肩峰、肩甲棘",nv:"副神経、頸神経叢（C3・C4）",
- w:"上部：肩甲骨を引き上げる・上方回旋／中部：肩甲骨を背骨に寄せる／下部：肩甲骨を下げる・上方回旋",
- p:"肩こりの代表。上部は肩井のあたり。",
- tl:"上部線維の真ん中（肩井のあたり）、肩甲骨の内側、下部線維（肩甲骨の下の角の内側）",t:[["B",79,66],["B",92,104],["B",94,130]],
- z:[["B",90,46,5,9],["F",86,22,4,6],["F",88,44,3,4],["B",93,96,4,10],["B",74,74,7,4]],
- rf:"首の後ろ〜耳の後ろ、こめかみ、あごの角（緊張型頭痛）。肩甲骨の内側、肩の上"},
-{n:"三角筋",y:"さんかくきん",r:["shoulder","arm"],v:"F",s:["M66,69 Q56,70 52,78 Q48,88 49,102 L52,112 Q58,104 60,92 Q63,82 70,72 Z"],
- o:"前部：鎖骨の外側1/3／中部：肩峰／後部：肩甲棘",i:"上腕骨の三角筋粗面",nv:"腋窩神経（C5・C6）",
- w:"前部：腕を前に上げる・内にひねる／中部：腕を横に上げる／後部：腕を後ろに引く・外にひねる",
- p:"重い物を持つ、腕を上げ続ける仕事で疲れやすい。",
- tl:"前部・中部・後部それぞれの筋腹",t:[["F",57,88],["B",55,90]],z:[["F",57,94,7,12],["B",55,94,7,12]],rf:"肩の前・横・後ろ（その場所のまわり）"},
-{n:"棘上筋",y:"きょくじょうきん",r:["shoulder"],v:"B",s:["M91,80 L91,86 L70,80 Q72,77 76,77 Z"],
- o:"肩甲骨の棘上窩",i:"上腕骨の大結節（上部）",nv:"肩甲上神経（C5・C6）",
- w:"腕を横に上げはじめる、上腕骨の頭を関節に引きつけて安定させる（回旋筋腱板）",p:"五十肩・肩の痛みに関わりやすい。",
- tl:"棘上窩の真ん中",t:[["B",82,81]],z:[["B",54,96,6,10],["F",50,122,3,12],["F",47,162,3,4]],rf:"肩の横（三角筋の中部）、上腕の外側、肘の外側"},
-{n:"棘下筋",y:"きょくかきん",r:["shoulder","back"],v:"B",s:["M91,90 L91,112 Q86,114 80,108 Q74,98 70,84 Z"],
- o:"肩甲骨の棘下窩",i:"上腕骨の大結節（中部）",nv:"肩甲上神経（C5・C6）",
- w:"腕を外にひねる（外旋）、肩関節を安定させる",p:"天宗のあたり。「肩の前が痛い」の原因が実はここ、ということが多い。",
- tl:"肩甲棘の下、棘下窩の中",t:[["B",82,96],["B",80,104]],
- z:[["F",60,84,6,7],["F",54,118,4,14],["F",44,196,3,12],["F",38,242,3,6]],rf:"肩の前の深いところ、上腕の前外側、前腕と手の親指側"},
-{n:"小円筋",y:"しょうえんきん",r:["shoulder"],v:"B",s:["M71,88 Q74,98 79,106 L75,108 Q70,98 67,90 Z"],
- o:"肩甲骨の外側縁の上部",i:"上腕骨の大結節（下部）",nv:"腋窩神経（C5・C6）",w:"腕を外にひねる",p:"肩の後ろ〜脇の後ろの痛み。",
- tl:"肩甲骨の外側のふち",t:[["B",73,97]],z:[["B",56,96,4,6]],rf:"肩の後ろ（三角筋の後部）に、はっきりした痛み"},
-{n:"大円筋",y:"だいえんきん",r:["shoulder","back"],v:"B",s:["M86,120 Q78,114 68,104 L66,110 Q76,118 84,124 Z"],
- o:"肩甲骨の下角",i:"上腕骨の小結節稜",nv:"肩甲下神経（C5〜C7）",w:"腕を後ろに引く・内にひねる・体に寄せる",p:"広背筋と一緒に働く。脇の後ろの張り。",
- tl:"肩甲骨の下角の外側、脇の後ろ",t:[["B",76,114]],z:[["B",56,94,5,8],["B",54,128,4,12],["B",46,194,3,10]],rf:"肩の後ろ、上腕の後ろ、前腕の背側"},
-{n:"菱形筋（大・小）",y:"りょうけいきん",r:["back","shoulder"],v:"B",s:["M100,64 L100,112 L91,114 L91,80 Z"],
- o:"小菱形筋：第6・第7頸椎の棘突起／大菱形筋：第1〜第4胸椎の棘突起",i:"肩甲骨の内側縁",nv:"肩甲背神経（C5）",
- w:"肩甲骨を背骨に寄せる・引き上げる・下方回旋",p:"肩甲骨の内側の痛み・張り。デスクワークで引き伸ばされ続けて疲れる。",
- tl:"肩甲骨と背骨の間",t:[["B",95,88],["B",95,104]],z:[["B",92,96,4,16]],rf:"肩甲骨の内側のふちに沿って"},
-{n:"大胸筋",y:"だいきょうきん",r:["shoulder"],v:"F",s:["M99,66 L99,114 Q86,118 72,106 Q66,100 62,96 L60,92 Q66,80 70,70 Q86,64 99,66 Z"],
- o:"鎖骨部：鎖骨の内側1/2／胸肋部：胸骨・第1〜第6肋軟骨／腹部：腹直筋鞘",i:"上腕骨の大結節稜",nv:"内側・外側胸筋神経（C5〜T1）",
- w:"腕を体に寄せる・内にひねる・前に上げる",p:"縮こまると巻き肩・猫背になり、肩こりの原因にも。",
- tl:"鎖骨の下、胸の真ん中の筋腹、脇の前",t:[["F",82,74],["F",82,94],["F",66,98]],
- z:[["F",82,94,12,14],["F",60,84,6,6],["F",60,130,3,12],["F",54,196,3,14],["F",50,256,3,6]],rf:"胸の前、肩の前、上腕と前腕の内側、薬指・小指"},
-{n:"小胸筋",y:"しょうきょうきん",r:["shoulder"],v:"F",s:["M64,80 L86,96 L84,110 L80,112 L66,86 Z"],
- o:"第3〜第5肋骨",i:"肩甲骨の烏口突起",nv:"内側胸筋神経（C8・T1）",w:"肩甲骨を前・下に引く、肋骨を引き上げる",
- p:"巻き肩、腕のしびれに関わることがある（下を腕神経叢が通る）。",
- tl:"烏口突起の下、胸の上部",t:[["F",70,86],["F",80,104]],z:[["F",62,82,6,6],["F",78,98,10,12],["F",58,140,3,16],["F",50,248,3,8]],rf:"肩の前、胸、腕の内側〜小指側"},
-{n:"前鋸筋",y:"ぜんきょきん",r:["back","shoulder"],v:"F",s:["M66,104 L74,108 L70,112 L76,116 L71,120 L77,125 L72,130 L68,128 Q66,116 66,104 Z"],
- o:"第1〜第8（9）肋骨の外側面",i:"肩甲骨の内側縁（肋骨側の面）",nv:"長胸神経（C5〜C7）",w:"肩甲骨を前に出す・上方回旋（腕を上げるのを助ける）",
- p:"脇の下の張り。深呼吸で脇が痛む人に。",tl:"第5・第6肋骨の脇",t:[["F",70,118]],
- z:[["F",70,118,6,10],["B",90,118,4,5],["F",60,140,3,14]],rf:"胸の横、肩甲骨の下の角の内側、腕の内側"},
-{n:"広背筋",y:"こうはいきん",r:["back","lowback"],v:"B",s:["M100,120 L100,196 Q86,198 76,196 Q70,170 68,140 Q66,122 66,106 Q72,112 86,122 Z"],
- o:"第7胸椎〜第5腰椎の棘突起、胸腰筋膜、仙骨、腸骨稜の後部、下位3〜4本の肋骨",i:"上腕骨の小結節稜",nv:"胸背神経（C6〜C8）",
- w:"腕を後ろ・下に引く、内にひねる、体に寄せる",p:"背中の外側〜脇の張り。腰痛にも関わる。",
- tl:"脇の後ろ、肩甲骨の下の角の外側",t:[["B",68,112]],
- z:[["B",86,120,8,8],["B",58,140,3,14],["B",54,196,3,14],["B",50,254,3,6]],rf:"肩甲骨の下の角のまわり、腕の内側の後ろ〜小指"},
-{n:"脊柱起立筋（腸肋筋・最長筋・棘筋）",y:"せきちゅうきりつきん",r:["back","lowback"],v:"B",s:["M93,64 L99,64 L99,214 Q95,222 92,222 Q90,190 91,150 Q91,100 93,64 Z"],
- o:"仙骨、腸骨稜、腰椎・胸椎の棘突起と横突起",i:"肋骨、胸椎・頸椎の横突起と棘突起、乳様突起",nv:"脊髄神経の後枝",
- w:"背骨を反らす・横に倒す、姿勢を保つ",p:"背中・腰の張りの代表。",
- tl:"背中の中ほど、背中の下、腰の筋腹",t:[["B",93,110],["B",93,150],["B",93,178]],
- z:[["B",88,104,6,10],["B",90,182,6,10],["B",86,228,8,10],["F",90,160,6,10]],rf:"肩甲骨のあたり、腰、お尻。お腹の前に響くことも"},
-{n:"多裂筋",y:"たれつきん",r:["back","lowback"],v:"B",s:["M97,140 L100,140 L100,228 L96,226 Z"],
- o:"仙骨、腰椎の乳頭突起、胸椎の横突起、第4〜第7頸椎の関節突起",i:"2〜4個上の椎骨の棘突起",nv:"脊髄神経の後枝",
- w:"背骨の一つひとつを安定させる、反らす・回す",p:"慢性の腰痛と関係が深い。",
- tl:"背骨のすぐ横の深いところ",t:[["B",97,170],["B",97,200]],z:[["B",97,176,3,12],["B",100,232,4,8],["F",92,170,6,8]],rf:"その骨のまわり、仙骨・尾骨。お腹に響くことも"},
-{n:"腰方形筋",y:"ようほうけいきん",r:["lowback"],v:"B",s:["M84,168 L94,168 L94,196 Q88,198 82,196 Z"],
- o:"腸骨稜の後部、腸腰靱帯",i:"第12肋骨、第1〜第4腰椎の横突起",nv:"肋下神経・腰神経叢（T12〜L3）",
- w:"体を横に倒す、骨盤を引き上げる、息を吐くときに第12肋骨を固定する",p:"片側だけの腰痛の原因になりやすい。",
- tl:"第12肋骨の下、腸骨稜の上の外側の深部",t:[["B",86,174],["B",88,192]],
- z:[["B",94,208,5,6],["B",86,244,8,6],["B",68,232,4,6],["B",82,194,10,3]],rf:"仙腸関節、お尻の下のほう、太ももの付け根の外側（大転子）、骨盤のふち"},
-{n:"腸腰筋（大腰筋・腸骨筋）",y:"ちょうようきん",r:["lowback","hip","thigh"],v:"F",s:["M96,160 Q95,190 92,214 Q90,232 90,250 L85,250 Q84,232 80,218 Q74,206 72,196 Q78,198 86,208 Q90,186 92,160 Z"],
- o:"大腰筋：第12胸椎〜第4腰椎の椎体・椎間円板、腰椎の横突起／腸骨筋：腸骨窩",i:"大腿骨の小転子",nv:"腰神経叢（L1〜L3）、大腿神経（腸骨筋）",
- w:"太ももを持ち上げる（股関節の屈曲）、腰の反りを保つ",p:"座りっぱなしで縮こまり、腰痛や反り腰の原因に。お腹側からの施術は慎重に。",
- tl:"太ももの付け根の前、骨盤の内側、お腹の深部",t:[["F",87,236],["F",80,206],["F",94,184]],
- z:[["B",94,180,3,22],["B",94,212,4,8],["F",84,254,8,12]],rf:"腰の背骨沿い（縦に）、仙腸関節のあたり、太ももの前の上部"},
-{n:"上腕二頭筋",y:"じょうわんにとうきん",r:["arm"],v:"F",s:["M54,106 Q60,122 58,148 Q56,156 53,158 Q50,150 50,128 Q50,112 54,106 Z"],
- o:"長頭：肩甲骨の関節上結節／短頭：肩甲骨の烏口突起",i:"橈骨粗面、上腕二頭筋腱膜",nv:"筋皮神経（C5・C6）",
- w:"肘を曲げる、手のひらを上に向ける、腕を前に上げる",p:"重い物を持つ仕事で疲れる。",
- tl:"筋腹の下のほう",t:[["F",57,140]],z:[["F",60,82,6,6],["F",55,160,4,4]],rf:"肩の前、肘の内側の前"},
-{n:"上腕三頭筋",y:"じょうわんさんとうきん",r:["arm"],v:"B",s:["M50,96 Q48,112 48,140 Q50,152 54,158 Q58,150 60,132 Q62,112 62,100 Q56,96 50,96 Z"],
- o:"長頭：肩甲骨の関節下結節／外側頭・内側頭：上腕骨の後面",i:"尺骨の肘頭",nv:"橈骨神経（C6〜C8）",
- w:"肘を伸ばす、（長頭）腕を後ろに引く",p:"二の腕の張り。",
- tl:"長頭・外側頭の筋腹、肘のすぐ上",t:[["B",54,120],["B",52,148]],
- z:[["B",56,94,6,8],["B",54,126,4,16],["B",46,162,3,4],["B",48,190,3,12]],rf:"肩の後ろ〜上腕の後ろ、肘の外側、前腕の背側"},
-{n:"腕橈骨筋",y:"わんとうこつきん",r:["arm"],v:"F",s:["M46,150 Q50,158 49,170 Q46,196 42,222 L40,222 Q41,200 42,180 Q43,164 46,150 Z"],
- o:"上腕骨の外側顆上稜",i:"橈骨の茎状突起",nv:"橈骨神経（C5・C6）",w:"肘を曲げる（親指を上にした向きで強く働く）",
- p:"手三里のあたり。パソコン・スマホで疲れやすい。",tl:"肘の少し下の筋腹",t:[["F",46,172]],
- z:[["F",46,160,3,4],["B",41,244,3,5]],rf:"肘の外側、手の甲の親指と人差し指の間"},
-{n:"前腕屈筋群",y:"ぜんわんくっきんぐん",r:["arm"],v:"F",s:["M58,160 Q60,176 56,200 Q54,214 52,226 L46,226 Q48,204 50,186 Q52,170 58,160 Z"],
- o:"主に上腕骨の内側上顆（共同腱）、尺骨・橈骨",i:"手根骨・中手骨・指の骨",nv:"正中神経・尺骨神経",
- w:"手首と指を曲げる、握る",p:"握る動作が多い人（美容師・施術者など）は硬くなりやすい。",
- tl:"前腕の上部の内側",t:[["F",55,176]],z:[["F",46,244,5,8],["F",46,258,4,4]],rf:"手のひら、指"},
-{n:"前腕伸筋群",y:"ぜんわんしんきんぐん",r:["arm"],v:"B",s:["M46,164 Q42,182 42,206 L44,222 L50,222 Q50,200 52,184 Q54,170 52,164 Z"],
- o:"主に上腕骨の外側上顆（共同腱）",i:"中手骨、指背腱膜",nv:"橈骨神経",w:"手首と指を伸ばす",
- p:"テニス肘、マウス・キーボード作業の疲れ。",tl:"肘の外側から2〜3cm下",t:[["B",47,174]],
- z:[["B",46,162,3,4],["B",46,194,3,14],["B",46,244,5,7]],rf:"肘の外側、前腕の背側、手の甲"},
-{n:"母指球筋",y:"ぼしきゅうきん",r:["arm"],v:"F",e:[[39,240,3.5,6]],
- o:"屈筋支帯、舟状骨、大菱形骨",i:"親指の基節骨、第1中手骨",nv:"正中神経（母指内転筋は尺骨神経）",
- w:"親指を開く・曲げる・小指と向かい合わせる（対立）",p:"スマホ・施術・ハサミで酷使されやすい。",
- tl:"親指の付け根のふくらみ",t:[["F",39,240]],z:[["F",36,244,3,6],["F",41,228,3,3]],rf:"親指の付け根、親指の外側、手首の親指側"},
-{n:"小指球筋",y:"しょうしきゅうきん",r:["arm"],v:"F",e:[[50,244,2.8,7]],
- o:"豆状骨、有鉤骨、屈筋支帯",i:"小指の基節骨、第5中手骨",nv:"尺骨神経",w:"小指を開く・曲げる・親指と向かい合わせる",p:"握る仕事で疲れる。",
- tl:"小指側のふくらみ",t:[["F",50,244]],z:[["F",51,252,3,9]],rf:"手の小指側"},
-{n:"骨間筋（背側・掌側）",y:"こっかんきん",r:["arm"],v:"B",e:[[46,244,4,6]],
- o:"中手骨の間",i:"指の基節骨、指背腱膜",nv:"尺骨神経",w:"指を開く（背側）・閉じる（掌側）、付け根を曲げて先を伸ばす",
- p:"指先を使う仕事で疲れる。第1背側骨間筋は合谷のあたり。",tl:"中手骨の間",t:[["B",42,244]],z:[["B",44,258,2,6]],rf:"指の横、指先"},
-{n:"大殿筋",y:"だいでんきん",r:["hip"],v:"B",s:["M96,204 Q98,220 100,232 L99,252 Q86,258 74,252 Q66,244 66,232 Q70,220 80,210 Z"],
- o:"腸骨翼の後面、仙骨・尾骨の後面、仙結節靱帯",i:"大腿骨の殿筋粗面、腸脛靱帯",nv:"下殿神経（L5〜S2）",
- w:"股関節を伸ばす（立ち上がる・階段を上る）、外にひねる",p:"座りっぱなしで弱く・硬くなりやすい。",
- tl:"仙骨の外側、坐骨結節の上、お尻の下のほう",t:[["B",91,226],["B",84,246],["B",94,244]],
- z:[["B",84,236,12,14],["B",100,222,6,10],["B",100,248,3,4]],rf:"お尻全体、仙骨、尾骨"},
-{n:"中殿筋",y:"ちゅうでんきん",r:["hip","lowback"],v:"B",s:["M68,198 Q82,190 96,196 Q94,206 86,212 Q76,216 68,224 Q65,212 68,198 Z"],
- o:"腸骨翼の外面（前殿筋線と後殿筋線の間）",i:"大腿骨の大転子の外側面",nv:"上殿神経（L4〜S1）",
- w:"足を横に開く、歩くときに骨盤を水平に保つ。前部は内に、後部は外にひねる",p:"腰痛・お尻の上外側の痛み。",
- tl:"骨盤のふち（腸骨稜）のすぐ下",t:[["B",80,204],["B",72,210]],
- z:[["B",82,198,12,4],["B",96,214,4,8],["B",80,228,10,10],["B",72,260,5,10]],rf:"骨盤のふち沿い、仙骨、お尻、太ももの後外側の上部"},
-{n:"小殿筋",y:"しょうでんきん",r:["hip"],v:"B",s:["M70,204 Q80,200 88,204 Q82,212 70,218 Z"],
- o:"腸骨翼の外面（前殿筋線と下殿筋線の間）",i:"大腿骨の大転子の前面",nv:"上殿神経（L4〜S1）",w:"足を横に開く・内にひねる",
- p:"足の外側に響く痛みを出し、坐骨神経痛と間違えられやすい。",tl:"中殿筋の深いところ",t:[["B",76,210]],
- z:[["B",78,246,7,8],["B",72,280,5,24],["B",77,352,3,20],["B",80,400,3,4]],rf:"お尻の下外側、太ももの外側と後ろ、すねの外側〜外くるぶし"},
-{n:"梨状筋",y:"りじょうきん",r:["hip"],v:"B",s:["M95,214 L97,220 Q84,226 70,232 L68,228 Q82,220 95,214 Z"],
- o:"仙骨の前面",i:"大腿骨の大転子の上端",nv:"仙骨神経叢の枝（L5〜S2）",w:"股関節を外にひねる（股関節を90°曲げたときは横に開く）",
- p:"すぐ下を坐骨神経が通り、お尻〜足のしびれ（梨状筋症候群）に関わる。",
- tl:"仙骨の外側のふちと大転子の間",t:[["B",87,222],["B",75,228]],z:[["B",94,210,4,6],["B",82,234,10,8],["B",84,282,7,24]],rf:"仙腸関節、お尻、太ももの裏の上2/3"},
-{n:"大腿筋膜張筋",y:"だいたいきんまくちょうきん",r:["hip","thigh"],v:"F",s:["M68,206 Q66,218 66,232 Q68,248 70,258 L74,256 Q73,236 74,214 Q72,206 68,206 Z"],
- o:"上前腸骨棘",i:"腸脛靱帯を介して脛骨の外側顆",nv:"上殿神経（L4〜S1）",w:"足を前・横に上げる、内にひねる",
- p:"太もも外側の張り（腸脛靱帯）。",tl:"骨盤の前の出っぱりの下",t:[["F",70,222]],z:[["F",70,282,4,32]],rf:"太ももの外側〜膝の外側"},
-{n:"大腿四頭筋",y:"だいたいしとうきん",r:["thigh"],v:"F",s:["M74,232 Q86,228 96,240 Q99,270 97,300 Q96,314 92,318 L80,318 Q74,300 72,276 Q70,252 74,232 Z"],
- o:"大腿直筋：下前腸骨棘・寛骨臼の上縁／外側広筋・内側広筋・中間広筋：大腿骨",i:"膝蓋骨 → 膝蓋靱帯 → 脛骨粗面",nv:"大腿神経（L2〜L4）",
- w:"膝を伸ばす、（大腿直筋）太ももを持ち上げる",p:"膝の痛み、立ち仕事・階段の疲れ。",
- tl:"大腿直筋：付け根の下／外側広筋：太ももの外側に多数／内側広筋：膝の内上",t:[["F",84,250],["F",75,282],["F",94,304]],
- z:[["F",86,320,6,6],["F",94,318,4,6],["F",73,288,4,24]],rf:"膝の前（大腿直筋）、膝の内側（内側広筋）、太ももの外側〜膝の外側（外側広筋）"},
-{n:"ハムストリングス",y:"はむすとりんぐす",r:["thigh"],v:"B",s:["M72,254 Q86,258 98,258 Q99,280 96,304 Q94,316 92,322 L80,322 Q76,302 74,282 Q72,266 72,254 Z"],
- o:"坐骨結節（大腿二頭筋の短頭は大腿骨の粗線）",i:"大腿二頭筋：腓骨頭／半腱様筋：脛骨の内側（鵞足）／半膜様筋：脛骨の内側顆の後面",nv:"坐骨神経（L5〜S2）",
- w:"膝を曲げる、股関節を伸ばす",p:"硬いと前屈しにくく、腰痛の原因に。",
- tl:"太ももの裏の真ん中〜下のほう",t:[["B",87,290],["B",80,298]],
- z:[["B",86,256,10,4],["B",86,290,7,18],["B",88,322,6,4],["B",88,334,4,6]],rf:"お尻の下のしわ、太ももの裏、膝の裏"},
-{n:"内転筋群",y:"ないてんきんぐん",r:["thigh"],v:"F",s:["M99,246 Q99,262 98,294 L95,300 Q93,280 91,260 Q92,250 99,246 Z"],
- o:"恥骨・坐骨",i:"大腿骨の粗線、内転筋結節、（薄筋）脛骨の内側",nv:"閉鎖神経（L2〜L4）、大内転筋は坐骨神経も",
- w:"足を閉じる、骨盤を安定させる",p:"股関節・鼠径部の痛み。",tl:"太ももの内側の上部",t:[["F",95,264]],
- z:[["F",94,244,5,6],["F",96,282,3,20],["F",95,322,3,6]],rf:"鼠径部、太ももの内側、膝の内側"},
-{n:"縫工筋",y:"ほうこうきん",r:["thigh"],v:"F",s:["M70,206 L74,206 Q88,252 98,306 L96,320 L93,318 Q84,256 70,206 Z"],
- o:"上前腸骨棘",i:"脛骨粗面の内側（鵞足）",nv:"大腿神経（L2・L3）",w:"あぐらをかく動き（股関節を曲げる・開く・外にひねる、膝を曲げる）",
- p:"体でいちばん長い筋肉。",tl:"筋の通り道に沿って",t:[["F",79,236],["F",88,268],["F",94,298]],z:[["F",88,272,6,30]],rf:"太ももの前〜内側に、ピリピリした表面の痛み"},
-{n:"腓腹筋",y:"ひふくきん",r:["calf"],v:"B",s:["M78,326 Q86,324 96,326 Q98,344 92,360 Q89,368 88,370 Q86,366 82,358 Q76,344 78,326 Z"],
- o:"内側頭：大腿骨の内側上顆／外側頭：大腿骨の外側上顆",i:"アキレス腱を介して踵骨隆起",nv:"脛骨神経（S1・S2）",
- w:"つま先立ち（足首を伸ばす）、膝を曲げる",p:"こむら返り、ふくらはぎの疲れ・むくみ。",
- tl:"内側頭・外側頭の上部の筋腹",t:[["B",82,336],["B",94,336]],
- z:[["F",92,416,4,6],["B",88,322,5,4],["B",88,346,6,12]],rf:"土踏まず・足の甲の内側、膝の裏、ふくらはぎ"},
-{n:"ヒラメ筋",y:"ひらめきん",r:["calf"],v:"B",s:["M80,344 Q78,362 84,384 L88,396 L92,384 Q96,362 94,344 Q92,360 88,370 Q84,360 80,344 Z"],
- o:"腓骨の頭と後面の上部、脛骨のヒラメ筋線",i:"アキレス腱を介して踵骨隆起",nv:"脛骨神経（S1・S2）",
- w:"つま先立ち、立っている姿勢を保つ",p:"立ち仕事の疲れ、むくみ。「第二の心臓」とも。",
- tl:"アキレス腱の少し上、ふくらはぎの下のほう",t:[["B",86,382]],z:[["B",88,420,5,6],["B",94,212,4,5]],rf:"かかとの後ろと底。まれに仙腸関節"},
-{n:"前脛骨筋",y:"ぜんけいこつきん",r:["calf"],v:"F",s:["M80,332 Q84,330 87,334 Q88,360 89,392 L92,404 L89,404 Q85,390 83,372 Q80,352 80,332 Z"],
- o:"脛骨の外側面の上部、下腿骨間膜",i:"内側楔状骨、第1中足骨の底",nv:"深腓骨神経（L4・L5）",w:"つま先を上げる、足の裏を内に向ける",
- p:"すねの張り、つまずきやすさ。",tl:"すねの上1/3",t:[["F",84,346]],z:[["F",88,404,4,4],["F",94,426,3,3]],rf:"足首の前、足の親指"},
-{n:"腓骨筋（長・短）",y:"ひこつきん",r:["calf","foot"],v:"F",s:["M75,334 L79,332 Q80,362 81,396 L79,400 Q76,370 75,334 Z"],
- o:"長腓骨筋：腓骨頭・腓骨の外側面の上部／短腓骨筋：腓骨の外側面の下部",i:"長腓骨筋：内側楔状骨・第1中足骨の底（足の裏を横切る）／短腓骨筋：第5中足骨粗面",nv:"浅腓骨神経（L5・S1）",
- w:"足の裏を外に向ける、つま先を下げる、足首を安定させる",p:"足首の捻挫のあと、すね外側の張り。",
- tl:"腓骨頭の2〜3cm下",t:[["F",77,344]],z:[["F",79,404,3,4],["F",80,416,3,6],["F",77,368,2,14]],rf:"外くるぶしのまわり、足の外側"},
-{n:"足底腱膜・足底の筋群",y:"そくていけんまく",r:["foot"],v:"B",s:["M82,410 Q88,406 94,410 L96,420 Q90,428 80,424 Z"],
- o:"踵骨隆起",i:"足の指の基節骨（足底腱膜は指の付け根へ）",nv:"内側・外側足底神経",w:"土踏まずのアーチを支える、足の指を曲げる",
- p:"かかとの痛み（足底腱膜炎）、立ち仕事の疲れ。",tl:"土踏まず、かかとの前",t:[["B",88,414]],z:[["B",88,421,6,6]],rf:"かかと、土踏まず"},
-{n:"側頭筋",y:"そくとうきん",r:["head"],v:"F",s:["M86,14 Q82,22 84,34 L88,36 Q87,26 90,16 Z"],
- o:"側頭窩、側頭筋膜",i:"下顎骨の筋突起",nv:"下顎神経（三叉神経の第3枝）",w:"口を閉じる、あごを後ろに引く",
- p:"食いしばりでこわばり、こめかみの頭痛の原因に。",tl:"こめかみの前・中・後ろ",t:[["F",86,20],["F",85,28]],
- z:[["F",85,24,5,8],["F",91,20,5,2],["F",95,40,4,2]],rf:"こめかみ、眉の上、上の歯"},
-{n:"咬筋",y:"こうきん",r:["head"],v:"F",s:["M86,36 L90,36 L91,46 L87,47 Z"],
- o:"頬骨弓",i:"下顎角の外面（咬筋粗面）",nv:"下顎神経（三叉神経の第3枝）",w:"あごを引き上げて噛みしめる",
- p:"食いしばり・歯ぎしり、あごの不調。",tl:"頬の筋腹（浅い層・深い層）",t:[["F",88,40],["F",89,45]],
- z:[["F",93,44,4,3],["F",91,48,4,2],["F",91,20,5,2],["F",82,30,3,5]],rf:"上下の奥歯、あご、眉の上、耳の奥（耳鳴りのように感じることも）"}
-];
-
-const P=[
-{n:"百会",y:"ひゃくえ",c:"GV20",m:"GV",r:["head"],pt:[["B",100,5]],l:"頭のてっぺん。両耳の先を結んだ線と、頭の真ん中の線が交わるところ",f:"頭痛、めまい、不眠、気分の落ち込み"},
-{n:"風池",y:"ふうち",c:"GB20",m:"GB",r:["neck","head"],pt:[["B",90,49]],l:"後頭部の髪の生え際。首の太い2本の筋肉（胸鎖乳突筋と僧帽筋）の上端の間のくぼみ",f:"頭痛、首・肩のこり、目の疲れ、かぜの引きはじめ"},
-{n:"天柱",y:"てんちゅう",c:"BL10",m:"BL",r:["neck","head"],pt:[["B",95,50]],l:"首の後ろ、髪の生え際。僧帽筋の外側のふちのくぼみ（風池の内側）",f:"首のこり、頭痛、目の疲れ"},
-{n:"完骨",y:"かんこつ",c:"GB12",m:"GB",r:["head","neck"],pt:[["B",84,44]],l:"耳の後ろの骨の出っぱり（乳様突起）の、後ろ下のくぼみ",f:"頭痛、首のこり、不眠"},
-{n:"太陽",y:"たいよう",c:"奇穴",m:"",r:["head"],pt:[["F",87,26]],l:"こめかみ。眉尻と目尻の真ん中から、後ろへ指1本分のくぼみ",f:"目の疲れ、こめかみの頭痛"},
-{n:"攅竹",y:"さんちく",c:"BL2",m:"BL",r:["head"],pt:[["F",95,22]],l:"眉頭のくぼみ",f:"目の疲れ、おでこの頭痛"},
-{n:"大椎",y:"だいつい",c:"GV14",m:"GV",r:["neck","back"],pt:[["B",100,65]],l:"首を前に倒すといちばん出っぱる骨（第7頸椎）のすぐ下",f:"首・肩のこり、かぜ、のぼせ"},
-{n:"肩井",y:"けんせい",c:"GB21",m:"GB",r:["shoulder","neck"],pt:[["B",77,70]],l:"首の付け根の骨（第7頸椎）と肩先を結んだ線の真ん中",f:"肩こり、首のこり、頭痛",x:"妊娠中の方には強い刺激を避けるとされる"},
-{n:"肩中兪",y:"けんちゅうゆ",c:"SI15",m:"SI",r:["shoulder","neck"],pt:[["B",90,70]],l:"第7頸椎の下の高さ、背骨の真ん中から外へ指3本分（2寸）",f:"肩こり、背中上部の張り"},
-{n:"肩外兪",y:"けんがいゆ",c:"SI14",m:"SI",r:["shoulder"],pt:[["B",85,76]],l:"第1胸椎の下の高さ、背骨の真ん中から外へ3寸（肩甲骨の上の内側の角の近く）",f:"肩こり、肩甲骨まわりの痛み"},
-{n:"天宗",y:"てんそう",c:"SI11",m:"SI",r:["shoulder","back"],pt:[["B",80,98]],l:"肩甲骨の真ん中あたりのくぼみ",f:"肩甲骨まわりのこり、腕の痛み"},
-{n:"肩髃",y:"けんぐう",c:"LI15",m:"LI",r:["shoulder","arm"],pt:[["F",58,80]],l:"腕を横に上げたとき、肩先の前にできるくぼみ",f:"肩の痛み、五十肩、腕が上がらない"},
-{n:"肩髎",y:"けんりょう",c:"TE14",m:"TE",r:["shoulder","arm"],pt:[["B",59,80]],l:"腕を横に上げたとき、肩先の後ろにできるくぼみ",f:"肩の痛み、五十肩"},
-{n:"風門",y:"ふうもん",c:"BL12",m:"BL",r:["back","neck"],pt:[["B",93,82]],l:"第2胸椎の下の高さ、背骨の真ん中から外へ1.5寸",f:"かぜの引きはじめ、首・肩のこり"},
-{n:"肺兪",y:"はいゆ",c:"BL13",m:"BL",r:["back"],pt:[["B",93,88]],l:"第3胸椎の下の高さ、背骨の真ん中から外へ1.5寸",f:"せき、呼吸の不調、背中のこり"},
-{n:"心兪",y:"しんゆ",c:"BL15",m:"BL",r:["back"],pt:[["B",93,100]],l:"第5胸椎の下の高さ、背骨の真ん中から外へ1.5寸",f:"動悸、不安、不眠"},
-{n:"膈兪",y:"かくゆ",c:"BL17",m:"BL",r:["back"],pt:[["B",93,112]],l:"第7胸椎の下の高さ（肩甲骨の下の角の高さ）、背骨の真ん中から外へ1.5寸",f:"しゃっくり、胃の不調、血のめぐり"},
-{n:"肝兪",y:"かんゆ",c:"BL18",m:"BL",r:["back"],pt:[["B",93,124]],l:"第9胸椎の下の高さ、背骨の真ん中から外へ1.5寸",f:"目の疲れ、イライラ"},
-{n:"脾兪",y:"ひゆ",c:"BL20",m:"BL",r:["back"],pt:[["B",93,136]],l:"第11胸椎の下の高さ、背骨の真ん中から外へ1.5寸",f:"胃腸の不調、食欲不振、疲れやすさ"},
-{n:"胃兪",y:"いゆ",c:"BL21",m:"BL",r:["back"],pt:[["B",93,142]],l:"第12胸椎の下の高さ、背骨の真ん中から外へ1.5寸",f:"胃の痛み、胃もたれ"},
-{n:"腎兪",y:"じんゆ",c:"BL23",m:"BL",r:["lowback"],pt:[["B",93,164]],l:"第2腰椎の下の高さ（だいたいおへその裏）、背骨の真ん中から外へ1.5寸",f:"腰痛、冷え、疲れ、むくみ"},
-{n:"志室",y:"ししつ",c:"BL52",m:"BL",r:["lowback"],pt:[["B",86,164]],l:"第2腰椎の下の高さ、背骨の真ん中から外へ3寸",f:"腰痛、腰のだるさ"},
-{n:"命門",y:"めいもん",c:"GV4",m:"GV",r:["lowback"],pt:[["B",100,164]],l:"第2腰椎の下、背骨の真ん中",f:"腰痛、冷え"},
-{n:"大腸兪",y:"だいちょうゆ",c:"BL25",m:"BL",r:["lowback"],pt:[["B",93,180]],l:"第4腰椎の下の高さ（骨盤のいちばん高いところを結んだ線）、背骨の真ん中から外へ1.5寸",f:"腰痛、便秘・下痢"},
-{n:"腰眼",y:"ようがん",c:"奇穴",m:"",r:["lowback"],pt:[["B",83,182]],l:"第4腰椎の下の高さ、背骨の真ん中から外へ約3.5寸のくぼみ",f:"腰痛"},
-{n:"次髎",y:"じりょう",c:"BL32",m:"BL",r:["lowback","hip"],pt:[["B",95,210]],l:"仙骨の上から2番目の穴（第2後仙骨孔）",f:"腰痛、生理痛"},
-{n:"秩辺",y:"ちっぺん",c:"BL54",m:"BL",r:["hip","lowback"],pt:[["B",87,216]],l:"仙骨の第4の穴の高さ、仙骨の真ん中から外へ3寸",f:"腰痛、坐骨神経痛"},
-{n:"環跳",y:"かんちょう",c:"GB30",m:"GB",r:["hip"],pt:[["B",73,232]],l:"太ももの付け根の外側の出っぱり（大転子）と、仙骨の下の端を結んだ線の外側1/3",f:"坐骨神経痛、腰・お尻の痛み"},
-{n:"曲池",y:"きょくち",c:"LI11",m:"LI",r:["arm"],pt:[["F",47,160]],l:"肘を曲げてできる横じわの、親指側の端",f:"腕の痛み、皮膚のかゆみ、目の充血"},
-{n:"手三里",y:"てさんり",c:"LI10",m:"LI",r:["arm"],pt:[["F",46,172]],l:"曲池から手首の方へ指3本分（2寸）",f:"腕の疲れ・痛み、肩こり、胃腸"},
-{n:"合谷",y:"ごうこく",c:"LI4",m:"LI",r:["arm"],pt:[["B",41,243]],l:"手の甲、親指と人差し指の骨の間。人差し指の骨の真ん中のあたり",f:"頭痛、歯の痛み、肩こり、目の疲れ",x:"妊娠中の方には強い刺激を避けるとされる"},
-{n:"外関",y:"がいかん",c:"TE5",m:"TE",r:["arm"],pt:[["B",46,208]],l:"手の甲側、手首の横じわから肘の方へ2寸。2本の骨の間",f:"手首の痛み、首・肩のこり、耳鳴り"},
-{n:"後渓",y:"こうけい",c:"SI3",m:"SI",r:["arm","neck"],pt:[["B",50,246]],l:"手を軽く握ったとき、小指の付け根の外側にできる横じわの端",f:"寝違え、首・背中の痛み"},
-{n:"内関",y:"ないかん",c:"PC6",m:"PC",r:["arm"],pt:[["F",49,208]],l:"手のひら側、手首の横じわから肘の方へ2寸。2本の腱の間",f:"吐き気、乗り物酔い、動悸、胃の不調"},
-{n:"労宮",y:"ろうきゅう",c:"PC8",m:"PC",r:["arm"],pt:[["F",44,246]],l:"手のひら。軽く握ったとき中指の先が当たるところ",f:"手の疲れ、緊張をほぐす"},
-{n:"神門",y:"しんもん",c:"HT7",m:"HT",r:["arm"],pt:[["F",52,224]],l:"手のひら側、手首の横じわの小指側のくぼみ",f:"不眠、不安、動悸"},
-{n:"殷門",y:"いんもん",c:"BL37",m:"BL",r:["thigh"],pt:[["B",86,286]],l:"太ももの裏の真ん中。お尻の下のしわから下へ6寸",f:"腰痛、太ももの裏の張り"},
-{n:"風市",y:"ふうし",c:"GB31",m:"GB",r:["thigh"],pt:[["F",71,282]],l:"気をつけの姿勢で、中指の先が太ももの外側に当たるところ",f:"太ももの外側のしびれ・痛み、足のだるさ"},
-{n:"血海",y:"けっかい",c:"SP10",m:"SP",r:["thigh"],pt:[["F",93,306]],l:"膝のお皿の内側の上の角から上へ2寸。内ももの筋肉の盛り上がり",f:"生理の不調、皮膚のかゆみ、膝の痛み"},
-{n:"梁丘",y:"りょうきゅう",c:"ST34",m:"ST",r:["thigh"],pt:[["F",79,306]],l:"膝のお皿の外側の上の角から上へ2寸",f:"急な胃の痛み、膝の痛み"},
-{n:"委中",y:"いちゅう",c:"BL40",m:"BL",r:["calf","thigh"],pt:[["B",87,322]],l:"膝の裏の横じわの真ん中",f:"腰痛、膝の痛み、ふくらはぎの張り"},
-{n:"足三里",y:"あしさんり",c:"ST36",m:"ST",r:["calf"],pt:[["F",82,338]],l:"膝のお皿の下の外側のくぼみから下へ3寸、すねの骨の外側へ指1本分",f:"胃腸の不調、疲れ、足のだるさ"},
-{n:"陽陵泉",y:"ようりょうせん",c:"GB34",m:"GB",r:["calf"],pt:[["F",78,333]],l:"膝の外側の下、すねの外側の骨の頭（腓骨頭）の前下のくぼみ",f:"足のつり、筋肉のこわばり、膝の痛み"},
-{n:"陰陵泉",y:"いんりょうせん",c:"SP9",m:"SP",r:["calf"],pt:[["F",94,334]],l:"すねの骨の内側を下からなで上げて、指が止まるくぼみ",f:"むくみ、膝の痛み、胃腸"},
-{n:"承山",y:"しょうざん",c:"BL57",m:"BL",r:["calf"],pt:[["B",87,370]],l:"ふくらはぎの真ん中。つま先立ちしたときにできる筋肉の山の下のくぼみ",f:"こむら返り、ふくらはぎの疲れ、腰痛"},
-{n:"三陰交",y:"さんいんこう",c:"SP6",m:"SP",r:["calf"],pt:[["F",91,382]],l:"内くるぶしの頂点から上へ3寸、すねの骨の内側の後ろ",f:"冷え、生理の不調、むくみ、不眠",x:"妊娠中の方には強い刺激を避けるとされる"},
-{n:"太衝",y:"たいしょう",c:"LR3",m:"LR",r:["foot"],pt:[["F",88,414]],l:"足の甲、親指と人差し指の骨の間を足首の方へなで上げて、指が止まるくぼみ",f:"イライラ、頭痛、目の疲れ、足の疲れ"},
-{n:"湧泉",y:"ゆうせん",c:"KI1",m:"KI",r:["foot"],pt:[["B",87,413]],l:"足の裏、足の指を曲げたときにできるくぼみ（足の裏の前から1/3）",f:"疲れ、冷え、のぼせ、不眠"},
-{n:"太渓",y:"たいけい",c:"KI3",m:"KI",r:["foot","calf"],pt:[["F",93,401]],l:"内くるぶしの頂点とアキレス腱の間のくぼみ",f:"冷え、腰のだるさ、足の疲れ"},
-{n:"崑崙",y:"こんろん",c:"BL60",m:"BL",r:["foot","calf"],pt:[["B",80,401]],l:"外くるぶしの頂点とアキレス腱の間のくぼみ",f:"腰痛、足首の痛み、頭痛"},
-{n:"失眠",y:"しつみん",c:"奇穴",m:"",r:["foot"],pt:[["B",87,422]],l:"かかとの真ん中",f:"不眠、足の疲れ"}
-];
-const K=[
-{k:"LU",n:"肺経",f:"手の太陰肺経",c:11,t:"3〜5時",v:"F",path:[[70,80],[60,104],[53,150],[46,200],[40,224],[37,252]],fl:"胸の外上（中府）から、腕の内側の親指側を通って、親指の先（少商）へ",z:"呼吸、皮膚、かぜの引きはじめ"},
-{k:"LI",n:"大腸経",f:"手の陽明大腸経",c:20,t:"5〜7時",v:"F",path:[[42,258],[40,242],[44,200],[45,160],[52,110],[58,80],[88,64],[93,48],[96,34]],fl:"人差し指の先（商陽）から、腕の外側の親指側を上り、肩・首を通って小鼻の横（迎香）へ",z:"歯・顔・のど、便通"},
-{k:"ST",n:"胃経",f:"足の陽明胃経",c:45,t:"7〜9時",v:"F",path:[[93,27],[88,46],[92,62],[82,80],[82,150],[88,175],[88,222],[80,250],[79,306],[82,338],[85,390],[87,424]],fl:"目の下（承泣）から、顔・首・胸・お腹・太ももの前・すねの外側を下りて、足の人差し指の先（厲兌）へ",z:"消化、食欲、顔"},
-{k:"SP",n:"脾経",f:"足の太陰脾経",c:21,t:"9〜11時",v:"F",path:[[91,424],[93,402],[91,382],[94,334],[93,306],[91,250],[85,205],[74,120],[70,96]],fl:"足の親指の内側（隠白）から、足の内側・すねの内側・太ももの内側を上り、お腹を通って胸の脇（大包）へ",z:"消化吸収、むくみ、生理の不調"},
-{k:"HT",n:"心経",f:"手の少陰心経",c:9,t:"11〜13時",v:"F",path:[[66,100],[60,150],[55,190],[52,224],[50,254]],fl:"脇の下（極泉）から、腕の内側の小指側を通って、小指の先（少衝）へ",z:"心・気持ち、動悸、不眠"},
-{k:"SI",n:"小腸経",f:"手の太陽小腸経",c:19,t:"13〜15時",v:"B",path:[[50,254],[50,246],[52,200],[58,160],[64,104],[80,98],[85,76],[90,70],[88,56],[86,46]],fl:"小指の先（少沢）から、腕の外側の小指側を上り、肩甲骨・首を通って耳の前（聴宮）へ",z:"首・肩・肩甲骨のこり、耳"},
-{k:"BL",n:"膀胱経",f:"足の太陽膀胱経",c:67,t:"15〜17時",v:"B",path:[[96,10],[95,50],[93,82],[93,180],[95,210],[88,250],[86,286],[87,322],[87,370],[80,401],[78,423]],fl:"目頭（睛明）から、頭・首・背骨の両側（2本の線）・お尻・太ももの裏・膝の裏・ふくらはぎ・外くるぶしを通って、足の小指の先（至陰）へ",z:"背中・腰の痛み。背中に各臓器の名前が付いたツボ（兪穴）が並ぶ"},
-{k:"KI",n:"腎経",f:"足の少陰腎経",c:27,t:"17〜19時",v:"F",path:[[88,422],[93,401],[94,360],[96,330],[98,262],[97,200],[96,120],[94,88]],fl:"足の裏（湧泉）から、内くるぶし・すねと太ももの内側を上り、お腹・胸（兪府）へ",z:"冷え、腰、疲れ、むくみ"},
-{k:"PC",n:"心包経",f:"手の厥陰心包経",c:9,t:"19〜21時",v:"F",path:[[72,92],[57,130],[52,170],[49,208],[45,246],[44,260]],fl:"乳頭の外側（天池）から、腕の内側の真ん中を通って、中指の先（中衝）へ",z:"胸の苦しさ、吐き気、気持ちの緊張"},
-{k:"TE",n:"三焦経",f:"手の少陽三焦経",c:23,t:"21〜23時",v:"B",path:[[46,258],[46,208],[50,160],[59,80],[86,56],[82,40],[86,26]],fl:"薬指の先（関衝）から、腕の外側の真ん中を上り、肩・首・耳のまわりを通って眉尻（糸竹空）へ",z:"耳、首・肩、体温の調節"},
-{k:"GB",n:"胆経",f:"足の少陽胆経",c:44,t:"23〜1時",v:"B",path:[[84,24],[84,44],[90,49],[77,70],[66,120],[70,200],[73,232],[69,282],[76,334],[79,400],[81,424]],fl:"目尻（瞳子髎）から、頭の横をジグザグに通り、首・肩（肩井）・体の横・お尻（環跳）・太ももとすねの外側を下りて、足の薬指の先（足竅陰）へ",z:"頭の横の頭痛、体の横の張り、イライラ"},
-{k:"LR",n:"肝経",f:"足の厥陰肝経",c:14,t:"1〜3時",v:"F",path:[[90,424],[88,414],[92,380],[94,334],[97,270],[93,236],[80,150],[76,130]],fl:"足の親指（大敦）から、足の甲・すねと太ももの内側を上り、わき腹を通って胸（期門）へ",z:"目、筋肉のこわばり、イライラ、生理"},
-{k:"GV",n:"督脈",f:"督脈",c:28,t:"",v:"B",path:[[100,232],[100,67],[100,5]],fl:"尾骨の先（長強）から背骨の真ん中を上り、頭のてっぺん（百会）を越えて、顔の真ん中を下りて上の歯ぐき（齦交）へ",z:"体の背中側（陽）の経絡をまとめる。背骨・頭"},
-{k:"CV",n:"任脈",f:"任脈",c:24,t:"",v:"F",path:[[100,238],[100,170],[100,70],[100,54]],fl:"会陰から体の前の真ん中を上り、おへそ・胸を通って下唇の下（承漿）へ",z:"体のお腹側（陰）の経絡をまとめる。お腹・婦人科"}
-];
-const KN=Object.fromEntries(K.map(x=>[x.k,x]));
-// ---------- 人の形（図の左半分を描いて、左右反転でもう半分） ----------
-const HALF_T="M100,44 L93,45 Q92,54 90,61 Q80,66 66,69 Q60,71 58,76 L60,92 Q63,100 66,104 Q64,120 66,138 Q70,158 72,170 Q70,186 66,200 Q63,214 64,228 Q65,250 68,268 Q72,296 76,316 Q74,330 74,344 Q75,366 80,388 Q81,398 81,404 Q76,414 76,420 Q78,428 90,428 Q97,428 97,422 Q96,412 95,402 Q95,382 96,364 Q98,344 96,326 Q97,300 99,268 L100,252 Z";
-const HALF_A="M66,69 Q56,70 52,78 Q48,88 49,102 Q48,124 47,146 Q46,156 46,162 Q43,176 42,196 Q40,212 40,224 Q36,230 34,238 Q33,244 36,246 Q39,244 41,240 L41,254 Q42,262 46,262 Q50,262 52,254 Q53,246 53,236 Q53,230 52,226 Q55,206 57,188 Q59,174 59,164 Q60,150 62,132 Q63,116 65,104 Q62,96 60,92 Z";
-const DET={
- F:"M99,64 Q86,62 70,70|M100,66 L100,120|M100,114 Q84,118 70,104|M70,70 Q67,84 66,100|M72,122 Q80,126 88,124|M73,132 Q80,136 87,134|M89,126 Q88,165 90,205|M89,142 L100,142|M89,158 L100,158|M89,174 L100,174|M100,120 L100,206|M72,170 Q78,190 74,204|M72,206 Q86,222 99,238|M67,72 Q62,90 56,110|M57,112 Q61,132 58,154|M48,160 L58,160|M47,166 Q44,188 44,214|M57,170 Q54,196 52,224|M41,226 L52,226|M74,236 Q73,280 79,314|M86,236 Q85,276 86,312|M96,286 Q99,306 93,318|M72,214 Q86,262 97,316|M88,332 Q90,364 91,396|M80,334 Q82,362 86,394|M93,28 Q95,27 97,28|M86,42 Q94,50 100,50",
- B:"M91,80 L91,114 Q90,120 87,122 Q78,110 70,90 Q69,82 74,80 Z|M91,88 L68,80|M68,76 Q84,100 100,150|M66,104 Q70,140 84,190|M93,130 Q92,170 94,212|M68,196 Q82,188 96,194|M93,200 Q96,222 100,232|M67,226 Q70,252 98,256|M100,226 L100,252|M52,106 Q50,128 53,152|M86,262 Q85,292 88,316|M78,322 Q87,324 96,322|M78,330 Q80,352 87,368|M96,330 Q95,352 89,368|M88,372 L89,400|M83,420 Q88,428 94,420|M41,250 L52,250|M86,44 Q94,50 100,50"};
-let svgN=0;
-function bodySvg(view,inner,cls){svgN++;const id="zkd"+svgN;
-  const sil=`<path d="${HALF_T}"/><path d="${HALF_A}"/><ellipse cx="82.5" cy="29" rx="3" ry="6"/>`;
-  const det=DET[view].split("|").map(d=>`<path d="${d}"/>`).join("");
-  return `<svg class="${cls||""}" viewBox="0 0 200 440" role="img" aria-label="${view==="F"?"体の前":"体の後ろ"}">
-  <defs><pattern id="${id}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#E5533D"/></pattern></defs>
-  <g fill="var(--sub)" fill-opacity=".55" stroke="var(--sub)" stroke-opacity=".7" stroke-width="2.2" stroke-linejoin="round">${sil}<ellipse cx="100" cy="27" rx="18" ry="24"/><g transform="matrix(-1,0,0,1,200,0)">${sil}</g></g>
-  <g fill="var(--line)" stroke="none">${sil}<ellipse cx="100" cy="27" rx="18" ry="24"/><g transform="matrix(-1,0,0,1,200,0)">${sil}</g></g>
-  <g fill="none" stroke="var(--sub)" stroke-opacity=".38" stroke-width=".7" stroke-linecap="round">${det}<g transform="matrix(-1,0,0,1,200,0)">${det}</g>
-   ${view==="B"?'<path d="M100,48 L100,226" stroke-dasharray="2 2"/><circle cx="100" cy="64" r="1.2" fill="var(--sub)"/>':'<circle cx="100" cy="186" r="1.3"/><circle cx="84" cy="104" r=".9"/><circle cx="116" cy="104" r=".9"/>'}</g>
-  ${inner.replace(/PAT/g,id)}</svg>`}
-const mir=g=>`<g transform="matrix(-1,0,0,1,200,0)">${g}</g>`;
-// 1か所（one）と反対側（two）。拡大図では、体の真ん中から遠いものは片側だけ大きく見せる
-const pair=g=>`<g class="one">${g}</g><g class="two">${mir(g)}</g>`;
-function shapeSvg(m){return (m.s||[]).map(p=>`<path d="${p}"/>`).join("")+(m.e||[]).map(e=>`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[2]}" ry="${e[3]}"/>`).join("")}
-const HL=g=>`<g fill="#E5533D" fill-opacity=".62" stroke="#B03222" stroke-width=".7">${g}</g>`;
-function dotSvg(x,y,r){r=r||3;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#C0392B" stroke="#fff" stroke-width="${r/2.6}"/>`}
-function xSvg(x,y){return `<g stroke="#7A1F12" stroke-width="1.6" stroke-linecap="round"><path d="M${x-2.6},${y-2.6} L${x+2.6},${y+2.6} M${x+2.6},${y-2.6} L${x-2.6},${y+2.6}"/></g>`}
-// 拡大図（体の一部を大きく）＋全身の小さな図
-function zoomFig(view,g,label){return `<div class="zk-figrow"><figure class="zk-zoomf">${bodySvg(view,`<g class="hl">${g}</g>`,"zk-zoom")}<figcaption>${label}</figcaption></figure><figure class="zk-thumb">${bodySvg(view,g.replace(/class="two" style="display:none"/g,'class="two"'))}<figcaption>全身</figcaption></figure></div>`}
-function fullFigs(list,cap){const by={};list.forEach(([v,g])=>{by[v]=(by[v]||"")+g});
-  return `<div class="zk-figs">${["F","B"].filter(v=>by[v]!=null).map(v=>`<figure>${bodySvg(v,by[v])}<figcaption>${v==="F"?"前から":"後ろから"}${cap||""}</figcaption></figure>`).join("")}</div>`}
-function figM(m){return zoomFig(m.v,HL(pair(shapeSvg(m))),(m.v==="F"?"前から":"後ろから")+"（拡大）")}
-function figTP(m){const list=[];
-  (m.z||[]).forEach(([v,cx,cy,rx,ry])=>{const e=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#PAT)" stroke="#E5533D" stroke-opacity=".5" stroke-width=".6"/>`;list.push([v,cx===100?e:e+mir(e)])});
-  (m.t||[]).forEach(([v,x,y])=>{const g=xSvg(x,y);list.push([v,x===100?g:g+mir(g)])});
-  return fullFigs(list)}
-function figP(p){const views=[...new Set(p.pt.map(t=>t[0]))];
-  return views.map(v=>{const g=p.pt.filter(t=>t[0]===v).map(([,x,y])=>x===100?`<g class="one">${dotSvg(x,y,2.4)}</g>`:pair(dotSvg(x,y,2.4))).join("");
-    return zoomFig(v,g,(v==="F"?"前から":"後ろから")+"（拡大）")}).join("")}
-function figK(k){const pts=k.path.map(a=>a.join(",")).join(" ");const pl=`<polyline points="${pts}" fill="none" stroke="#2A7DE1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const ps=P.filter(p=>p.m===k.k).flatMap(p=>p.pt.filter(t=>t[0]===k.v).map(t=>t[1]===100?dotSvg(t[1],t[2],2.6):dotSvg(t[1],t[2],2.6)+mir(dotSvg(t[1],t[2],2.6)))).join("");
-  return fullFigs([[k.v,(k.k==="GV"||k.k==="CV"?pl:pl+mir(pl))+ps]])}
-// 開いた図の拡大範囲を決める
-function fitZooms(root){root.querySelectorAll("svg.zk-zoom").forEach(svg=>{const hl=svg.querySelector(".hl");if(!hl)return;
-  const one=hl.querySelector(".one");let b=(one||hl).getBBox();
-  const twos=hl.querySelectorAll(".two");
-  if(b.x+b.width>=86)b=hl.getBBox();else twos.forEach(t=>t.style.display="none");
-  let pad=Math.max(14,Math.max(b.width,b.height)*.35),w=b.width+pad*2,h=b.height+pad*2;w=Math.max(w,64);h=Math.max(h,80);
-  const A=.78;if(w/h<A)w=h*A;else h=w/A;
-  let x=b.x+b.width/2-w/2,y=b.y+b.height/2-h/2;x=Math.max(-10,Math.min(x,210-w));y=Math.max(-6,Math.min(y,446-h));
-  svg.setAttribute("viewBox",`${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)})}
-
-// ---------- 画面 ----------
-let tab="m",regs=[],q="",fromTxt="",open=null;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const kana=s=>String(s||"").replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
-function renderChips(){const c=$z("zkChips");if(tab==="k"){c.innerHTML="";return}
-  c.innerHTML=`<button data-r="" class="${regs.length?"":"on"}">すべて</button>`+REG.map(([k,n])=>`<button data-r="${k}" class="${regs.includes(k)?"on":""}">${n}</button>`).join("")}
-function items(){const src=tab==="m"?M:tab==="p"?P:K;const qq=kana(q.trim());
-  return src.filter(x=>(tab==="k"||!regs.length||x.r.some(r=>regs.includes(r)))&&(!qq||kana(x.n).includes(qq)||kana(x.y||"").includes(qq)||kana(x.f||"").includes(qq)||String(x.c||"").toLowerCase().includes(qq)))}
-function relBtns(list,t){return list.length?`<div class="zk-rel">${list.map(n=>`<button data-go="${t}|${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}
-function detail(x){
-  if(tab==="m"){const near=P.filter(p=>p.r.some(r=>x.r.includes(r))).map(p=>p.n);
-    return figM(x)+`<dl><dt>起始</dt><dd>${esc(x.o)}</dd><dt>停止</dt><dd>${esc(x.i)}</dd><dt>神経</dt><dd>${esc(x.nv)}</dd><dt>働き</dt><dd>${esc(x.w)}</dd><dt>施術のポイント</dt><dd>${esc(x.p)}</dd></dl>`
-    +`<h4>トリガーポイントと関連痛</h4><div class="zk-legend"><b>×</b> トリガーポイント　<span style="color:#E5533D">●の範囲</span> 痛みが響きやすい場所</div>`+figTP(x)
-    +`<dl><dt>トリガーポイントの場所</dt><dd>${esc(x.tl)}</dd><dt>関連痛（響くところ）</dt><dd>${esc(x.rf)}</dd><dt>同じ部位の経穴</dt><dd>${relBtns(near,"p")}</dd></dl>`}
-  if(tab==="p"){const k=KN[x.m];
-    return figP(x)+`<dl><dt>場所</dt><dd>${esc(x.l)}</dd><dt>伝統的に言われる効果</dt><dd>${esc(x.f)}</dd>${k?`<dt>経絡</dt><dd>${relBtns([k.n],"k")}</dd>`:`<dt>経絡</dt><dd>奇穴（経絡に属さないツボ）</dd>`}</dl>${x.x?`<div class="zk-warn">⚠ ${esc(x.x)}</div>`:""}`}
-  const ps=P.filter(p=>p.m===x.k).map(p=>p.n);
-  return figK(x)+`<dl><dt>流れ</dt><dd>${esc(x.fl)}</dd><dt>ツボの数</dt><dd>${x.c}穴${x.t?`・流注の時間 ${x.t}`:""}</dd><dt>関係が深いこと</dt><dd>${esc(x.z)}</dd><dt>この図鑑にある、この経絡のツボ</dt><dd>${ps.length?relBtns(ps,"p"):"なし"}</dd></dl>`}
-function render(){
-  document.querySelectorAll("#zkTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));renderChips();
-  const f=$z("zkFrom");f.hidden=!fromTxt;f.textContent=fromTxt;
-  const list=items();
-  $z("zkList").innerHTML=(list.length?list.map(x=>{const id=x.n;const on=open===id;
-    const sub=tab==="k"?x.f:x.y;const code=tab==="m"?x.r.map(r=>REGN[r]).join("・"):tab==="p"?x.c+(x.m&&KN[x.m]?"・"+KN[x.m].n:""):x.k;
-    return `<div class="zk-item"><div class="zk-sum" data-id="${esc(id)}"><b>${esc(x.n)}</b><small>${esc(sub||"")}</small><span class="zk-code">${esc(code)} ${on?"▲":"▼"}</span></div>${on?`<div class="zk-det">${detail(x)}</div>`:""}</div>`}).join(""):`<div class="zk-empty">見つかりませんでした。</div>`)
-  +`<p class="zk-note">図の位置・範囲は目安です。トリガーポイントと関連痛は代表的なパターンで、人によって違います。ツボの効果は、東洋医学で伝統的に言われているものです。お客様に伝えるときは「治る」など医療のような言い方は避け、「〜に良いと言われています」くらいにしておくと安心です。</p>`;fitZooms($z("zkList"))}
-function show(){const was=!$z("zukan").hidden;$z("zukan").hidden=false;document.body.style.overflow="hidden";render();$z("zukan").scrollTop=0;
-  if(!was)try{history.pushState({zk:1},"")}catch(e){}}
-function close_(){$z("zukan").hidden=true;document.body.style.overflow=""}
-// スマホの「戻る」でも図鑑だけ閉じる
-function hide(){if(history.state&&history.state.zk)history.back();else close_()}
-window.addEventListener("popstate",()=>{if(!$z("zukan").hidden)close_()});
-window.openZukan=function(r,from){tab="m";regs=r||[];q="";$z("zkQ").value="";open=null;fromTxt=from||"";show()};
-$z("zkBack").addEventListener("click",hide);
-$z("zkTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;open=null;render()});
-$z("zkChips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const r=b.dataset.r;
-  if(!r)regs=[];else regs=regs.includes(r)?regs.filter(x=>x!==r):regs.concat(r);fromTxt="";open=null;render()});
-$z("zkQ").addEventListener("input",e=>{q=e.target.value;open=null;render()});
-$z("zkList").addEventListener("click",e=>{const g=e.target.closest("[data-go]");
-  if(g){const [t,n]=g.dataset.go.split("|");tab=t;regs=[];q="";$z("zkQ").value="";fromTxt="";open=t==="k"?n:n;render();
-    const el=[...document.querySelectorAll("#zkList .zk-sum")].find(s=>s.dataset.id===n);if(el)el.scrollIntoView({block:"start"});return}
-  const s=e.target.closest(".zk-sum");if(!s)return;open=open===s.dataset.id?null:s.dataset.id;render();
-  const el=[...document.querySelectorAll("#zkList .zk-sum")].find(x=>x.dataset.id===open);if(el){const h=document.querySelector("#zukan .zk-head").offsetHeight;$z("zukan").scrollTop=el.parentNode.offsetTop-h-6}});
-// 上のボタン（電卓の左）
-const gear=document.getElementById("gearBtn");
-if(gear){const b=document.createElement("button");b.className="calc-btn zk-btn";b.id="zkBtn";b.setAttribute("aria-label","からだ図鑑");b.textContent="📖";gear.parentNode.insertBefore(b,document.getElementById("calcBtn")||gear);
-  b.addEventListener("click",()=>openZukan([],""))}
-// 記録の詳細に「お疲れ部位」があれば、図鑑へのボタンを出す
-function areaRegs(txt){const m=String(txt).match(/お疲れ部位：([^\n]*)/);if(!m)return null;
-  const words=m[1].split(/[、,，]/).map(w=>w.trim().replace(/^[右左]/,"")).filter(Boolean);const out=[];
-  words.forEach(w=>{const k=Object.keys(AREA2REG).find(a=>w.includes(a));if(k&&!out.includes(AREA2REG[k]))out.push(AREA2REG[k])});return out.length?out:null}
-function addLink(){const sh=document.getElementById("sheet");if(!sh||sh.hidden)return;
-  const memo=sh.querySelector(".memo");if(!memo||memo.parentNode.querySelector(".zk-link"))return;
-  const r=areaRegs(memo.textContent);if(!r)return;const names=r.map(k=>REGN[k]).join("・");
-  const d=document.createElement("div");d.className="zk-link";d.innerHTML=`<button type="button">📖 からだ図鑑で見る（${esc(names)}）</button>`;
-  d.querySelector("button").addEventListener("click",()=>openZukan(r,"この記録のお疲れ部位："+names+"（下の部位を押すと変えられます）"));
-  memo.parentNode.appendChild(d)}
-const sh=document.getElementById("sheet");
-if(sh)new MutationObserver(()=>setTimeout(addLink,0)).observe(sh,{attributes:true,childList:true,subtree:true});
-// 戻るボタン（Android）で図鑑を閉じる
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$z("zukan").hidden)hide()});
-})();
-</script>
-
 </body>
 </html>

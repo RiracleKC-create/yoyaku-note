@@ -497,6 +497,9 @@ header.top,#v-list .monthbar,#v-time .tsticky,#v-stats .monthbar{box-shadow:-12p
 /* 人型のマーク */
 .ob{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;line-height:1;flex:none;margin-left:2px;box-shadow:0 0 0 1.5px #fff;vertical-align:-3px}
 .legend .ob{vertical-align:middle;position:relative;top:-2px;margin:0 3px 0 4px}
+.fut{background:var(--bg);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:13px;line-height:1.7}.fut b{font-size:14px}
+.kv .kv-note{grid-column:1/-1;background:none;font-size:12.5px;color:var(--sub);padding:2px 4px;line-height:1.6}
+.scope{display:flex;background:#dfe4e1;border-radius:12px;padding:4px;gap:4px;margin:0 0 10px}.scope button{flex:1;border:0;background:none;border-radius:9px;padding:7px 4px;font:inherit;font-size:14px;font-weight:700;color:#55635d}.scope button small{display:block;font-size:11px;font-weight:400}.scope button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .ob.pm{background:#8B5A2B}.ob.pf{background:#E8679A;font-size:10px}
 .wk .wb .wob{position:absolute;right:1px;top:2px;display:flex;flex-direction:column;gap:1px;z-index:2}.wk .wb .ob{width:7px;height:7px;font-size:0;margin:0;box-shadow:0 0 0 1px #fff}
 .pi{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;background:#fff;vertical-align:-3px;margin-right:2px}
@@ -918,6 +921,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
   </details>
   <details class="card"><summary>集計タブ</summary>
     <ul>
+      <li>今月にこれからの予約が入っているときは、月の合計・収入・件数などを<b>今日までの実績</b>で出します。その下に、入力済みの先の予約を入れたときの売上・収入（月末の見込み）を1行で出します。</li>
       <li>月の合計と月の収入、件数・指名率・1件平均など。</li>
       <li>指名施術時間と指名時間率（施術時間のうち指名の割合）。</li>
       <li>入店時間を入れた月は、入店時間・稼働率（施術時間÷入店時間）・入店1時間あたりの売上と収入。</li>
@@ -1474,8 +1478,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=118; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=119; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:119,date:"12月13日",items:["集計タブで、今月にこれからの予約が入っているときは、今日までの実績を出すようにしました。その下に、先の予約を入れたときの売上・収入（月末の見込み）も出ます。"]},
   {n:118,date:"12月12日",items:["時間タブの予約に、オプションのマークを付けました。プレミアムマットレスは茶色の丸に「P」、プレミアム顔まくらはピンクの丸に「顔」が出ます（週の表示では、右上に小さな茶色・ピンクの丸で出ます）。"]},
   {n:117,date:"12月4日",items:["年間まとめのいちばん下に「精算書PDFから過去の記録を取り込む」を付けました。予約ノートを使う前の月の記録を、りらくるの売上精算書のPDFから取り込めます（何枚でもまとめて）。売上・収入・指名・お客様ごとの回数の集計に使えます。すでに入っている記録は書きかえず、記録がない分だけ取り込むので、二重にはなりません。",
     "【注意⚠️】PDFには日付・会員番号・金額しか載っていないため、取り込んだ記録には次のことができません。①時間がないので時間タブに出ません ②コースの長さは金額からの推定です（月の合計は精算書に合わせます） ③お客様の性別・メモ・お疲れ部位は空です ④1枚の読み取りに30秒ほどかかります。取り込んだ月は「取り消す」で元に戻せます。","照合で、違う月の画面でPDFを選んだときは、PDFの月に切り替えて知らせるようにしました。違う箇所を押すと、その記録をすぐ直せます。"]},
@@ -3300,13 +3305,18 @@ $("statsBody").addEventListener("change",async e=>{if(statsMode!=="y")return;con
 document.querySelectorAll("#sMode button").forEach(b=>b.addEventListener("click",()=>{statsMode=b.dataset.sm;
   document.querySelectorAll("#sMode button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
   if(statsMode==="y")statsYear=Number(statsMonth.slice(0,4));expEditId=null;asEditId=null;renderStats();window.scrollTo(0,0)}));
+let statsScope="td";
+$("statsBody").addEventListener("click",e=>{const b=e.target.closest?e.target.closest("#sScope button"):null;if(!b)return;statsScope=b.dataset.sc;const y=window.scrollY;renderStats();window.scrollTo(0,y)});
 function renderStats(){
   if(KO_LAYOUT){const ana=statsPart==="ana";document.querySelector("#v-stats .monthbar").style.display=ana?"none":"";$("sMode").style.display=ana?"none":"";
     if(ana){$("statsBody").innerHTML=`<h2 style="margin:4px 2px 10px;font-size:20px">分析</h2>${custRankCard()}${awayCard()}${shimeiCard()}`;$("statsBody").insertAdjacentHTML("beforeend",yearReviewCard());return}}
   if(statsMode==="y"){renderYear();return}
   $("sMonth").textContent=monthLabel(statsMonth);
-  const mAll=visits.filter(v=>v.date.startsWith(statsMonth)&&!isEtc(v)),mv=live(mAll),mcx=mAll.filter(v=>v.cancel);
-  const sideDays=Object.keys(days).filter(dk=>dk.startsWith(statsMonth)&&sideText(dk));
+  // 今月で、これからの予約が入っているときは「入力分すべて／今日まで」を切り替えられる
+  const tdK=bizToday(),hasFut=tdK.startsWith(statsMonth)&&visits.some(v=>v.date.startsWith(statsMonth)&&v.date>tdK&&!v.cancel&&!isEtc(v)),cut=hasFut&&statsScope==="td"?tdK:null;
+  const mAll=visits.filter(v=>v.date.startsWith(statsMonth)&&!isEtc(v)&&(!cut||v.date<=cut)),mv=live(mAll),mcx=mAll.filter(v=>v.cancel);
+  const sideDays=Object.keys(days).filter(dk=>dk.startsWith(statsMonth)&&sideText(dk)&&(!cut||dk<=cut));
+  const scopeBar=hasFut?`<div class="seg scope" id="sScope"><button type="button" data-sc="all" aria-pressed="${statsScope!=="td"}">入力分すべて<small>予約を含む</small></button><button type="button" data-sc="td" aria-pressed="${statsScope==="td"}">今日まで<small>${Number(tdK.slice(5,7))}/${Number(tdK.slice(8,10))}まで</small></button></div>`:"";
   const sideSum=sideDays.reduce((a,dk)=>a+sideTotal(dk),0);
   const sideCard=`<div class="card num"><h3>付随業務</h3><table class="brk">${SIDES.map(x=>{const ds=sideDays.filter(dk=>x.k in dayOf(dk));return `<tr><td>${x.name}　${ds.length}日</td><td>${yen(ds.reduce((a,dk)=>a+(dayOf(dk)[x.k]||0),0))}</td></tr>`}).join("")}<tr><td>付随業務の合計</td><td>${yen(sideSum)}</td></tr></table></div>`;
   if(!mv.length&&!sideDays.length){$("statsBody").innerHTML=`<div class="empty">この月の記録はまだありません。</div>`;return}
@@ -3326,6 +3336,9 @@ function renderStats(){
         <div><span class="lbl">月の合計</span><div class="big">${yen(sum)}</div></div>
         <div class="r"><span class="lbl">月の収入</span><div class="big" style="color:var(--ok)">${yen(calcNet(mv).net-riskOf(mv)+sideSum+sInt((settings.adj||{})[statsMonth]||0))}</div></div>
       </div>
+      ${(()=>{if(!hasFut)return "";const fv=live(visits.filter(v=>v.date.startsWith(statsMonth)&&!isEtc(v))),fs=Object.keys(days).filter(dk=>dk.startsWith(statsMonth)&&sideText(dk)).reduce((a,dk)=>a+sideTotal(dk),0);
+        const fi=calcNet(fv).net-riskOf(fv)+fs+sInt((settings.adj||{})[statsMonth]||0),n=fv.length-mv.length,nd=tdK.slice(0,8)+pad(Number(tdK.slice(8))+1);
+        return `<div class="fut">上の金額は<b>今日（${Number(tdK.slice(5,7))}/${Number(tdK.slice(8,10))}）まで</b>の実績です。<br><b>月末の見込み</b>（入力済みの先の予約${n}件を含む）<br>売上：<b>${yen(fv.reduce((a,v)=>a+total(v),0))}</b><br>収入：<b style="color:var(--ok)">${yen(fi)}</b>${(()=>{const ea=visits.filter(v=>v.date.startsWith(statsMonth)&&isEtc(v)&&!v.cancel).reduce((a,v)=>a+(v.etcAmt||0),0);return ea?`<br>その他（売上とは別）：<b>${yen(ea)}</b>`:""})()}</div>`})()}
       <div class="kv">
         <div><span>件数</span><b>${mv.length}件</b></div>
         <div><span>指名率</span><b>${Math.round(sh.length/mv.length*100)}%</b></div>
@@ -3334,8 +3347,8 @@ function renderStats(){
         <div><span>指名施術時間</span><b>${hoursText(shMin(mv))}</b></div>
         <div><span>指名時間率</span><b>${(()=>{const t=mv.reduce((a,v)=>a+(vMin(v)||0),0);return t?Math.round(shMin(mv)/t*1000)/10:0})()}%</b></div>
         ${(()=>{const td=bizToday(),cur=td.startsWith(statsMonth),endK=cur?td:statsMonth+"-31";
-          const sm=stayMinRange(statsMonth+"-01",endK);if(!sm)return "";const uv=mv.filter(v=>v.date<=endK);const t=uv.reduce((a,v)=>a+(vMin(v)||0),0);
-          const lb=cur?`<small style="font-weight:400">（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）</small>`:"";
+          const sm=stayMinRange(statsMonth+"-01",endK);if(!sm)return "";if(hasFut&&statsScope!=="td")return `<div class="kv-note">入店時間・稼働率・入店1時間あたりの売上と収入は、まだ入店していない先の予約があるので「今日まで」で見られます。</div>`;const uv=mv.filter(v=>v.date<=endK);const t=uv.reduce((a,v)=>a+(vMin(v)||0),0);
+          const lb=cur&&hasFut&&statsScope!=="td"?`<small style="font-weight:400">（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）</small>`:"";
           return `<div><span>入店時間${lb}</span><b>${stayHours(sm)}</b></div><div><span>稼働率${lb}</span><b>${Math.round(t/sm*1000)/10}%</b></div><div><span>入店1時間あたり売上${lb}</span><b>${yen(Math.round(uv.reduce((a,v)=>a+total(v),0)/(sm/60)))}</b></div><div><span>入店1時間あたり収入${lb}</span><b>${yen(Math.round(calcNet(uv).net/(sm/60)))}</b></div>`})()}
         <div><span>男性指名</span><b>${cnt("gm").length}件</b></div>
         <div><span>女性指名</span><b>${cnt("gf").length}件</b></div>
@@ -3347,7 +3360,7 @@ function renderStats(){
         <div><span>キャンセル</span><b>${mcx.length}件</b></div>
         <div><span>キャンセル率</span><b>${mAll.length?Math.round(mcx.length/mAll.length*100):0}%</b></div>
         <div><span>キャンセル分の金額</span><b>${yen(mcx.reduce((a,v)=>a+total(v),0))}</b></div>
-        ${(()=>{const ev=visits.filter(v=>v.date.startsWith(statsMonth)&&isEtc(v)&&!v.cancel);if(!ev.length)return "";const amt=ev.reduce((a,v)=>a+(v.etcAmt||0),0);
+        ${(()=>{const ev=visits.filter(v=>v.date.startsWith(statsMonth)&&isEtc(v)&&!v.cancel&&(!cut||v.date<=cut));if(!ev.length)return "";const amt=ev.reduce((a,v)=>a+(v.etcAmt||0),0);
           return `<div><span>その他（練習など）</span><b>${ev.length}件</b></div><div><span>その他の時間</span><b>${hoursText(ev.reduce((a,v)=>a+(vMin(v)||0),0))}</b></div><div><span>その他の金額（別集計）</span><b>${yen(amt)}</b></div>`})()}
       </div>
       ${(()=>{// お客様の男女別：種類ごとの件数（その性別の中での割合）と、種類ごとの男女比

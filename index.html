@@ -547,6 +547,11 @@ header.top,#v-list .monthbar,#v-time .tsticky,#v-stats .monthbar{box-shadow:-12p
 .tl .st{z-index:0}
 .wk .st{z-index:0}
 .stay-edit .st{touch-action:none;background:transparent;border-top:1px dashed color-mix(in srgb,var(--stay) 35%,transparent);cursor:pointer;z-index:1}
+.tl .st.sxo{background:color-mix(in srgb,var(--c-shimei) 22%,transparent)}
+.stay-edit .st.on.sxo{background:color-mix(in srgb,var(--c-shimei) 45%,transparent)}
+details.sxd{margin-top:6px}details.sxd summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
+.sxrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--c-shimei) 10%,var(--panel))}
+.sxrow select{font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--panel);color:var(--ink)}
 .stay-edit .st.on{background:color-mix(in srgb,var(--stay) 40%,transparent)}
 .stay-edit .blk,.stay-edit .wb{pointer-events:none;opacity:.4}
 .stay-btn{border:0;background:var(--panel);border-radius:999px;padding:7px 12px;font-weight:700;color:var(--stay-ink);white-space:nowrap}
@@ -915,7 +920,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>予約の左はしの細い帯は、メニューの色です（足つぼ＝赤、あたま＝水色、ハンド＝ピンク。ほぐし→足つぼ→あたま→ハンドの順に、時間の長さで表示）。</li>
       <li>予約のいちばん上には、人型のマークと会員番号が出ます（マークの色：水色＝男性、赤＝女性、グレー＝性別未入力）。週表示では会員番号の左に小さく出ます。</li>
       <li>週表示の各日の下には、件数・分・売上・収入・入店時間が出ます。曜日を押すとその日の表示に、月表示の日付を押すとその日の表示になります。</li>
-      <li><b>入店時間</b>：日か週の表示で「入店時間」を押し、入店時間の枠（30分ごと）を押すと色が付きます。もう一度押すと消えます。押したまま指をなぞると続けて選べます（色の付いた枠から始めると、まとめて消せます。画面のはしまでなぞると自動でスクロールします）。入力中に表を上下に動かすときは、左の時刻のところを触ってください。終わったら「完了」。入店する予定の時間を先に入れておくこともできます。入れ方は「入店時間」の横の「？」でいつでも見られます。</li>
+      <li><b>入店時間</b>：日か週の表示で「入店時間」を押し、入店時間の枠（30分ごと）を押すと色が付きます。もう一度押すと消えます。押したまま指をなぞると続けて選べます（色の付いた枠から始めると、まとめて消せます。画面のはしまでなぞると自動でスクロールします）。入力中に表を上下に動かすときは、左の時刻のところを触ってください。終わったら「完了」。入店する予定の時間を先に入れておくこともできます。入れ方は「入店時間」の横の「？」でいつでも見られます。指名だけを受ける時間がある日は、入店時間の入力中に出る「指名のみの時間」で始まりの時刻を選べます。</li>
       <li><b>ダブルタップで入力</b>：日・週の表示で、予約が入っていないところをダブルタップすると、その日・その時刻（日は5分、週は15分きざみ）で入力画面が開きます。保存すると時間タブに戻ります。</li>
       <li>下の「混み具合」は、その月に施術が多かった曜日と時間帯です。</li>
     </ul>
@@ -926,6 +931,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>月の合計と月の収入、件数・指名率・1件平均など。</li>
       <li>指名施術時間と指名時間率（施術時間のうち指名の割合）。</li>
       <li>入店時間を入れた月は、入店時間・稼働率（施術時間÷入店時間）・入店1時間あたりの売上と収入。</li>
+      <li><b>指名のみの時間</b>：その時間があった日数・時間、その時間の指名件数と収入、1時間あたりの収入。次の日の売上と、ほかの出勤日の売上（どちらも1日の平均）も並べて出ます。</li>
       <li>優待手数料率の見込み：3か月ごとの実績（総施術売上・休日施術売上・指名施術時間・累積施術時間・開店閉店業務の回数など）から、次の期間のシステム利用料率を見込みます。期間の途中は「このペースなら」の見込みも出ます。累積施術時間・時間枠加算・店舗施術売上は、りらくるのマイページを見て入力してください。りらくるの「指定日」は⑤で入れると、②の休日売上にも入り、入店時間の記録で6時間以上入れているかも確認できます。開店・閉店業務は、入力画面で一緒に行った人数を選べます（選ばないときは金額から判断します）。</li>
       <li>引かれる金額と収入、付随業務、組み合わせ別、メニュー別、オプション、曜日別（出勤日数・件数・売上・収入・1日平均）、日別の売上。</li>
       <li>その他（練習など）の記録がある月は、「その他（練習など）の内訳」に日付・内容・金額の一覧が出ます。売上・収入には入りません。年の表示では月ごとの合計も見られます。</li>
@@ -1183,6 +1189,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>押したまま指をなぞると、続けて選べます。色の付いた枠から始めると、なぞった枠をまとめて消せます。画面の上下のはしまでなぞると、自動でスクロールしながら続けられます。</li>
       <li>入力中に表を上下に動かすときは、左の時刻のところを触って動かしてください。</li>
       <li>終わったら「完了」を押してください。</li>
+      <li>指名だけを受ける時間がある日は、上の「指名のみの時間」で始まりの時刻を選んでください。その時刻から後の枠の色が変わり、集計タブでその時間の収入が見られます。</li>
     </ul>
     <button class="btn" id="spOk" style="margin-top:10px">OK</button>
   </div>
@@ -1304,7 +1311,7 @@ const SIDES=[{k:"open",name:"開店業務",short:"開店"},{k:"close",name:"閉�
 function dayOf(dk){const d=days[dk]||{};const r={};
   if(d.side&&!("open" in d)&&!("close" in d))r.open=d.sideAmt||0;
   SIDES.forEach(x=>{if(typeof d[x.k]==="number")r[x.k]=d[x.k];if(typeof d[x.k+"N"]==="number"&&typeof r[x.k]==="number")r[x.k+"N"]=d[x.k+"N"]});
-  if(Array.isArray(d.stay)&&d.stay.length){r.stay=d.stay.slice();if(d.ss===30)r.ss=30}return r}
+  if(Array.isArray(d.stay)&&d.stay.length){r.stay=d.stay.slice();if(d.ss===30)r.ss=30}if(typeof d.sx==="number")r.sx=d.sx;return r}
 // 入店時間（30分の枠の開始「分」を並べたもの。例：18:00→1080、18:30→1110、25:00→1500）
 // ss:30 の付いていない日は以前の1時間枠のデータ：その時間の1時間（30分枠2つ）として扱う
 const SLOT=30;
@@ -1479,8 +1486,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=119; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=120; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:120,date:"12月14日",items:["指名だけを受ける時間を記録できるようにしました。時間タブの日の表示で「入店時間」を押すと出る「指名のみの時間」で、始まりの時刻を選んでください。集計タブに「指名のみの時間」が出て、その時間の収入や、次の日の売上が見られます。"]},
   {n:119,date:"12月13日",items:["集計タブで、今月にこれからの予約が入っているときは、今日までの実績を出すようにしました（「月の合計」の横に「○/○まで」のマークが付きます）。先の予約がある間は、画面上の「今月」の欄を「今月（○月）の見込み」と表示します（先の予約も入れた金額です）。"]},
   {n:118,date:"12月12日",items:["時間タブの予約に、オプションのマークを付けました。プレミアムマットレスは茶色の丸に「P」、プレミアム顔まくらはピンクの丸に「顔」が出ます（週の表示では、右上に小さな茶色・ピンクの丸で出ます）。"]},
   {n:117,date:"12月4日",items:["年間まとめのいちばん下に「精算書PDFから過去の記録を取り込む」を付けました。予約ノートを使う前の月の記録を、りらくるの売上精算書のPDFから取り込めます（何枚でもまとめて）。売上・収入・指名・お客様ごとの回数の集計に使えます。すでに入っている記録は書きかえず、記録がない分だけ取り込むので、二重にはなりません。",
@@ -1648,6 +1656,32 @@ function renderHeader(){
 /* ---------- input form ---------- */
 const TYPES={shimei:"指名",gm:"男性指名",gf:"女性指名",free:"フリー",etc:"その他"};
 function isEtc(v){return v.type==="etc"}
+// 指名のみの時間：その日の「指名のみ」の時刻から後の入店時間と、その時間に始まった施術
+function nextKey(dk){const d=new Date(dk+"T00:00");d.setDate(d.getDate()+1);return dateKey(d)}
+function sxCard(mk,cut){
+  const dks=Object.keys(days).filter(dk=>dk.startsWith(mk)&&typeof days[dk].sx==="number"&&(!cut||dk<=cut)).sort();
+  if(!dks.length)return "";
+  let mins=0;const all=[];
+  const rows=dks.map(dk=>{const sx=days[dk].sx,m=staySlots(dk).filter(x=>x>=sx).length*SLOT;mins+=m;
+    const vs=live(visits.filter(v=>v.date===dk&&startMin(v)!==null&&startMin(v)>=sx));all.push(...vs);
+    const n=vs.filter(v=>v.type==="shimei").length;
+    return `<tr><td>${dayLabel(dk)} ${hm(sx)}〜<br><small style="color:var(--sub)">${stayHours(m)}・指名 ${n}件${vs.length>n?`（ほか ${vs.length-n}件）`:""}</small></td><td style="color:var(--ok)">${yen(vs.length?calcNet(vs).net:0)}</td></tr>`}).join("");
+  const net=all.length?calcNet(all).net:0,shN=all.filter(v=>v.type==="shimei").length;
+  // 次の日の売上：指名のみの時間があった日の次の日（出勤した日）の平均と、ほかの出勤日の平均
+  const salesOf=dk=>live(visits.filter(v=>v.date===dk&&!isEtc(v))).reduce((a,v)=>a+total(v),0);
+  const td=bizToday(),nx=[...new Set(dks.map(nextKey))].filter(dk=>dk<td&&(!cut||dk<=cut)&&salesOf(dk)>0);
+  const work=[...new Set(visits.filter(v=>v.date.startsWith(mk)&&v.date<td&&(!cut||v.date<=cut)&&!v.cancel&&!isEtc(v)).map(v=>v.date))].filter(dk=>!nx.includes(dk));
+  const avg=a=>a.length?Math.round(a.reduce((x,dk)=>x+salesOf(dk),0)/a.length):0;
+  const nxLine=nx.length?`<tr><td>次の日の売上（平均）<br><small style="color:var(--sub)">${nx.length}日</small></td><td>${yen(avg(nx))}</td></tr>`+(work.length?`<tr><td>ほかの出勤日の売上（平均）<br><small style="color:var(--sub)">${work.length}日</small></td><td>${yen(avg(work))}</td></tr>`:""):"";
+  return `<div class="card num"><h3>指名のみの時間</h3>
+    <table class="brk"><tr><td>指名のみの時間があった日</td><td>${dks.length}日</td></tr>
+    <tr><td>指名のみの時間の合計</td><td>${stayHours(mins)}</td></tr>
+    <tr><td>その時間の施術</td><td>指名 ${shN}件${all.length>shN?`（ほか ${all.length-shN}件）`:""}</td></tr>
+    <tr><td>その時間の収入</td><td style="color:var(--ok)"><b>${yen(net)}</b></td></tr>
+    ${mins?`<tr><td>1時間あたりの収入</td><td style="color:var(--ok)">${yen(Math.round(net/(mins/60)))}</td></tr>`:""}
+    ${nxLine}</table>
+    <details class="sxd"><summary>日ごとに見る</summary><table class="brk">${rows}</table></details>
+    <p class="note">時間タブの日の表示で「入店時間」を押し、「指名のみの時間」で始まりの時刻を選んだ日を集計しています。その時刻より後に始まった施術が対象です。</p></div>`}
 // その他（練習など）の内訳：日付ごとの一覧（押すと記録を開く）
 function etcList(ev){const tot=ev.reduce((a,v)=>a+(v.etcAmt||0),0);
   return `<table class="ytab etl"><tr><th>日付</th><th style="text-align:left;padding-left:10px">内容</th><th>金額</th></tr>
@@ -2385,7 +2419,7 @@ function renderTime(){
   const worked=dl.reduce((a,x)=>a+(x.e-x.s),0);
   const st=sideText(timeDay);
   const sl=staySlots(timeDay);
-  $("tSum").innerHTML=(sl.length?`<b class="stx">入店 ${stayMinDay(timeDay)}分（${stayRanges(timeDay)}）・稼働率 ${Math.round(worked/stayMinDay(timeDay)*1000)/10}%</b>　`:"")+esc((dl.length?`施術 ${hmText(worked)}（指名 ${hmText(shMin(dl.map(x=>x.v)))}）・${yen(dl.reduce((a,x)=>a+total(x.v),0))}（収入 ${yen(calcNet(dl.map(x=>x.v)).net)}）`:"")+(cxDay?"　キャンセル "+cxDay+"件":"")+(etcDay?"　その他 "+etcDay+"件"+((m=>m?"（"+yen(m)+"）":"")(dv.filter(x=>isEtc(x.v)&&!x.v.cancel).reduce((t,x)=>t+(x.v.etcAmt||0),0))):"")+(st?"　"+st:""));
+  $("tSum").innerHTML=(sl.length?`<b class="stx">入店 ${stayMinDay(timeDay)}分（${stayRanges(timeDay)}）${typeof dayOf(timeDay).sx==="number"?"・指名のみ "+hm(dayOf(timeDay).sx)+"〜":""}・稼働率 ${Math.round(worked/stayMinDay(timeDay)*1000)/10}%</b>　`:"")+esc((dl.length?`施術 ${hmText(worked)}（指名 ${hmText(shMin(dl.map(x=>x.v)))}）・${yen(dl.reduce((a,x)=>a+total(x.v),0))}（収入 ${yen(calcNet(dl.map(x=>x.v)).net)}）`:"")+(cxDay?"　キャンセル "+cxDay+"件":"")+(etcDay?"　その他 "+etcDay+"件"+((m=>m?"（"+yen(m)+"）":"")(dv.filter(x=>isEtc(x.v)&&!x.v.cancel).reduce((t,x)=>t+(x.v.etcAmt||0),0))):"")+(st?"　"+st:""));
   let h0=OPEN_H,h1=CLOSE_H;
   sl.forEach(m=>{h0=Math.min(h0,Math.floor(m/60));h1=Math.max(h1,Math.ceil((m+SLOT)/60))});
   dv.forEach(x=>{x.ie=x.e+ivMin(x.v);h0=Math.min(h0,Math.floor(x.s/60));h1=Math.max(h1,Math.ceil(x.ie/60))});
@@ -2393,8 +2427,8 @@ function renderTime(){
   const nc=Math.max(1,cols.length);
   let html=`<div class="tl" style="height:${(h1-h0)*PX}px">`;
   {const on=new Set(sl);for(let m=h0*60;m<h1*60;m+=SLOT){if(!stayEdit&&!on.has(m))continue;
-    html+=stayEdit?`<button type="button" class="st${on.has(m)?" on":""}" data-day="${timeDay}" data-m="${m}" style="top:${(m-h0*60)/60*PX}px;height:${SLOT/60*PX}px" aria-label="${hm(m)}-${hm(m+SLOT)} 入店"></button>`
-      :`<div class="st" style="top:${(m-h0*60)/60*PX}px;height:${SLOT/60*PX}px"></div>`}}
+    const sxd=dayOf(timeDay).sx;html+=stayEdit?`<button type="button" class="st${on.has(m)?" on":""}${on.has(m)&&typeof sxd==="number"&&m>=sxd?" sxo":""}" data-day="${timeDay}" data-m="${m}" style="top:${(m-h0*60)/60*PX}px;height:${SLOT/60*PX}px" aria-label="${hm(m)}-${hm(m+SLOT)} 入店"></button>`
+      :`<div class="st${typeof sxd==="number"&&m>=sxd?" sxo":""}" style="top:${(m-h0*60)/60*PX}px;height:${SLOT/60*PX}px"></div>`}}
   for(let h=h0;h<=h1;h++)html+=`<div class="hr" style="top:${(h-h0)*PX}px"><span class="num">${h}:00</span></div>`;
   if(timeDay===bizToday()){const nm=bizNow().min;if(nm>=h0*60&&nm<=h1*60)html+=`<div class="now" style="top:${(nm-h0*60)/60*PX}px"></div>`}
   if(!stayEdit)html+=gapHtml(dv,sl,h0);
@@ -2405,7 +2439,10 @@ function renderTime(){
   });
   html+="</div>";
   if(!dv.length&&!sl.length&&!stayEdit)html=`<div class="empty" style="padding:10px 0">この日の記録はありません。<br><small>時間の表をダブルタップすると、その時刻で記録を入れられます。「入店時間」を押すと、入店した時間を入れられます。</small></div>`+html;
+  if(stayEdit){const cur=dayOf(timeDay).sx;let op=`<option value="">なし</option>`;for(let m=16*60;m<=26*60+30;m+=30)op+=`<option value="${m}"${cur===m?" selected":""}>${hm(m)}</option>`;
+    html=`<div class="sxrow"><span>指名のみの時間</span><select id="sxSel" aria-label="指名のみの時間の始まり">${op}</select><span>から</span></div>`+html}
   $("tlBody").innerHTML=html;
+  {const sel=$("sxSel");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value==="")delete d.sx;else d.sx=Number(sel.value);await saveDay(timeDay,d)})}
   $("tlBody").querySelectorAll(".blk").forEach(b=>{b.addEventListener("click",e=>{if(dragEndAt&&Date.now()-dragEndAt<400){e.preventDefault();return}const v=visits.find(x=>x.id===b.dataset.id);if(v)showDetail(v)});
     if(!stayEdit)attachDrag(b,h0)});
   if(!stayEdit){const tl=$("tlBody").querySelector(".tl");if(tl)bindDblTap(tl,h0)}
@@ -3400,6 +3437,7 @@ function renderStats(){
     </div>`})()}
     ${rkCard(statsMonth)}
     ${sideCard}
+    ${sxCard(statsMonth,cut)}
     <div class="card num">
       <h3>組み合わせ別</h3>
       <table class="brk">${Object.entries(byCourse).sort((a,b)=>b[1].s-a[1].s).map(([k,o])=>`<tr><td>${esc(k)}　${o.n}件</td><td>${yen(o.s)}</td></tr>`).join("")}</table>
@@ -3438,20 +3476,25 @@ $("sNext").addEventListener("click",()=>{if(statsMode==="y"){statsYear++;expEdit
 function yearReviewCard(){
   const y=statsMonth.slice(0,4),td=bizToday();
   const yv=live(visits).filter(v=>v.date.startsWith(y)&&v.date<=td&&!isEtc(v));if(yv.length<5)return "";
-  const mins=yv.reduce((a,v)=>a+(vMin(v)||0),0),sales=yv.reduce((a,v)=>a+total(v),0),net=calcNet(yv).net;
-  const days=[...new Set(yv.map(v=>v.date))],sh=yv.filter(v=>v.type==="shimei").length;
+  const mins=yv.reduce((a,v)=>a+(vMin(v)||0),0),sales=yv.reduce((a,v)=>a+total(v),0);
+  // 収入：月ごとに「月の収入」と同じ計算（危機管理料・付随業務・報酬調整額を含む）で、今日までを足す
+  let net=0;for(let m=1;m<=12;m++){const mk=y+"-"+pad(m);if(mk>td.slice(0,7))break;const mv=live(visits.filter(v=>v.date.startsWith(mk)&&v.date<=td));
+    const side=Object.keys(days).filter(dk=>dk.startsWith(mk)&&dk<=td).reduce((a,dk)=>a+sideTotal(dk),0);
+    net+=(mv.length?calcNet(mv).net-riskOf(mv):0)+side+sInt((settings.adj||{})[mk]||0)}
+  const wdays=[...new Set(yv.map(v=>v.date))],sh=yv.filter(v=>v.type==="shimei").length;
   const byC={};yv.forEach(v=>{const k=ck(v);if(k)byC[k]=(byC[k]||0)+1});const topC=Object.entries(byC).sort((a,b)=>b[1]-a[1])[0];
   const byD={};yv.forEach(v=>{const d=byD[v.date]=byD[v.date]||{n:0,s:0};d.n++;d.s+=total(v)});const topD=Object.entries(byD).sort((a,b)=>b[1].s-a[1].s)[0];
   const byM={};yv.forEach(v=>{const m=v.date.slice(0,7);byM[m]=(byM[m]||0)+total(v)});const topM=Object.entries(byM).sort((a,b)=>b[1]-a[1])[0];
   const byCo={};yv.forEach(v=>{if(v.course)byCo[v.course]=(byCo[v.course]||0)+1});const topCo=Object.entries(byCo).sort((a,b)=>b[1]-a[1])[0];
   const late=yv.slice().sort((a,b)=>b.time.localeCompare(a.time))[0];
   const wd=[0,0,0,0,0,0,0];yv.forEach(v=>wd[new Date(v.date+"T00:00").getDay()]++);const topW="日月火水木金土"[wd.indexOf(Math.max(...wd))];
-  const it=(l,v,s)=>`<div class="yr-i"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
+  const it=(l,v,s,c)=>`<div class="yr-i"><span>${l}</span><b${c?` style="color:${c}"`:""}>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
   return `<div class="card num yr"><h3>${y}年の振り返り${td.startsWith(y)?`<small>（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）</small>`:""}</h3>
     <div class="yr-big"><div><span>施術した時間</span><b>${Math.round(mins/60).toLocaleString("ja-JP")}時間</b></div><div><span>施術した人数（のべ）</span><b>${yv.length}人</b></div></div>
     <div class="yr-g">
-      ${it("売上",yen(sales),"収入 "+yen(net))}
-      ${it("出勤した日",days.length+"日","1日平均 "+yen(Math.round(sales/days.length)))}
+      ${it("売上",yen(sales),"1日平均 "+yen(Math.round(sales/wdays.length)))}
+      ${it("収入",yen(net),"1日平均 "+yen(Math.round(net/wdays.length)),"var(--ok)")}
+      ${it("出勤した日",wdays.length+"日","")}
       ${it("指名",sh+"件",Math.round(sh/yv.length*100)+"%")}
       ${it("お客様",Object.keys(byC).length+"人","会員番号つき")}
       ${topC?it("一番来てくれたお客様",esc(keyLabel(topC[0])),topC[1]+"回"+(memberNote(topC[0])?"・📌 "+esc(shortNote(topC[0],10)):"")):""}

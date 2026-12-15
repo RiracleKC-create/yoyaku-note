@@ -305,6 +305,7 @@ table.ytab td:last-child{font-weight:700;color:var(--ok)}table.ytab tr.none td{c
 
 .yr h3{font-weight:700}
 .yr h3 small{font-weight:400;font-size:12px;color:var(--sub);margin-left:4px}
+.yr h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.yr .yrnav{margin-left:auto;display:flex;gap:6px}.yr .yrnav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#ddd);background:var(--panel);color:var(--ink);font-size:16px;cursor:pointer}.yr .yrnav button:disabled{opacity:.3;cursor:default}
 .yr .yr-big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .yr .yr-big div{background:var(--field);border-radius:12px;padding:10px 12px}
 .yr .yr-big span{display:block;font-size:12px;color:var(--sub)}
@@ -942,7 +943,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>「お客様ごとの影響」：お客様ごとの来店回数・売上・収入と、収入全体に占める割合（この月・直近3か月・今年）。押すとそのお客様の記録が開きます。</li>
       <li>「ご無沙汰の常連さん」：いつもの間隔より空いている常連さん（本指名あり・3回以上・先の予約なし）。</li>
       <li>「指名の分析」：フリーから指名になった人・指名からフリーになった人の割合、指名までの日数、指名のお客様の続き方などが、項目ごとに折りたたんで見られます（会員番号が入っている記録で集計）。</li>
-      <li>「1年の振り返り」も、この分析タブで見られます。</li>
+      <li>「1年の振り返り」も、この分析タブで見られます。記録が2年分以上あるときは、見出しの横の「‹ ›」でほかの年に切り替えられます。</li>
     </ul>
   </details>
   <details class="card" id="helpYear"><summary>年間まとめ・経費（確定申告用）</summary>
@@ -1486,8 +1487,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=120; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=121; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:121,date:"12月15日",items:["「1年の振り返り」に収入の欄を足しました（月の収入と同じ計算で、1日平均も出ます）。記録が2年分以上あるときは、見出しの横の「‹ ›」でほかの年の振り返りも見られます。"]},
   {n:120,date:"12月14日",items:["指名だけを受ける時間を記録できるようにしました。時間タブの日の表示で「入店時間」を押すと出る「指名のみの時間」で、始まりの時刻を選んでください。集計タブに「指名のみの時間」が出て、その時間の収入や、次の日の売上が見られます。"]},
   {n:119,date:"12月13日",items:["集計タブで、今月にこれからの予約が入っているときは、今日までの実績を出すようにしました（「月の合計」の横に「○/○まで」のマークが付きます）。先の予約がある間は、画面上の「今月」の欄を「今月（○月）の見込み」と表示します（先の予約も入れた金額です）。"]},
   {n:118,date:"12月12日",items:["時間タブの予約に、オプションのマークを付けました。プレミアムマットレスは茶色の丸に「P」、プレミアム顔まくらはピンクの丸に「顔」が出ます（週の表示では、右上に小さな茶色・ピンクの丸で出ます）。"]},
@@ -3473,8 +3475,13 @@ $("sNext").addEventListener("click",()=>{if(statsMode==="y"){statsYear++;expEdit
 /* ---------- members ---------- */
 
 /* ---------- 1年の振り返り（集計タブの一番下） ---------- */
+let yrSel=null;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-yr]");if(!b||b.disabled)return;yrSel=b.dataset.yr;renderStats()});
 function yearReviewCard(){
-  const y=statsMonth.slice(0,4),td=bizToday();
+  const td=bizToday(),yc={};live(visits).forEach(v=>{if(v.date<=td&&!isEtc(v)){const k=v.date.slice(0,4);yc[k]=(yc[k]||0)+1}});
+  const yrs=Object.keys(yc).filter(k=>yc[k]>=5).sort();if(!yrs.length)return "";
+  let y=yrSel||statsMonth.slice(0,4);if(!yrs.includes(y))y=yrs.filter(k=>k<=y).pop()||yrs[0];
+  const yi=yrs.indexOf(y),nav=yrs.length>1?`<span class="yrnav"><button type="button" data-yr="${yrs[yi-1]||""}" aria-label="前の年"${yi>0?"":" disabled"}>‹</button><button type="button" data-yr="${yrs[yi+1]||""}" aria-label="次の年"${yi<yrs.length-1?"":" disabled"}>›</button></span>`:"";
   const yv=live(visits).filter(v=>v.date.startsWith(y)&&v.date<=td&&!isEtc(v));if(yv.length<5)return "";
   const mins=yv.reduce((a,v)=>a+(vMin(v)||0),0),sales=yv.reduce((a,v)=>a+total(v),0);
   // 収入：月ごとに「月の収入」と同じ計算（危機管理料・付随業務・報酬調整額を含む）で、今日までを足す
@@ -3486,10 +3493,10 @@ function yearReviewCard(){
   const byD={};yv.forEach(v=>{const d=byD[v.date]=byD[v.date]||{n:0,s:0};d.n++;d.s+=total(v)});const topD=Object.entries(byD).sort((a,b)=>b[1].s-a[1].s)[0];
   const byM={};yv.forEach(v=>{const m=v.date.slice(0,7);byM[m]=(byM[m]||0)+total(v)});const topM=Object.entries(byM).sort((a,b)=>b[1]-a[1])[0];
   const byCo={};yv.forEach(v=>{if(v.course)byCo[v.course]=(byCo[v.course]||0)+1});const topCo=Object.entries(byCo).sort((a,b)=>b[1]-a[1])[0];
-  const late=yv.slice().sort((a,b)=>b.time.localeCompare(a.time))[0];
+  const late=yv.filter(v=>v.time).sort((a,b)=>b.time.localeCompare(a.time))[0];
   const wd=[0,0,0,0,0,0,0];yv.forEach(v=>wd[new Date(v.date+"T00:00").getDay()]++);const topW="日月火水木金土"[wd.indexOf(Math.max(...wd))];
   const it=(l,v,s,c)=>`<div class="yr-i"><span>${l}</span><b${c?` style="color:${c}"`:""}>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
-  return `<div class="card num yr"><h3>${y}年の振り返り${td.startsWith(y)?`<small>（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）</small>`:""}</h3>
+  return `<div class="card num yr"><h3>${y}年の振り返り${td.startsWith(y)?`<small>（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）</small>`:""}${nav}</h3>
     <div class="yr-big"><div><span>施術した時間</span><b>${Math.round(mins/60).toLocaleString("ja-JP")}時間</b></div><div><span>施術した人数（のべ）</span><b>${yv.length}人</b></div></div>
     <div class="yr-g">
       ${it("売上",yen(sales),"1日平均 "+yen(Math.round(sales/wdays.length)))}

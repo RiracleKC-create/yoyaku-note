@@ -551,6 +551,7 @@ header.top,#v-list .monthbar,#v-time .tsticky,#v-stats .monthbar{box-shadow:-12p
 .tl .st.sxo{background:color-mix(in srgb,var(--c-shimei) 22%,transparent)}
 .stay-edit .st.on.sxo{background:color-mix(in srgb,var(--c-shimei) 45%,transparent)}
 details.sxd{margin-top:6px}details.sxd summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
+.ivchips{}.ivsw{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}.ivsw button{padding:6px 12px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--panel);color:var(--ink);font-size:13px;cursor:pointer}.ivsw button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .sxrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--c-shimei) 10%,var(--panel))}
 .sxrow select{font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--panel);color:var(--ink)}
 .stay-edit .st.on{background:color-mix(in srgb,var(--stay) 40%,transparent)}
@@ -749,6 +750,9 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <span class="lbl">オプション（複数選択OK）</span>
       <div class="chips" id="optChips"></div>
       <div class="gap"></div>
+      <span class="lbl">このあとの間（インターバル）</span>
+      <div class="chips" id="ivChips"></div>
+      <div class="gap"></div>
       <label class="lbl" for="fPrice">料金（指名料込み）</label>
       <input class="fld num" id="fPrice" inputmode="numeric" placeholder="会員価格・キャンペーン価格をそのまま入力">
       <div class="total-line"><span id="feeLine">合計</span><strong class="num" id="fTotal">¥0</strong></div>
@@ -932,6 +936,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>月の合計と月の収入、件数・指名率・1件平均など。</li>
       <li>指名施術時間と指名時間率（施術時間のうち指名の割合）。</li>
       <li>入店時間を入れた月は、入店時間・稼働率（施術時間÷入店時間）・入店1時間あたりの売上と収入。</li>
+      <li><b>稼働率（間を含む）</b>：施術と施術のあいだの「間」（5・10・15分）も働いた時間として数えた稼働率です。予約がすき間なく入れば100％になります。間の長さは、予約ごとに入力画面の「このあとの間」で5・10・15分から選べます。</li>
       <li><b>指名のみの時間</b>：その時間があった日数・時間、その時間の指名件数と収入、1時間あたりの収入。次の日の売上と、ほかの出勤日の売上（どちらも1日の平均）も並べて出ます。</li>
       <li>優待手数料率の見込み：3か月ごとの実績（総施術売上・休日施術売上・指名施術時間・累積施術時間・開店閉店業務の回数など）から、次の期間のシステム利用料率を見込みます。期間の途中は「このペースなら」の見込みも出ます。累積施術時間・時間枠加算・店舗施術売上は、りらくるのマイページを見て入力してください。りらくるの「指定日」は⑤で入れると、②の休日売上にも入り、入店時間の記録で6時間以上入れているかも確認できます。開店・閉店業務は、入力画面で一緒に行った人数を選べます（選ばないときは金額から判断します）。</li>
       <li>引かれる金額と収入、付随業務、組み合わせ別、メニュー別、オプション、曜日別（出勤日数・件数・売上・収入・1日平均）、日別の売上。</li>
@@ -1487,8 +1492,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=122; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=123; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:123,date:"12月17日",items:["集計タブに「稼働率（間を含む）」を足しました。施術と施術のあいだの間も働いた時間として数えるので、予約がすき間なく入れば100％になります。","予約ごとに、このあとの間（インターバル）を5分・10分・15分から選べるようにしました。入力画面のオプションの下にあります。選ばなければ、いつもどおり設定のインターバルです。"]},
   {n:122,date:"12月16日",items:["精算書PDFの取り込みで、1ページ目の「システム利用料」から月ごとのシステム利用料率を出して入れるようにしました。「報酬調整額」も読み取りやすくしました。これで取り込んだ月の収入が、精算書の精算金額に近くなります。","前に取り込んだ月は、同じPDFをもう一度選んで「この内容で取り込む」を押すと、率と報酬調整額だけが入ります（記録が2つになることはありません）。"]},
   {n:121,date:"12月15日",items:["「1年の振り返り」に収入の欄を足しました（月の収入と同じ計算で、1日平均も出ます）。記録が2年分以上あるときは、見出しの横の「‹ ›」でほかの年の振り返りも見られます。"]},
   {n:120,date:"12月14日",items:["指名だけを受ける時間を記録できるようにしました。時間タブの日の表示で「入店時間」を押すと出る「指名のみの時間」で、始まりの時刻を選んでください。集計タブに「指名のみの時間」が出て、その時間の収入や、次の日の売上が見られます。"]},
@@ -1750,6 +1756,11 @@ function psMemberHtml(no,note){
   if(memberNeedsOK())return `${esc(no)}<br><span class="miss" style="font-size:12px">同じ番号のお客様がいます。下で選んでください</span>`;
   const isNew=whos.length>0&&!whos.includes(fWho);
   return `${esc(whos.length||fWho>1?keyLabel(ckOf(no,fWho)):no)}${isNew?`<br><small>別のお客様として新しく登録します</small><input class="fld" id="psFeat" placeholder="特徴（例：30代・眼鏡）※あとからでもOK" value="${esc(newFeatDraft)}" style="margin-top:4px;padding:6px 8px;font-size:13px">`:(note?`<br><small>📌 ${esc(note)}</small>`:"")}${whos.length&&memberOK?` <button type="button" class="chip" data-psw="redo" style="padding:1px 10px;font-size:12px">選び直す</button>`:""}`}
+// このあとの間（インターバル）：予約ごとに5・10・15分。何も選ばなければ設定のインターバル
+let fIv=null;
+function renderIv(){const cur=fIv!=null?fIv:(settings.interval||0);
+  $("ivChips").innerHTML=[5,10,15].map(m=>`<button type="button" class="chip" data-m="${m}" aria-pressed="${cur===m}">${m}分${m===(settings.interval||0)?"（いつも）":""}</button>`).join("");
+  $("ivChips").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const m=Number(b.dataset.m);fIv=m===(settings.interval||0)?null:m;renderIv()}))}
 function renderOpts(){
   $("optChips").innerHTML=OPTS.map(o=>`<button type="button" class="chip" data-k="${o.k}" aria-pressed="${fOpts.includes(o.k)}">${o.name}</button>`).join("");
   $("optChips").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
@@ -1920,7 +1931,7 @@ function resetForm(){
   editingId=null;memberOK="";fWho=1;newFeatDraft="";
   $("fDate").value=bizToday();setTime(roundedNow());
   sideDraft={};cancelArmed=null;
-  $("fMember").value="";parts={H:0,A:0,F:0,T:0};legacyCourse="";editFee=null;$("fPrice").value="";$("fMemo").value="";fOpts=[];renderOpts();
+  $("fMember").value="";parts={H:0,A:0,F:0,T:0};legacyCourse="";editFee=null;$("fPrice").value="";$("fMemo").value="";fOpts=[];renderOpts();fIv=null;renderIv();
   setType("free",false);setSex("");renderSideCard();renderChips();renderMemberHint();updateTotal();
   editCancel=false;$("cxEditNote").hidden=true;
   $("saveBtn").textContent="記録を保存";$("editBtns").hidden=true;disarmDelete();
@@ -1929,7 +1940,7 @@ function loadForm(v){
   editingId=v.id;fWho=v.who>1?v.who:1;memberOK=ck(v);
   $("fDate").value=v.date;setTime(v.time);$("fMember").value=v.member||"";
   parts={H:0,A:0,F:0,T:0};(v.parts||[]).forEach(x=>{parts[x.k]=x.m});legacyCourse=v.parts&&v.parts.length?"":(v.course||"");
-  $("fPrice").value=(isEtc(v)?v.etcAmt:total(v))||"";editFee=v.type!=="free"?(v.fee||0):null;$("fMemo").value=v.memo||"";fOpts=[...(v.opts||[])];renderOpts();
+  $("fPrice").value=(isEtc(v)?v.etcAmt:total(v))||"";editFee=v.type!=="free"?(v.fee||0):null;$("fMemo").value=v.memo||"";fOpts=[...(v.opts||[])];renderOpts();fIv=typeof v.iv==="number"?v.iv:null;renderIv();
   setType(v.type,false);setSex(v.sex);renderSideCard();
   renderChips();renderMemberHint();updateTotal();
   editCancel=!!v.cancel;$("cxEditNote").hidden=!editCancel;
@@ -1954,6 +1965,7 @@ $("saveBtn").addEventListener("click",async()=>{
     parts:PARTS.filter(p=>parts[p.k]).map(p=>({k:p.k,m:parts[p.k]})),
     price:toInt($("fPrice").value),fee:currentFee(),extra:0,incl:true,
     opts:[...fOpts],memo:$("fMemo").value.trim(),updatedAt:Date.now()};
+  if(fIv!=null&&fIv!==(settings.interval||0))v.iv=fIv;
   if(v.type==="etc"){const a=toInt($("fPrice").value);v.price=0;v.fee=0;v.opts=[];if(a)v.etcAmt=a}
   if(editingId&&editCancel)v.cancel=true;
   const wasEdit=!!editingId,nf=newFeatDraft.trim();
@@ -2396,7 +2408,7 @@ $("lNext").addEventListener("click",()=>{listMonth=shiftMonth(listMonth,1);rende
 
 /* ---------- time ---------- */
 const PX=56;
-function ivMin(v){return v.cancel||isEtc(v)?0:(settings.interval||0)}
+function ivMin(v){return v.cancel||isEtc(v)?0:(typeof v.iv==="number"?v.iv:(settings.interval||0))}
 function hm(m){return Math.floor(m/60)+":"+pad(m%60)}
 function startMin(v){if(!v.time)return null;const [h,m]=v.time.split(":").map(Number);return h*60+m}
 function weekStart(dk){const d=new Date(dk+"T00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return dateKey(d)}
@@ -3403,7 +3415,7 @@ function renderStats(){
         ${(()=>{const td=bizToday(),cur=td.startsWith(statsMonth),endK=cur?td:statsMonth+"-31";
           const sm=stayMinRange(statsMonth+"-01",endK);if(!sm)return "";if(hasFut&&statsScope!=="td")return `<div class="kv-note">入店時間・稼働率・入店1時間あたりの売上と収入は、まだ入店していない先の予約があるので「今日まで」で見られます。</div>`;const uv=mv.filter(v=>v.date<=endK);const t=uv.reduce((a,v)=>a+(vMin(v)||0),0);
           const lb=cur&&hasFut&&statsScope!=="td"?`<small style="font-weight:400">（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）</small>`:"";
-          return `<div><span>入店時間${lb}</span><b>${stayHours(sm)}</b></div><div><span>稼働率${lb}</span><b>${Math.round(t/sm*1000)/10}%</b></div><div><span>入店1時間あたり売上${lb}</span><b>${yen(Math.round(uv.reduce((a,v)=>a+total(v),0)/(sm/60)))}</b></div><div><span>入店1時間あたり収入${lb}</span><b>${yen(Math.round(calcNet(uv).net/(sm/60)))}</b></div>`})()}
+          return `<div><span>入店時間${lb}</span><b>${stayHours(sm)}</b></div><div><span>稼働率${lb}</span><b>${Math.round(t/sm*1000)/10}%</b></div><div><span>稼働率（間を含む）${lb}</span><b>${Math.min(100,Math.round((t+uv.filter(v=>vMin(v)).reduce((a,v)=>a+ivMin(v),0))/sm*1000)/10)}%</b></div><div><span>入店1時間あたり売上${lb}</span><b>${yen(Math.round(uv.reduce((a,v)=>a+total(v),0)/(sm/60)))}</b></div><div><span>入店1時間あたり収入${lb}</span><b>${yen(Math.round(calcNet(uv).net/(sm/60)))}</b></div>`})()}
         <div><span>男性指名</span><b>${cnt("gm").length}件</b></div>
         <div><span>女性指名</span><b>${cnt("gf").length}件</b></div>
         <div><span>フリー</span><b>${cnt("free").length}件</b></div>

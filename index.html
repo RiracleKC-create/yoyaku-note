@@ -1077,6 +1077,11 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <input class="fld num" id="setIv" inputmode="numeric" placeholder="10">
       <p class="note">施術が終わってから次の施術までの時間です。時間タブで、施術の後ろに薄い色で表示します。</p>
     </div>
+    <div class="card">
+      <label class="lbl" for="setStores">ほかの店舗（ほかの店舗でも働くときだけ）</label>
+      <input class="fld" id="setStores" placeholder="例：〇〇店">
+      <p class="note">いつもの店舗のほかに働く店舗の名前を入れると、時間タブの日の表示で「この日の店舗」を選べるようになり、集計タブに店舗ごとの数字が出ます。2つ以上あるときは「、」で区切ってください。使わなければ空のままで大丈夫です。</p>
+    </div>
     <button class="btn" id="saveSettings">設定を保存</button>
     <div class="gap"></div>
     <div class="card" id="settleCard">
@@ -1195,6 +1200,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>押したまま指をなぞると、続けて選べます。色の付いた枠から始めると、なぞった枠をまとめて消せます。画面の上下のはしまでなぞると、自動でスクロールしながら続けられます。</li>
       <li>入力中に表を上下に動かすときは、左の時刻のところを触って動かしてください。</li>
       <li>終わったら「完了」を押してください。</li>
+      <li>ほかの店舗でも働く人は、⚙設定の「ほかの店舗」に店舗名を入れると、日の表示に「この日の店舗」が出ます。その日に働いた店舗を選んでおくと、集計タブで店舗ごとの数字が見られます。昼はほかの店舗、夜はいつもの店舗のように1日で2つの店舗で働いた日は、横の「○時まで」で切り替えの時刻を選んでください。</li>
       <li>指名だけを受ける時間がある日は、上の「指名のみの時間」で始まりの時刻を選んでください。その時刻から後の枠の色が変わり、集計タブでその時間の収入が見られます。</li>
     </ul>
     <button class="btn" id="spOk" style="margin-top:10px">OK</button>
@@ -1251,7 +1257,7 @@ function toInt(v){const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isN
 // マイナスも使える整数（報酬調整額など）
 function sInt(v){const t=String(v??"").trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return (/^[-−－ー‐]/.test(t)?-1:1)*toInt(t)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?(o.pm440&&toInt(o.optPm)===440?330:toInt(o.optPm)):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[],navi:(o.navi&&typeof o.navi==="object")?o.navi:null,commute:(o.commute&&typeof o.commute==="object")?o.commute:null,fixed:Array.isArray(o.fixed)?o.fixed:[],rk:(o.rk&&typeof o.rk==="object")?o.rk:{},taxEst:(o.taxEst&&typeof o.taxEst==="object")?o.taxEst:{}};return r}
+function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?(o.pm440&&toInt(o.optPm)===440?330:toInt(o.optPm)):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[],navi:(o.navi&&typeof o.navi==="object")?o.navi:null,commute:(o.commute&&typeof o.commute==="object")?o.commute:null,fixed:Array.isArray(o.fixed)?o.fixed:[],rk:(o.rk&&typeof o.rk==="object")?o.rk:{},taxEst:(o.taxEst&&typeof o.taxEst==="object")?o.taxEst:{},impRates:(o.impRates&&typeof o.impRates==="object")?o.impRates:{},stores:Array.isArray(o.stores)?o.stores.filter(x=>typeof x==="string"&&x.trim()).slice(0,5):[]};return r}
 settings=mergeSettings({});
 // キャンセルした予約は売上・件数・施術時間・収入に含めない
 function live(list){return list.filter(v=>!v.cancel&&!isEtc(v))}
@@ -1317,7 +1323,7 @@ const SIDES=[{k:"open",name:"開店業務",short:"開店"},{k:"close",name:"閉�
 function dayOf(dk){const d=days[dk]||{};const r={};
   if(d.side&&!("open" in d)&&!("close" in d))r.open=d.sideAmt||0;
   SIDES.forEach(x=>{if(typeof d[x.k]==="number")r[x.k]=d[x.k];if(typeof d[x.k+"N"]==="number"&&typeof r[x.k]==="number")r[x.k+"N"]=d[x.k+"N"]});
-  if(Array.isArray(d.stay)&&d.stay.length){r.stay=d.stay.slice();if(d.ss===30)r.ss=30}if(typeof d.sx==="number")r.sx=d.sx;return r}
+  if(Array.isArray(d.stay)&&d.stay.length){r.stay=d.stay.slice();if(d.ss===30)r.ss=30}if(typeof d.sx==="number")r.sx=d.sx;if(typeof d.store==="string"&&d.store){r.store=d.store;if(typeof d.storeTo==="number")r.storeTo=d.storeTo}return r}
 // 入店時間（30分の枠の開始「分」を並べたもの。例：18:00→1080、18:30→1110、25:00→1500）
 // ss:30 の付いていない日は以前の1時間枠のデータ：その時間の1時間（30分枠2つ）として扱う
 const SLOT=30;
@@ -1492,8 +1498,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=123; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=124; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:124,date:"12月25日",items:["ほかの店舗でも働く人向けに、店舗ごとの集計を足しました。⚙設定の「ほかの店舗」に店舗名を入れると、時間タブの日の表示で「この日の店舗」を選べます。1日で2つの店舗で働いた日は「○時まで」で切り替えの時刻も選べます。集計タブに、店舗ごとの日数・件数・売上・収入・1時間あたりの収入が出ます。使わない人には何も変わりません。"]},
   {n:123,date:"12月17日",items:["集計タブに「稼働率（間を含む）」を足しました。施術と施術のあいだの間も働いた時間として数えるので、予約がすき間なく入れば100％になります。","予約ごとに、このあとの間（インターバル）を5分・10分・15分から選べるようにしました。入力画面のオプションの下にあります。選ばなければ、いつもどおり設定のインターバルです。"]},
   {n:122,date:"12月16日",items:["精算書PDFの取り込みで、1ページ目の「システム利用料」から月ごとのシステム利用料率を出して入れるようにしました。「報酬調整額」も読み取りやすくしました。これで取り込んだ月の収入が、精算書の精算金額に近くなります。","前に取り込んだ月は、同じPDFをもう一度選んで「この内容で取り込む」を押すと、率と報酬調整額だけが入ります（記録が2つになることはありません）。"]},
   {n:121,date:"12月15日",items:["「1年の振り返り」に収入の欄を足しました（月の収入と同じ計算で、1日平均も出ます）。記録が2年分以上あるときは、見出しの横の「‹ ›」でほかの年の振り返りも見られます。"]},
@@ -1665,6 +1672,18 @@ function renderHeader(){
 /* ---------- input form ---------- */
 const TYPES={shimei:"指名",gm:"男性指名",gf:"女性指名",free:"フリー",etc:"その他"};
 function isEtc(v){return v.type==="etc"}
+// 店舗ごと：時間タブで「この日の店舗」を選んだ日をその店舗、ほかはいつもの店舗として集計
+function storeOfVisit(v){const d=days[v.date];if(!d||!d.store)return "";const s0=startMin(v);if(typeof d.storeTo==="number"&&s0!==null&&s0>=d.storeTo)return "";return d.store}
+function storeCard(mk,cut){
+  const sd=Object.keys(days).filter(dk=>dk.startsWith(mk)&&days[dk].store&&(!cut||dk<=cut));if(!sd.length)return "";
+  const td=bizToday(),end=cut||(td.startsWith(mk)?td:mk+"-31"),g={},st={},dd={};
+  const add=(k,dk)=>{(dd[k]=dd[k]||new Set()).add(dk);g[k]=g[k]||[];st[k]=st[k]||0};
+  live(visits.filter(v=>v.date.startsWith(mk)&&v.date<=end&&!isEtc(v))).forEach(v=>{const k=storeOfVisit(v);add(k,v.date);g[k].push(v)});
+  Object.keys(days).filter(dk=>dk.startsWith(mk)&&dk<=end).forEach(dk=>{const d=days[dk];staySlots(dk).forEach(m=>{const k=d.store&&!(typeof d.storeTo==="number"&&m>=d.storeTo)?d.store:"";add(k,dk);st[k]+=SLOT})});
+  const ks=Object.keys(g).sort((a,b)=>a===""?-1:b===""?1:a.localeCompare(b));
+  const rows=ks.map(k=>{const vs=g[k],stay=st[k],net=vs.length?calcNet(vs).net:0;
+    return `<tr><td><b>${k?esc(k):"いつもの店舗"}</b><br><small style="color:var(--sub)">${dd[k].size}日・${vs.length}件（指名 ${vs.filter(v=>v.type==="shimei").length}件）${stay?"・入店 "+stayHours(stay):""}</small></td><td>${yen(vs.reduce((a,v)=>a+total(v),0))}<br><small style="color:var(--ok)">収入 ${yen(net)}${stay?"・1時間 "+yen(Math.round(net/(stay/60))):""}</small></td></tr>`}).join("");
+  return `<div class="card num"><h3>店舗ごと</h3><table class="brk">${rows}</table><p class="note">時間タブの日の表示で「この日の店舗」を選んだ日を、その店舗として集計しています。「○時まで」を選んだ日は、その時刻より前に始まった施術と入店時間がその店舗、あとはいつもの店舗です（1日で両方の店舗に1日ずつ数えます）。収入は付随業務などを含まない、施術の分だけです。</p></div>`}
 // 指名のみの時間：その日の「指名のみ」の時刻から後の入店時間と、その時間に始まった施術
 function nextKey(dk){const d=new Date(dk+"T00:00");d.setDate(d.getDate()+1);return dateKey(d)}
 function sxCard(mk,cut){
@@ -2434,7 +2453,7 @@ function renderTime(){
   const worked=dl.reduce((a,x)=>a+(x.e-x.s),0);
   const st=sideText(timeDay);
   const sl=staySlots(timeDay);
-  $("tSum").innerHTML=(sl.length?`<b class="stx">入店 ${stayMinDay(timeDay)}分（${stayRanges(timeDay)}）${typeof dayOf(timeDay).sx==="number"?"・指名のみ "+hm(dayOf(timeDay).sx)+"〜":""}・稼働率 ${Math.round(worked/stayMinDay(timeDay)*1000)/10}%</b>　`:"")+esc((dl.length?`施術 ${hmText(worked)}（指名 ${hmText(shMin(dl.map(x=>x.v)))}）・${yen(dl.reduce((a,x)=>a+total(x.v),0))}（収入 ${yen(calcNet(dl.map(x=>x.v)).net)}）`:"")+(cxDay?"　キャンセル "+cxDay+"件":"")+(etcDay?"　その他 "+etcDay+"件"+((m=>m?"（"+yen(m)+"）":"")(dv.filter(x=>isEtc(x.v)&&!x.v.cancel).reduce((t,x)=>t+(x.v.etcAmt||0),0))):"")+(st?"　"+st:""));
+  $("tSum").innerHTML=(sl.length?`<b class="stx">入店 ${stayMinDay(timeDay)}分（${stayRanges(timeDay)}）${typeof dayOf(timeDay).sx==="number"?"・指名のみ "+hm(dayOf(timeDay).sx)+"〜":""}${dayOf(timeDay).store?"・"+esc(dayOf(timeDay).store)+(typeof dayOf(timeDay).storeTo==="number"?"（"+hm(dayOf(timeDay).storeTo)+"まで）":""):""}・稼働率 ${Math.round(worked/stayMinDay(timeDay)*1000)/10}%</b>　`:"")+esc((dl.length?`施術 ${hmText(worked)}（指名 ${hmText(shMin(dl.map(x=>x.v)))}）・${yen(dl.reduce((a,x)=>a+total(x.v),0))}（収入 ${yen(calcNet(dl.map(x=>x.v)).net)}）`:"")+(cxDay?"　キャンセル "+cxDay+"件":"")+(etcDay?"　その他 "+etcDay+"件"+((m=>m?"（"+yen(m)+"）":"")(dv.filter(x=>isEtc(x.v)&&!x.v.cancel).reduce((t,x)=>t+(x.v.etcAmt||0),0))):"")+(st?"　"+st:""));
   let h0=OPEN_H,h1=CLOSE_H;
   sl.forEach(m=>{h0=Math.min(h0,Math.floor(m/60));h1=Math.max(h1,Math.ceil((m+SLOT)/60))});
   dv.forEach(x=>{x.ie=x.e+ivMin(x.v);h0=Math.min(h0,Math.floor(x.s/60));h1=Math.max(h1,Math.ceil(x.ie/60))});
@@ -2454,9 +2473,14 @@ function renderTime(){
   });
   html+="</div>";
   if(!dv.length&&!sl.length&&!stayEdit)html=`<div class="empty" style="padding:10px 0">この日の記録はありません。<br><small>時間の表をダブルタップすると、その時刻で記録を入れられます。「入店時間」を押すと、入店した時間を入れられます。</small></div>`+html;
+  if((settings.stores||[]).length){const cs=dayOf(timeDay).store||"";const list=[...settings.stores];if(cs&&!list.includes(cs))list.push(cs);
+    const ct=dayOf(timeDay).storeTo;let to=`<option value="">一日中</option>`;for(let m=10*60;m<=26*60;m+=30)to+=`<option value="${m}"${ct===m?" selected":""}>${hm(m)}まで</option>`;
+    html=`<div class="sxrow strow"><span>この日の店舗</span><select id="stSel" aria-label="この日の店舗"><option value="">いつもの店舗</option>${list.map(x=>`<option value="${esc(x)}"${x===cs?" selected":""}>${esc(x)}</option>`).join("")}</select>${cs?`<select id="stTo" aria-label="その店舗で働いた時間">${to}</select>${typeof ct==="number"?`<small>（そのあとはいつもの店舗）</small>`:""}`:""}</div>`+html}
   if(stayEdit){const cur=dayOf(timeDay).sx;let op=`<option value="">なし</option>`;for(let m=16*60;m<=26*60+30;m+=30)op+=`<option value="${m}"${cur===m?" selected":""}>${hm(m)}</option>`;
     html=`<div class="sxrow"><span>指名のみの時間</span><select id="sxSel" aria-label="指名のみの時間の始まり">${op}</select><span>から</span></div>`+html}
   $("tlBody").innerHTML=html;
+  {const sel=$("stSel");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value)d.store=sel.value;else{delete d.store;delete d.storeTo}await saveDay(timeDay,d)})}
+  {const sel=$("stTo");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value==="")delete d.storeTo;else d.storeTo=Number(sel.value);await saveDay(timeDay,d)})}
   {const sel=$("sxSel");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value==="")delete d.sx;else d.sx=Number(sel.value);await saveDay(timeDay,d)})}
   $("tlBody").querySelectorAll(".blk").forEach(b=>{b.addEventListener("click",e=>{if(dragEndAt&&Date.now()-dragEndAt<400){e.preventDefault();return}const v=visits.find(x=>x.id===b.dataset.id);if(v)showDetail(v)});
     if(!stayEdit)attachDrag(b,h0)});
@@ -3469,6 +3493,7 @@ function renderStats(){
     ${rkCard(statsMonth)}
     ${sideCard}
     ${sxCard(statsMonth,cut)}
+    ${storeCard(statsMonth,cut)}
     <div class="card num">
       <h3>組み合わせ別</h3>
       <table class="brk">${Object.entries(byCourse).sort((a,b)=>b[1].s-a[1].s).map(([k,o])=>`<tr><td>${esc(k)}　${o.n}件</td><td>${yen(o.s)}</td></tr>`).join("")}</table>
@@ -3707,9 +3732,9 @@ $("addRate").addEventListener("click",()=>{
 });
 function renderSettings(){$("setFee").value=settings.shimeiFee;$("setGm").value=settings.gmFee||"";$("setGf").value=settings.gfFee||"";$("setOpen").value=settings.openAmt||"";$("setClose").value=settings.closeAmt||"";draftRates=Object.entries(settings.sysRates||{}).sort().map(([m,r])=>({m,r}));
   if(!draftRates.length)draftRates=[{m:bizToday().slice(0,7),r:settings.sysRate||""}];
-  drawRates();$("setFac").value=settings.facRate;$("setMat").value=settings.matRate;$("setIv").value=settings.interval;$("setOptPm").value=settings.optPm;$("setOptCpm").value=settings.optCpm;$("setOptPf").value=settings.optPf;$("setOptPs").value=settings.optPs;$("setRisk").value=settings.riskFee}
+  drawRates();$("setFac").value=settings.facRate;$("setMat").value=settings.matRate;$("setIv").value=settings.interval;$("setStores").value=(settings.stores||[]).join("、");$("setOptPm").value=settings.optPm;$("setOptCpm").value=settings.optCpm;$("setOptPf").value=settings.optPf;$("setOptPs").value=settings.optPs;$("setRisk").value=settings.riskFee}
 $("saveSettings").addEventListener("click",async()=>{
-  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[],navi:settings.navi||null,commute:settings.commute||null,fixed:settings.fixed||[],rk:settings.rk||{},taxEst:settings.taxEst||{},impRates:settings.impRates||{}};
+  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[],navi:settings.navi||null,commute:settings.commute||null,fixed:settings.fixed||[],rk:settings.rk||{},taxEst:settings.taxEst||{},impRates:settings.impRates||{},stores:[...new Set($("setStores").value.split(/[,、，\n]/).map(x=>x.trim()).filter(Boolean))].slice(0,5)};
   await saveSettingsData();toast("設定を保存しました（指名料 "+yen(settings.shimeiFee)+"）");show("input");
 });
 // ファイル保存：Claude上ではdownloads機能、単体アプリでは通常のダウンロード

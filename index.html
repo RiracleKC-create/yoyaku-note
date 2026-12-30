@@ -371,6 +371,7 @@ h3{font-size:15px;margin:0 0 10px}
 #firstPop .fp-lead{margin:0 0 12px;font-size:14px}#firstPop .fp-q{font-size:13px;font-weight:700;color:var(--sub);margin:12px 0 6px}
 #firstPop .fp-chips{display:flex;gap:8px;flex-wrap:wrap}#firstPop .fp-chips .chip{padding:10px 18px;font-size:16px}#firstPop #fpDateIn{margin-top:8px}
 #firstPop .fp-btns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:18px}#firstPop .fp-btns .btn{padding:13px 0}#firstPop .fp-btns .btn:disabled{opacity:.4}
+#nyPop{position:fixed;inset:0;z-index:72}#nyPop .bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}#nyPop .card2{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);max-height:92%;overflow:auto;background:var(--panel);border-radius:18px;padding:14px;max-width:340px;margin:0 auto;box-shadow:0 10px 32px rgba(0,0,0,.35);animation:nyIn .5s ease-out}#nyPop .ny-card{display:block;width:100%;height:auto;max-height:58vh;margin:0 auto}#nyPop .ny-msg{font-size:13px;line-height:1.7;margin:12px 4px 4px}#nyPop .btn-row{justify-content:center;margin-top:10px}#nyPop .btn-row .btn{flex:1;width:100%;white-space:nowrap;background:#c62828;border-color:#c62828;color:#fff}@keyframes nyIn{from{opacity:0;transform:translateY(-46%) scale(.94)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 #news,#bkRemind,#stRemind,#stayPop,#firstPop,#rkNotice{position:fixed;inset:0;z-index:70}
 #news .bg,#bkRemind .bg,#stRemind .bg,#stayPop .bg,#rkNotice .bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 #news .card2,#bkRemind .card2,#stRemind .card2,#stayPop .card2,#rkNotice .card2{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);max-height:80%;overflow:auto;background:var(--panel);border-radius:18px;padding:18px;max-width:520px;margin:0 auto;box-shadow:0 8px 28px rgba(0,0,0,.25)}
@@ -1153,6 +1154,37 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="+">＋</button>
       <button type="button" data-k="0">0</button><button type="button" data-k="00">00</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=">＝</button>
     </div>
+  </div>
+</div>
+<div id="nyPop" hidden>
+  <div class="bg"></div>
+  <div class="card2" role="dialog" aria-modal="true" aria-label="新年のごあいさつ">
+    <svg class="ny-card" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="nySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ec"/><stop offset="1" stop-color="#fde9d2"/></linearGradient>
+        <radialGradient id="nySun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8453c"/><stop offset="1" stop-color="#c62828"/></radialGradient>
+        <pattern id="nyWave" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12a12 12 0 0 1 24 0" fill="none" stroke="#d4a646" stroke-width="1.4"/><path d="M4 12a8 8 0 0 1 16 0" fill="none" stroke="#d4a646" stroke-width="1"/></pattern>
+        <g id="nyUme"><circle r="5.2" cx="0" cy="-6"/><circle r="5.2" cx="5.7" cy="-1.9"/><circle r="5.2" cx="3.5" cy="4.9"/><circle r="5.2" cx="-3.5" cy="4.9"/><circle r="5.2" cx="-5.7" cy="-1.9"/></g>
+      </defs>
+      <rect width="300" height="420" rx="14" fill="url(#nySky)"/>
+      <rect x="8" y="8" width="284" height="404" rx="10" fill="none" stroke="#c9a14a" stroke-width="2"/>
+      <rect x="13" y="13" width="274" height="394" rx="7" fill="none" stroke="#c9a14a" stroke-width=".8"/>
+      <circle cx="96" cy="150" r="58" fill="url(#nySun)"/>
+      <path d="M14 300 L92 222 L118 246 L146 214 L232 300 Z" fill="#f1d9b5"/>
+      <path d="M92 222 L104 234 L98 238 L92 232 L86 238 L80 236 Z M146 214 L160 228 L152 232 L146 226 L140 232 L134 230 Z" fill="#fff"/>
+      <path d="M14 300 H286 V392 a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 Z" fill="url(#nyWave)" opacity=".8"/>
+      <path d="M40 330 C70 318 92 306 120 300 M64 323 C66 310 60 300 54 294 M96 309 C104 298 104 290 100 282" fill="none" stroke="#6d4c3d" stroke-width="3.2" stroke-linecap="round"/>
+      <g fill="#e91e63" opacity=".92"><use href="#nyUme" x="54" y="292"/><use href="#nyUme" x="100" y="280"/><use href="#nyUme" x="122" y="300"/><use href="#nyUme" x="40" y="330"/></g>
+      <g fill="#fff59d"><circle cx="54" cy="292" r="2"/><circle cx="100" cy="280" r="2"/><circle cx="122" cy="300" r="2"/><circle cx="40" cy="330" r="2"/></g>
+      <g fill="#c62828" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-weight="700" font-size="44" text-anchor="middle">
+        <text x="236" y="80">謹</text><text x="236" y="134">賀</text><text x="236" y="188">新</text><text x="236" y="242">年</text>
+      </g>
+      <text id="nyEra" x="236" y="282" fill="#8a6d2f" font-family="serif" font-size="13" text-anchor="middle"></text>
+      <rect x="90" y="366" width="120" height="26" rx="13" fill="#fffaf2" opacity=".95"/>
+      <text id="nyYearSvg" x="150" y="384" fill="#8a6d2f" font-family="serif" font-size="15" letter-spacing="4" text-anchor="middle"></text>
+    </svg>
+    <p class="ny-msg">旧年中は予約ノートをお使いいただき、ありがとうございました。今年も、毎日の記録と振り返りをお手伝いします。お体に気をつけて、よい一年をお過ごしください。</p>
+    <div class="btn-row"><button class="btn" id="nyClose">今年もよろしくお願いします</button></div>
   </div>
 </div>
 <div id="news" hidden>
@@ -3880,7 +3912,14 @@ function rkClose(mark){if(rkCur){if(mark){const l=rkSeenList();l.push(rkCur.id);
   $("rkNotice").hidden=true;setTimeout(nextRemind,300)}
 $("rkOk").addEventListener("click",()=>rkClose(true));$("rkLater").addEventListener("click",()=>rkClose(false));$("rkNotice").querySelector(".bg").addEventListener("click",()=>rkClose(false));
 // お知らせ → りらくルームのお知らせ → バックアップ → 売上の確定 の順に、ひとつずつ出す
-function nextRemind(){if(!$("news").hidden||!$("rkNotice").hidden||($("naviPop")&&!$("naviPop").hidden)||!$("bkRemind").hidden||!$("stRemind").hidden)return;if(maybeRkNotice())return;if(maybeBackupRemind())return;if(maybeSettleRemind())return;maybeNaviPop()}
+// お正月（1/1〜1/7）に、その年はじめて開いたとき1回だけ新年の挨拶を出す
+const NY_KEY=SEEN_KEY.replace("seenVer","nyYear");
+function maybeNewYear(){const d=new Date(),y=d.getFullYear();if(d.getMonth()!==0||d.getDate()>7)return false;
+  let got="";try{got=localStorage.getItem(NY_KEY)||""}catch(e){}if(got===String(y))return false;
+  const eto="子丑寅卯辰巳午未申酉戌亥"[((y-4)%12+12)%12],r=y-2018;$("nyEra").textContent="令和"+r+"年 "+eto+"年";$("nyYearSvg").textContent=y+" 元旦";$("nyPop").hidden=false;
+  const done=()=>{$("nyPop").hidden=true;try{localStorage.setItem(NY_KEY,String(y))}catch(e){}setTimeout(nextRemind,300)};
+  $("nyClose").onclick=done;$("nyPop").querySelector(".bg").onclick=done;return true}
+function nextRemind(){if(!$("nyPop").hidden||!$("news").hidden||!$("rkNotice").hidden||($("naviPop")&&!$("naviPop").hidden)||!$("bkRemind").hidden||!$("stRemind").hidden)return;if(maybeNewYear())return;if(maybeRkNotice())return;if(maybeBackupRemind())return;if(maybeSettleRemind())return;maybeNaviPop()}
 $("bkrNow").addEventListener("click",async()=>{if(await saveFile("予約ノート_バックアップ_"+dateKey(new Date())+".json",backupJSON(),"application/json"))markBackup()});
 $("bkrDone").addEventListener("click",()=>{markBackup();toast("今月のバックアップ済みにしました")});
 const bkLater=()=>{lsSet(BK_SNOOZE,bizToday());$("bkRemind").hidden=true;setTimeout(nextRemind,300)};

@@ -374,6 +374,19 @@ h3{font-size:15px;margin:0 0 10px}
 #news,#bkRemind,#stRemind,#stayPop,#firstPop,#rkNotice{position:fixed;inset:0;z-index:70}
 #news .bg,#bkRemind .bg,#stRemind .bg,#stayPop .bg,#rkNotice .bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 #news .card2,#bkRemind .card2,#stRemind .card2,#stayPop .card2,#rkNotice .card2{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);max-height:80%;overflow:auto;background:var(--panel);border-radius:18px;padding:18px;max-width:520px;margin:0 auto;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.card.stay-editing>.legend{display:none}
+#tplPop{position:fixed;inset:0;z-index:72}#tplPop .bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+#tplPop .sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:92%;display:flex;flex-direction:column;background:var(--panel);border-radius:18px 18px 0 0;padding:14px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+#tplPop h2{font-size:18px;margin:0 0 4px;text-align:center}.tpnote{font-size:12px;color:var(--sub);margin:0 0 8px;line-height:1.5}
+.tpgrid{flex:1;overflow:auto;display:grid;grid-template-columns:44px repeat(7,1fr);padding:0 4px 4px 0;overscroll-behavior:contain;border-radius:10px}
+.tpgrid .tph{position:sticky;top:0;z-index:1;text-align:center;font-size:13px;padding:4px 0;background:var(--panel);color:var(--sub)}.tpgrid .tph.sun{color:#e5484d}.tpgrid .tph.sat{color:#1d8fe1}
+.tpgrid .tpt{font-size:13px;color:var(--sub);text-align:right;padding-right:8px;background:color-mix(in srgb,var(--stay) 8%,transparent);height:17px;line-height:1;transform:translateY(-5px)}
+.tpgrid .tpc{height:17px;background:transparent;border:0;border-left:1px solid var(--line,#ddd);border-top:1px dashed color-mix(in srgb,var(--line,#ddd) 70%,transparent);touch-action:none;padding:0;border-radius:0}.tpgrid .tpc.hr{border-top:1px solid var(--line,#ddd)}.tpgrid .tpc.w0{border-right:1px solid var(--line,#ddd)}
+.tpgrid .tpc.on{background:color-mix(in srgb,var(--stay) 55%,transparent)}
+.tpmode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:0 0 6px}.tpmode .chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.tpgrid .tpc.on.sxo{background:color-mix(in srgb,var(--c-shimei) 45%,transparent)}
+.tptot{font-size:13px;margin:6px 2px 0;color:var(--ink)}.tptot small{color:var(--sub)}
+.tpbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tpfoot{display:flex;gap:10px}.tpfoot .btn2{flex:1;padding:12px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--bg);color:var(--ink);font-size:15px;font-weight:700}.tpfoot .btn2.pri{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #stayPop ul{margin:0 0 4px;padding-left:1.2em}#stayPop li{font-size:14px;line-height:1.6;margin:4px 0}
 #rkNotice .rkFrom{font-size:12px;color:var(--sub);margin:0 0 4px}#rkNotice .rkBody p{margin:0 0 10px;line-height:1.6}
 #news h2,#bkRemind h2,#stRemind h2,#stayPop h2,#rkNotice h2{font-size:18px;margin:0 0 10px}
@@ -548,8 +561,8 @@ header.top,#v-list .monthbar,#v-time .tsticky,#v-stats .monthbar{box-shadow:-12p
 .tl .st{z-index:0}
 .wk .st{z-index:0}
 .stay-edit .st{touch-action:none;background:transparent;border-top:1px dashed color-mix(in srgb,var(--stay) 35%,transparent);cursor:pointer;z-index:1}
-.tl .st.sxo{background:color-mix(in srgb,var(--c-shimei) 22%,transparent)}
-.stay-edit .st.on.sxo{background:color-mix(in srgb,var(--c-shimei) 45%,transparent)}
+#tlBody .tl .st.sxo,#tlBody .wk .st.sxo{background:color-mix(in srgb,var(--c-shimei) 28%,transparent)}
+#tlBody.stay-edit .st.on.sxo{background:color-mix(in srgb,var(--c-shimei) 50%,transparent)}
 details.sxd{margin-top:6px}details.sxd summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
 .ivchips{}.ivsw{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}.ivsw button{padding:6px 12px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--panel);color:var(--ink);font-size:13px;cursor:pointer}.ivsw button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .sxrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--c-shimei) 10%,var(--panel))}
@@ -1190,6 +1203,18 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
     <div class="fp-btns"><button type="button" class="btn ghost" id="fpLater">あとで</button><button type="button" class="btn" id="fpOk" disabled>OK</button></div>
   </div>
 </div>
+<div id="tplPop" hidden>
+  <div class="bg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tpTitle">
+    <h2 id="tpTitle">入店時間テンプレート</h2>
+    <p class="tpnote">1週間の入店時間のひな型を作って、表示している週に反映できます。枠を押すか、なぞって選びます（30分単位）。表を上下に動かすときは、左の時刻のところを触って動かしてください。</p>
+    <div class="tpmode"><span>なぞると</span><button type="button" class="chip" data-tpm="stay" aria-pressed="true">入店時間</button><button type="button" class="chip" data-tpm="sx" aria-pressed="false">指名のみの始まり</button></div>
+    <div class="tpgrid" id="tpGrid"></div>
+    <div class="tptot" id="tpTot"></div>
+    <div class="tpbtns"><button type="button" class="chip" id="tpLoad">この週の入店時間を読み込む</button><button type="button" class="chip" id="tpClear">すべて消す</button></div>
+    <div class="tpfoot"><button type="button" class="btn2" id="tpClose">閉じる</button><button type="button" class="btn2 pri" id="tpApply">反映する</button></div>
+  </div>
+</div>
 <div id="stayPop" hidden>
   <div class="bg"></div>
   <div class="card2" role="dialog" aria-modal="true" aria-labelledby="spTitle">
@@ -1200,6 +1225,7 @@ nav.tabs button[aria-current="page"]{color:var(--ink);font-weight:700}
       <li>押したまま指をなぞると、続けて選べます。色の付いた枠から始めると、なぞった枠をまとめて消せます。画面の上下のはしまでなぞると、自動でスクロールしながら続けられます。</li>
       <li>入力中に表を上下に動かすときは、左の時刻のところを触って動かしてください。</li>
       <li>終わったら「完了」を押してください。</li>
+      <li><b>テンプレ</b>：入店時間を入れている間は、上に「テンプレ」が出ます。「テンプレを作る・直す」を押すと、曜日×時間の表が出ます。いつもの入店時間をなぞって選び（「この週の入店時間を読み込む」でも作れます）、指名のみの時間がある曜日は「指名のみの始まり」に切り替えて始まりの枠を押します。「反映する」を押すと、表示している週の今日から先の日に、テンプレの入店時間と指名のみの時間が入ります（今日から先の日は入れ直し、過ぎた日は入店時間が空の日だけ）。次からは「この週に入れる」を押すだけです。</li>
       <li>ほかの店舗でも働く人は、⚙設定の「ほかの店舗」に店舗名を入れると、日の表示に「この日の店舗」が出ます。その日に働いた店舗を選んでおくと、集計タブで店舗ごとの数字が見られます。昼はほかの店舗、夜はいつもの店舗のように1日で2つの店舗で働いた日は、横の「○時まで」で切り替えの時刻を選んでください。</li>
       <li>指名だけを受ける時間がある日は、上の「指名のみの時間」で始まりの時刻を選んでください。その時刻から後の枠の色が変わり、集計タブでその時間の収入が見られます。</li>
     </ul>
@@ -1257,7 +1283,7 @@ function toInt(v){const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isN
 // マイナスも使える整数（報酬調整額など）
 function sInt(v){const t=String(v??"").trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return (/^[-−－ー‐]/.test(t)?-1:1)*toInt(t)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?(o.pm440&&toInt(o.optPm)===440?330:toInt(o.optPm)):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[],navi:(o.navi&&typeof o.navi==="object")?o.navi:null,commute:(o.commute&&typeof o.commute==="object")?o.commute:null,fixed:Array.isArray(o.fixed)?o.fixed:[],rk:(o.rk&&typeof o.rk==="object")?o.rk:{},taxEst:(o.taxEst&&typeof o.taxEst==="object")?o.taxEst:{},impRates:(o.impRates&&typeof o.impRates==="object")?o.impRates:{},stores:Array.isArray(o.stores)?o.stores.filter(x=>typeof x==="string"&&x.trim()).slice(0,5):[],ins:(o.ins&&typeof o.ins==="object")?o.ins:{}};return r}
+function mergeSettings(o){o=o||{};const r={shimeiFee:o.feeSet?toInt(o.shimeiFee):DEFAULT_SETTINGS.shimeiFee,feeSet:!!o.feeSet,gmFee:toInt(o.gmFee||0),gfFee:toInt(o.gfFee||0),openAmt:toInt(o.openAmt??o.sideAmt??0),closeAmt:toInt(o.closeAmt??o.sideAmt??0),sysRate:o.sysRate!=null&&o.sysRate!==""&&parseFloat(o.sysRate)>0?parseFloat(o.sysRate):48,sysRates:(o.sysRates&&typeof o.sysRates==="object")?o.sysRates:{},facRate:o.facRate!=null?toInt(o.facRate):53,matRate:o.matRate!=null?toInt(o.matRate):27,interval:o.interval!=null&&o.interval!==""?toInt(o.interval):10,optPm:o.optPm!=null?(o.pm440&&toInt(o.optPm)===440?330:toInt(o.optPm)):330,optCpm:o.optCpm!=null?toInt(o.optCpm):550,optPf:o.optPf!=null?toInt(o.optPf):220,optPs:o.optPs!=null?toInt(o.optPs):220,yt:(o.yt&&typeof o.yt==="object")?o.yt:{},riskFee:o.riskFee!=null?toInt(o.riskFee):245,adj:(o.adj&&typeof o.adj==="object")?o.adj:{},expCats:Array.isArray(o.expCats)?o.expCats:null,assets:Array.isArray(o.assets)?o.assets:[],navi:(o.navi&&typeof o.navi==="object")?o.navi:null,commute:(o.commute&&typeof o.commute==="object")?o.commute:null,fixed:Array.isArray(o.fixed)?o.fixed:[],rk:(o.rk&&typeof o.rk==="object")?o.rk:{},taxEst:(o.taxEst&&typeof o.taxEst==="object")?o.taxEst:{},impRates:(o.impRates&&typeof o.impRates==="object")?o.impRates:{},stores:Array.isArray(o.stores)?o.stores.filter(x=>typeof x==="string"&&x.trim()).slice(0,5):[],ins:(o.ins&&typeof o.ins==="object")?o.ins:{},stayTpl:(o.stayTpl&&typeof o.stayTpl==="object")?o.stayTpl:{},stayTplSx:(o.stayTplSx&&typeof o.stayTplSx==="object")?o.stayTplSx:{}};return r}
 settings=mergeSettings({});
 // キャンセルした予約は売上・件数・施術時間・収入に含めない
 function live(list){return list.filter(v=>!v.cancel&&!isEtc(v))}
@@ -1336,6 +1362,50 @@ function stayMinRange(a,b){return Object.keys(days).filter(dk=>dk>=a&&dk<=b).red
 function stayRanges(dk){const sl=staySlots(dk).slice().sort((a,b)=>a-b),out=[];
   sl.forEach(m=>{const l=out[out.length-1];if(l&&l[1]===m)l[1]=m+SLOT;else out.push([m,m+SLOT])});
   return out.map(([a,b])=>hm(a)+"-"+hm(b)).join("・")}
+// 入店時間のテンプレ：曜日ごとの入店時間（30分の枠）。入店時間を入れた週・日から作り、入店時間が空の日に入れる
+function slotRanges(sl){const out=[];sl.slice().sort((a,b)=>a-b).forEach(m=>{const l=out[out.length-1];if(l&&l[1]===m)l[1]=m+SLOT;else out.push([m,m+SLOT])});return out.map(([a,b])=>hm(a)+"〜"+hm(b)).join("・")}
+function tplSummary(){const t=settings.stayTpl||{},x=settings.stayTplSx||{},o=[1,2,3,4,5,6,0].filter(w=>(t[w]||[]).length).map(w=>"日月火水木金土"[w]+" "+slotRanges(t[w])+(typeof x[w]==="number"?"（指名のみ "+hm(x[w])+"〜）":""));return o.length?o.join("　"):""}
+function tplRow(kind,dks){const sm=tplSummary();
+  const tot=(dks||[]).length?(()=>{const per=dks.map(dk=>stayMinDay(dk)),all=per.reduce((a,b)=>a+b,0);return `<div style="flex-basis:100%;font-size:14px">${kind==="week"?"この週":"この日"}の入店：<b>${stayHours(all)}</b>${kind==="week"&&all?`　<small style="color:var(--sub)">${dks.map((dk,i)=>per[i]?"日月火水木金土"[new Date(dk+"T00:00").getDay()]+" "+stayHours(per[i]):"").filter(Boolean).join("・")}</small>`:""}</div>`})():"";
+  return `<div class="sxrow tplrow">${tot}<span>テンプレ</span><button type="button" class="chip" data-tpl="edit">テンプレを作る・直す</button><button type="button" class="chip" data-tpl="put">${kind==="week"?"この週に入れる":"この日に入れる"}</button>${sm?`<small style="flex-basis:100%;color:var(--sub)">${esc(sm)}</small>`:`<small style="flex-basis:100%;color:var(--sub)">まだテンプレがありません。「テンプレを作る・直す」で、曜日ごとの入店時間を作れます。</small>`}</div>`}
+async function tplAct(act,dks){const t=Object.assign({},settings.stayTpl||{});
+  if(act==="save"){let n=0;dks.forEach(dk=>{const w=new Date(dk+"T00:00").getDay(),sl=staySlots(dk);if(sl.length){t[w]=sl.slice().sort((a,b)=>a-b);n++}else if(dks.length>1)delete t[w]});
+    if(!n){toast("入店時間が入っていません。先に入店時間を入れてください");return}
+    settings.stayTpl=t;await saveSettingsData();renderTime();toast("テンプレにしました");return}
+  if(!Object.keys(t).length){toast("まだテンプレがありません");return}
+  // 今日から先の日は、テンプレで入店時間・指名のみの時間を入れ直す。過ぎた日は、入店時間が空の日だけ入れる
+  const td=bizToday();let put=0,skip=0;for(const dk of dks){const w=new Date(dk+"T00:00").getDay();if(!(t[w]||[]).length)continue;
+    if(dk<td&&staySlots(dk).length){skip++;continue}
+    const d=dayOf(dk);setStay(d,t[w].slice());const tx=(settings.stayTplSx||{})[w];if(typeof tx==="number")d.sx=tx;else delete d.sx;await saveDay(dk,d);put++}
+  renderTime();toast(put?`${put}日に入れました${skip?"（過ぎた日で入店時間がある"+skip+"日はそのまま）":""}`:(skip?"過ぎた日で、入店時間がもう入っている日だけでした":"この曜日のテンプレがありません"))}
+// テンプレの画面（曜日×時間の表）：なぞって選び、「反映する」で表示している週の入店時間が空の日に入れる
+let tpDraft=null,tpSx={},tpMode="stay",tpWeek=[],tpPaint=null;const TP_W=[1,2,3,4,5,6,0];
+function tpOpen(dks){tpWeek=dks.length===7?dks:[...Array(7)].map((_,i)=>addDays(weekStart(dks[0]),i));
+  const t=settings.stayTpl||{};tpDraft={};TP_W.forEach(w=>tpDraft[w]=new Set(t[w]||[]));tpSx=Object.assign({},settings.stayTplSx||{});tpMode="stay";tpModeBtns();tpRender();$("tplPop").hidden=false}
+function tpModeBtns(){document.querySelectorAll("#tplPop [data-tpm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tpm===tpMode?"true":"false"))}
+document.querySelectorAll("#tplPop [data-tpm]").forEach(b=>b.addEventListener("click",()=>{tpMode=b.dataset.tpm;tpModeBtns()}));
+function tpRender(){let mn=9*60,mx=27*60;TP_W.forEach(w=>tpDraft[w].forEach(m=>{mn=Math.min(mn,Math.floor(m/60)*60);mx=Math.max(mx,m+SLOT)}));
+  let h=`<div class="tph"></div>`+TP_W.map(w=>`<div class="tph${w===0?" sun":w===6?" sat":""}">${"日月火水木金土"[w]}</div>`).join("");
+  for(let m=mn;m<mx;m+=SLOT){h+=`<div class="tpt">${m%120===0?m/60:""}</div>`+TP_W.map(w=>`<button type="button" class="tpc${m%60===0?" hr":""}${w===0?" w0":""}${tpDraft[w].has(m)?" on":""}${tpDraft[w].has(m)&&typeof tpSx[w]==="number"&&m>=tpSx[w]?" sxo":""}" data-w="${w}" data-m="${m}" aria-label="${"日月火水木金土"[w]} ${hm(m)}"></button>`).join("")}
+  $("tpGrid").innerHTML=h;tpTotal()}
+function tpTotal(){const per=TP_W.map(w=>tpDraft[w].size*SLOT),all=per.reduce((a,b)=>a+b,0),sxm=TP_W.reduce((a,w)=>a+(typeof tpSx[w]==="number"?[...tpDraft[w]].filter(m=>m>=tpSx[w]).length*SLOT:0),0);
+  $("tpTot").innerHTML=`合計 <b>${stayHours(all)}</b>${sxm?`（うち指名のみ ${stayHours(sxm)}）`:""}　<small>${TP_W.map((w,i)=>per[i]?"日月火水木金土"[w]+" "+stayHours(per[i])+(typeof tpSx[w]==="number"?"（指名のみ "+hm(tpSx[w])+"〜）":""):"").filter(Boolean).join("・")}</small>`}
+function tpCell(b){if(!b||!tpPaint)return;const w=Number(b.dataset.w),m=Number(b.dataset.m),k=w+"|"+m;if(tpPaint.done.has(k))return;tpPaint.done.add(k);
+  if(tpPaint.on){tpDraft[w].add(m);b.classList.add("on")}else{tpDraft[w].delete(m);b.classList.remove("on")}tpTotal()}
+$("tpGrid").addEventListener("pointerdown",e=>{const b=e.target.closest(".tpc");if(!b)return;e.preventDefault();
+  if(tpMode==="sx"){const w=Number(b.dataset.w),m=Number(b.dataset.m);if(tpSx[w]===m)delete tpSx[w];else{tpSx[w]=m;tpDraft[w].add(m)}tpRender();return}
+  tpPaint={on:!b.classList.contains("on"),done:new Set(),x:e.clientX,y:e.clientY};tpCell(b)});
+$("tpGrid").addEventListener("pointermove",e=>{if(!tpPaint)return;tpPaint.x=e.clientX;tpPaint.y=e.clientY;const el=document.elementFromPoint(e.clientX,e.clientY);tpCell(el&&el.closest&&el.closest(".tpc"))});
+// なぞっている指が表の上下のはしに来たら、表を自動でスクロールしながら選び続ける
+setInterval(()=>{if(!tpPaint||tpPaint.y==null)return;const g=$("tpGrid"),r=g.getBoundingClientRect();let dy=0;if(tpPaint.y>r.bottom-36)dy=8;else if(tpPaint.y<r.top+52)dy=-8;
+  if(dy){g.scrollTop+=dy;const el=document.elementFromPoint(tpPaint.x,tpPaint.y);tpCell(el&&el.closest&&el.closest(".tpc"))}},30);
+window.addEventListener("pointerup",()=>{tpPaint=null});window.addEventListener("pointercancel",()=>{tpPaint=null});
+async function tpSave(){const t={},x={};TP_W.forEach(w=>{const a=[...tpDraft[w]].sort((p,q)=>p-q);if(a.length){t[w]=a;if(typeof tpSx[w]==="number")x[w]=tpSx[w]}});settings.stayTpl=t;settings.stayTplSx=x;await saveSettingsData()}
+$("tpLoad").addEventListener("click",()=>{let n=0;tpWeek.forEach(dk=>{const sl=staySlots(dk),w=new Date(dk+"T00:00").getDay();if(sl.length){tpDraft[w]=new Set(sl);const x=dayOf(dk).sx;if(typeof x==="number")tpSx[w]=x;else delete tpSx[w];n++}});tpRender();toast(n?"この週の入店時間を読み込みました":"この週には入店時間がありません")});
+$("tpClear").addEventListener("click",()=>{TP_W.forEach(w=>tpDraft[w]=new Set());tpSx={};tpRender()});
+$("tpClose").addEventListener("click",async()=>{await tpSave();$("tplPop").hidden=true;renderTime()});
+$("tplPop").querySelector(".bg").addEventListener("click",async()=>{await tpSave();$("tplPop").hidden=true;renderTime()});
+$("tpApply").addEventListener("click",async()=>{await tpSave();$("tplPop").hidden=true;await tplAct("put",tpWeek)});
 function rateRange(a,b,vs){const td=bizToday();if(a>td)return "";const e=b<td?b:td;const sm=stayMinRange(a,e);if(!sm)return "";
   const t=live(vs.filter(v=>v.date>=a&&v.date<=e)).reduce((x,v)=>x+(vMin(v)||0),0);return `稼働率 ${Math.round(t/sm*1000)/10}%`+(b>td?`（${Number(td.slice(5,7))}/${Number(td.slice(8,10))}まで）`:"")}
 function stayHours(m){return (Math.round(m/60*10)/10)+"時間"}
@@ -1498,8 +1568,9 @@ if(KO_LAYOUT){statsPart="sum";
 $("setBack").addEventListener("click",()=>show("input"));
 /* ---------- 使い方・更新のお知らせ ---------- */
 // 更新したら、いちばん上に新しい版を足して APP_VER も同じ数字にする（sw.js の VERSION とそろえる）
-const APP_VER=126; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
+const APP_VER=127; // 更新履歴に新しい項目を足さないときは、お知らせは出ない
 const CHANGELOG=[
+  {n:127,date:"12月31日",items:["入店時間のテンプレを作りました。時間タブで「入店時間」を押すと上に「テンプレ」が出ます。「テンプレを作る・直す」で曜日×時間の表をなぞって作り（指名のみの時間も曜日ごとに入れられます）、「反映する」で表示している週の今日から先の日にまとめて入ります（過ぎた日は入店時間が空の日だけ）。次からは「この週に入れる」を押すだけです。"]},
   {n:126,date:"12月25日",items:["集計タブの月の内訳に「損害保険協力金」の入力欄を足しました。ふだんは11月分に年1回3,140円のままで、はじめの年の月割りなど違う月だけ金額を入れられます。精算書PDFの取り込みでも、1ページ目の金額から自動で入ります。"]},
   {n:125,date:"12月25日",items:["精算書PDFの取り込みで、明細の店舗名から「ほかの店舗に入った日」を見つけて、その日の店舗を自動で入れるようにしました（⚙設定の「ほかの店舗」にも店舗名が入ります）。前に取り込んだ月も、同じPDFをもう一度選べば入ります。","集計タブの「店舗ごと」に、ほかの店舗に入った日の日付も出るようにしました。分析タブの「1年の振り返り」にも、ほかの店舗に入った日（店舗ごとの日数と日付）が出ます。"]},
   {n:124,date:"12月25日",items:["ほかの店舗でも働く人向けに、店舗ごとの集計を足しました。⚙設定の「ほかの店舗」に店舗名を入れると、時間タブの日の表示で「この日の店舗」を選べます。1日で2つの店舗で働いた日は「○時まで」で切り替えの時刻も選べます。集計タブに、店舗ごとの日数・件数・売上・収入・1時間あたりの収入が出ます。使わない人には何も変わりません。"]},
@@ -2448,7 +2519,7 @@ function renderTime(){
   if(timeMode==="month")stayEdit=false;
   $("stayBtn").hidden=timeMode==="month";$("stayQ").hidden=timeMode==="month";
   $("stayBtn").setAttribute("aria-pressed",stayEdit?"true":"false");$("stayBtn").textContent=stayEdit?"完了":"入店時間";
-  $("tlBody").classList.toggle("stay-edit",stayEdit);
+  $("tlBody").classList.toggle("stay-edit",stayEdit);{const c=$("tlBody").closest(".card");if(c)c.classList.toggle("stay-editing",stayEdit)}
   if(timeMode==="week"){renderWeek();renderHeat();return}
   if(timeMode==="month"){renderMonthCal();renderHeat();return}
   $("tDay").textContent=dayLabel(timeDay);
@@ -2480,9 +2551,11 @@ function renderTime(){
   if((settings.stores||[]).length){const cs=dayOf(timeDay).store||"";const list=[...settings.stores];if(cs&&!list.includes(cs))list.push(cs);
     const ct=dayOf(timeDay).storeTo;let to=`<option value="">一日中</option>`;for(let m=10*60;m<=26*60;m+=30)to+=`<option value="${m}"${ct===m?" selected":""}>${hm(m)}まで</option>`;
     html=`<div class="sxrow strow"><span>この日の店舗</span><select id="stSel" aria-label="この日の店舗"><option value="">いつもの店舗</option>${list.map(x=>`<option value="${esc(x)}"${x===cs?" selected":""}>${esc(x)}</option>`).join("")}</select>${cs?`<select id="stTo" aria-label="その店舗で働いた時間">${to}</select>${typeof ct==="number"?`<small>（そのあとはいつもの店舗）</small>`:""}`:""}</div>`+html}
+  if(stayEdit)html=tplRow("day",[timeDay])+html;
   if(stayEdit){const cur=dayOf(timeDay).sx;let op=`<option value="">なし</option>`;for(let m=16*60;m<=26*60+30;m+=30)op+=`<option value="${m}"${cur===m?" selected":""}>${hm(m)}</option>`;
     html=`<div class="sxrow"><span>指名のみの時間</span><select id="sxSel" aria-label="指名のみの時間の始まり">${op}</select><span>から</span></div>`+html}
   $("tlBody").innerHTML=html;
+  $("tlBody").querySelectorAll("[data-tpl]").forEach(b=>b.addEventListener("click",()=>b.dataset.tpl==="edit"?tpOpen([timeDay]):tplAct(b.dataset.tpl,[timeDay])));
   {const sel=$("stSel");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value)d.store=sel.value;else{delete d.store;delete d.storeTo}await saveDay(timeDay,d)})}
   {const sel=$("stTo");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value==="")delete d.storeTo;else d.storeTo=Number(sel.value);await saveDay(timeDay,d)})}
   {const sel=$("sxSel");if(sel)sel.addEventListener("change",async()=>{const d=dayOf(timeDay);if(sel.value==="")delete d.sx;else d.sx=Number(sel.value);await saveDay(timeDay,d)})}
@@ -2590,8 +2663,9 @@ function renderWeek(){
     html+=`<div class="col${dk===today?" today":""}" data-day="${dk}" style="height:${H}px">`;
     for(let h=h0;h<=h1;h++)html+=`<div class="hl" style="top:${(h-h0)*WPX}px"></div>`;
     {const on=new Set(staySlots(dk));for(let m=h0*60;m<h1*60;m+=SLOT){if(!stayEdit&&!on.has(m))continue;
-      html+=stayEdit?`<button type="button" class="st${on.has(m)?" on":""}" data-day="${dk}" data-m="${m}" style="top:${(m-h0*60)/60*WPX}px;height:${SLOT/60*WPX}px" aria-label="${hm(m)}-${hm(m+SLOT)} 入店"></button>`
-        :`<div class="st" style="top:${(m-h0*60)/60*WPX}px;height:${SLOT/60*WPX}px"></div>`}}
+      const sxw=dayOf(dk).sx,sxc=on.has(m)&&typeof sxw==="number"&&m>=sxw?" sxo":"";
+      html+=stayEdit?`<button type="button" class="st${on.has(m)?" on":""}${sxc}" data-day="${dk}" data-m="${m}" style="top:${(m-h0*60)/60*WPX}px;height:${SLOT/60*WPX}px" aria-label="${hm(m)}-${hm(m+SLOT)} 入店"></button>`
+        :`<div class="st${sxc}" style="top:${(m-h0*60)/60*WPX}px;height:${SLOT/60*WPX}px"></div>`}}
     all.filter(v=>v.date===dk).sort((a,b)=>startMin(a)-startMin(b)).forEach(v=>{
       const s=startMin(v),m=vMin(v)||60,iv=ivMin(v),top=(s-h0*60)/60*WPX,ht=Math.max(14,(m+iv)/60*WPX-1);
       html+=`<button class="wb ${TYPES[v.type]?v.type:"free"}${v.cancel?" cx":""}" data-id="${esc(v.id)}" style="top:${top}px;height:${ht}px" aria-label="${esc(timeLabel(v.time))} ${typeLabel(v.type)}">${segHtml(v,WPX)}${iv?`<span class="iv" style="height:${iv/60*WPX}px"></span>`:""}${!isEtc(v)&&!v.cancel&&optBadges(v)?`<span class="wob">${optBadges(v)}</span>`:""}<span class="bc"><span class="num">${esc(timeLabel(v.time))}<br>-${hm(s+m+iv)}</span><br><span class="wpi">${isEtc(v)?esc(etcTitle(v).slice(0,4)):(v.cancel?"":personIcon(v.sex))+(v.member?esc(v.member)+(v.who>1?"-"+v.who:""):"")}</span></span></button>`;
@@ -2608,6 +2682,7 @@ function renderWeek(){
   if(!stayEdit)$("tlBody").querySelectorAll(".wk .col").forEach(c=>bindDblTap(c,h0,WPX,c.dataset.day,".wb"));
   // 曜日の見出しを押すと、その日の表示へ
   $("tlBody").querySelectorAll(".wh").forEach((h,i)=>{h.style.cursor="pointer";h.addEventListener("click",()=>{timeDay=days[i];timeMode="day";renderTime()})});
+  if(stayEdit){$("tlBody").insertAdjacentHTML("afterbegin",tplRow("week",days));$("tlBody").querySelectorAll("[data-tpl]").forEach(b=>b.addEventListener("click",()=>b.dataset.tpl==="edit"?tpOpen(days):tplAct(b.dataset.tpl,days)))}
 }
 // 月表示（カレンダー・月曜はじまり）
 function renderMonthCal(){
@@ -2639,6 +2714,7 @@ $("tPrev").addEventListener("click",()=>shiftDay(-1));
 $("tNext").addEventListener("click",()=>shiftDay(1));
 $("tToday").addEventListener("click",()=>{timeDay=bizToday();renderTime()});
 $("stayBtn").addEventListener("click",()=>{stayEdit=!stayEdit;renderTime();
+  if(stayEdit){const c=$("tlBody").closest(".card"),st=document.querySelector("#v-time .tsticky");if(c){const top=c.getBoundingClientRect().top+window.scrollY-(st?st.getBoundingClientRect().bottom:0)-8;window.scrollTo({top:Math.max(0,top),behavior:"smooth"})}}
   // 説明は最初の1回だけ自動で出す。あとは「？」でいつでも見られる
   if(stayEdit){let seen="";try{seen=localStorage.getItem("rirakuLog.stayHelpOff")||""}catch(e){}
     if(!seen){$("stayPop").hidden=false;try{localStorage.setItem("rirakuLog.stayHelpOff","1")}catch(e){}}}});
@@ -3756,7 +3832,7 @@ function renderSettings(){$("setFee").value=settings.shimeiFee;$("setGm").value=
   if(!draftRates.length)draftRates=[{m:bizToday().slice(0,7),r:settings.sysRate||""}];
   drawRates();$("setFac").value=settings.facRate;$("setMat").value=settings.matRate;$("setIv").value=settings.interval;$("setStores").value=(settings.stores||[]).join("、");$("setOptPm").value=settings.optPm;$("setOptCpm").value=settings.optCpm;$("setOptPf").value=settings.optPf;$("setOptPs").value=settings.optPs;$("setRisk").value=settings.riskFee}
 $("saveSettings").addEventListener("click",async()=>{
-  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[],navi:settings.navi||null,commute:settings.commute||null,fixed:settings.fixed||[],rk:settings.rk||{},taxEst:settings.taxEst||{},impRates:settings.impRates||{},ins:settings.ins||{},stores:[...new Set($("setStores").value.split(/[,、，\n]/).map(x=>x.trim()).filter(Boolean))].slice(0,5)};
+  settings={shimeiFee:toInt($("setFee").value),feeSet:true,gmFee:toInt($("setGm").value),gfFee:toInt($("setGf").value),openAmt:toInt($("setOpen").value),closeAmt:toInt($("setClose").value),sysRate:48,sysRates:Object.fromEntries(draftRates.filter(x=>/^\d{4}-\d{2}$/.test(x.m)&&x.r!==""&&!isNaN(parseFloat(x.r))).map(x=>[x.m,Math.max(0,parseFloat(x.r))])),facRate:toInt($("setFac").value),matRate:toInt($("setMat").value),interval:Math.min(120,toInt($("setIv").value)),optPm:toInt($("setOptPm").value),optCpm:toInt($("setOptCpm").value),optPf:toInt($("setOptPf").value),optPs:toInt($("setOptPs").value),riskFee:toInt($("setRisk").value),adj:settings.adj||{},yt:settings.yt||{},expCats:settings.expCats||null,assets:settings.assets||[],navi:settings.navi||null,commute:settings.commute||null,fixed:settings.fixed||[],rk:settings.rk||{},taxEst:settings.taxEst||{},impRates:settings.impRates||{},ins:settings.ins||{},stayTpl:settings.stayTpl||{},stayTplSx:settings.stayTplSx||{},stores:[...new Set($("setStores").value.split(/[,、，\n]/).map(x=>x.trim()).filter(Boolean))].slice(0,5)};
   await saveSettingsData();toast("設定を保存しました（指名料 "+yen(settings.shimeiFee)+"）");show("input");
 });
 // ファイル保存：Claude上ではdownloads機能、単体アプリでは通常のダウンロード

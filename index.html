@@ -2569,7 +2569,7 @@ function renderTime(){
   let html=`<div class="tl" style="height:${(h1-h0)*PX}px">`;
   {const on=new Set(sl);for(let m=h0*60;m<h1*60;m+=SLOT){if(!stayEdit&&!on.has(m))continue;
     const sxd=dayOf(timeDay).sx;html+=stayEdit?`<button type="button" class="st${on.has(m)?" on":""}${on.has(m)&&typeof sxd==="number"&&m>=sxd?" sxo":""}" data-day="${timeDay}" data-m="${m}" style="top:${(m-h0*60)/60*PX}px;height:${SLOT/60*PX}px" aria-label="${hm(m)}-${hm(m+SLOT)} 入店"></button>`
-      :`<div class="st${typeof sxd==="number"&&m>=sxd?" sxo":""}" style="top:${(m-h0*60)/60*PX}px;height:${SLOT/60*PX}px"></div>`}}
+      :(()=>{const c=x=>typeof sxd==="number"&&x>=sxd?" sxo":"",n=stRun(on,m,c);return n?`<div class="st${c(m)}" style="top:${(m-h0*60)/60*PX}px;height:${n/60*PX}px"></div>`:""})()}}
   for(let h=h0;h<=h1;h++)html+=`<div class="hr" style="top:${(h-h0)*PX}px"><span class="num">${h}:00</span></div>`;
   if(timeDay===bizToday()){const nm=bizNow().min;if(nm>=h0*60&&nm<=h1*60)html+=`<div class="now" style="top:${(nm-h0*60)/60*PX}px"></div>`}
   if(!stayEdit)html+=gapHtml(dv,sl,h0);
@@ -2672,6 +2672,8 @@ function renderHeat(){
   $("heatBody").innerHTML=mv.length?html:`<div class="empty" style="padding:16px">この月の記録はまだありません。</div>`;
 }
 // 週表示（月曜はじまり）
+// 入店時間の帯：続いている枠は1本にまとめて描く（枠の境目に白い線が出ないように）。続きの枠なら0を返す
+function stRun(on,m,c){if(on.has(m-SLOT)&&c(m-SLOT)===c(m))return 0;let e=m;while(on.has(e+SLOT)&&c(e+SLOT)===c(m))e+=SLOT;return e+SLOT-m}
 function renderWeek(){
   const ws=weekStart(timeDay),days=[...Array(7)].map((_,i)=>addDays(ws,i)),today=bizToday();
   const s0=new Date(days[0]+"T00:00"),s6=new Date(days[6]+"T00:00");
@@ -2697,7 +2699,7 @@ function renderWeek(){
     {const on=new Set(staySlots(dk));for(let m=h0*60;m<h1*60;m+=SLOT){if(!stayEdit&&!on.has(m))continue;
       const sxw=dayOf(dk).sx,sxc=on.has(m)&&typeof sxw==="number"&&m>=sxw?" sxo":"";
       html+=stayEdit?`<button type="button" class="st${on.has(m)?" on":""}${sxc}" data-day="${dk}" data-m="${m}" style="top:${(m-h0*60)/60*WPX}px;height:${SLOT/60*WPX}px" aria-label="${hm(m)}-${hm(m+SLOT)} 入店"></button>`
-        :`<div class="st${sxc}" style="top:${(m-h0*60)/60*WPX}px;height:${SLOT/60*WPX}px"></div>`}}
+        :(()=>{const c=x=>typeof sxw==="number"&&x>=sxw?" sxo":"",n=stRun(on,m,c);return n?`<div class="st${sxc}" style="top:${(m-h0*60)/60*WPX}px;height:${n/60*WPX}px"></div>`:""})()}}
     all.filter(v=>v.date===dk).sort((a,b)=>startMin(a)-startMin(b)).forEach(v=>{
       const s=startMin(v),m=vMin(v)||60,iv=ivMin(v),top=(s-h0*60)/60*WPX,ht=Math.max(14,(m+iv)/60*WPX-1);
       html+=`<button class="wb ${TYPES[v.type]?v.type:"free"}${v.cancel?" cx":""}" data-id="${esc(v.id)}" style="top:${top}px;height:${ht}px" aria-label="${esc(timeLabel(v.time))} ${typeLabel(v.type)}">${segHtml(v,WPX)}${iv?`<span class="iv" style="height:${iv/60*WPX}px"></span>`:""}${!isEtc(v)&&!v.cancel&&optBadges(v)?`<span class="wob">${optBadges(v)}</span>`:""}<span class="bc"><span class="num">${esc(timeLabel(v.time))}<br>-${hm(s+m+iv)}</span><br><span class="wpi">${isEtc(v)?esc(etcTitle(v).slice(0,4)):(v.cancel?"":personIcon(v.sex))+(v.member?esc(v.member)+(v.who>1?"-"+v.who:""):"")}</span></span></button>`;
